@@ -13,10 +13,17 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
+    src/common/lobbystate.cpp
+    src/common/lobbystate.h
     src/common/message.cpp
     src/common/message.h
     src/common/messagetype.h
     src/common/networkconfig.h
+)
+
+set(SERVER_SOURCES
+    src/server/gameserver.cpp
+    src/server/gameserver.h
 )
 
 set(PROJECT_SOURCES
@@ -31,17 +38,20 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
+        ${SERVER_SOURCES}
     )
 else()
     if(ANDROID)
         add_library(uno-uma-deluxe SHARED
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
+            ${SERVER_SOURCES}
         )
     else()
         add_executable(uno-uma-deluxe
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
+            ${SERVER_SOURCES}
         )
     endif()
 endif()
