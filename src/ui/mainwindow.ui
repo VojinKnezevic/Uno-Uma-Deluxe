@@ -81,16 +81,16 @@
           <item>
            <layout class="QVBoxLayout" name="verticalLayout_2">
             <item>
-             <widget class="QPushButton" name="pbIgraj">
+             <widget class="QPushButton" name="pbPlay">
               <property name="text">
-               <string>Igraj</string>
+               <string>Play</string>
               </property>
              </widget>
             </item>
             <item>
              <widget class="QPushButton" name="pushButton_2">
               <property name="text">
-               <string>Postavi korisnicko ime i avatar</string>
+               <string>Set username and avatar</string>
               </property>
              </widget>
             </item>

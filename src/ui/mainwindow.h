@@ -21,6 +21,6 @@ private:
     Ui::MainWindow *ui;
 
 private slots:
-    void kliknuto_dugme();
+    void play_button_pressed();
 };
 #endif // MAINWINDOW_H

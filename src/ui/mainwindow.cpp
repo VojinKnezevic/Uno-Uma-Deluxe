@@ -9,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     this->setWindowTitle("Uno Uma Deluxe");
 
-    connect(ui->pbIgraj, &QPushButton::clicked, this, &MainWindow::kliknuto_dugme);
+    connect(ui->pbPlay, &QPushButton::clicked, this, &MainWindow::play_button_pressed);
 }
 
 MainWindow::~MainWindow()
@@ -17,6 +17,6 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::kliknuto_dugme() {
-    ui->pbIgraj->setText(ui->pbIgraj->text().removeLast().append("aj"));
+void MainWindow::play_button_pressed() {
+    ui->pbPlay->setText(ui->pbPlay->text().removeLast().append("aj"));
 }
