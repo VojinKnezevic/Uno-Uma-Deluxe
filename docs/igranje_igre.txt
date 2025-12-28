@@ -25,6 +25,13 @@
     4. Kada broj rundi postane nula, prikazuje se dijalog sa proglasom ukupnog pobednika.
     5. Nakon zatvaranja dijaloga, aplikacija vraća korisnika u glavni meni.
 
+
+• Alternativni tokovi:
+
+    A1. Ako tajmer od 15s dođe na nulu, sistem automatski vuče kartu za tog igrača i prebacuje red na sledećeg igrača.
+    A2. Ako igrač ugasi aplikaciju, njegove karte se vraćaju u špil koji se ponovo meša, a on se trajno uklanja iz te partije.
+
+
 • Podtokovi:
     S1. Ako igrač sa jednom kartom ne pritisne dugme, ostalim igračima se aktivira "UNO" dugme. Ako ga neko drugi pritisne, igrač na potezu automatski vuče jednu kartu.
     
@@ -34,11 +41,6 @@
         S3.1. "Wild / Draw 4" karta: Otvara se dijalog za izbor boje, menja se boja vrha špila. Kod +4, sledeći igrač vuče 4 karte i gubi red.
         S3.2. "Draw 2" karta: Sledeći igrač vuče 2 karte i gubi red.
         S3.3. "Reverse" karta: Invertuje se smer kretanja kursora (smer igre).
-
-• Alternativni tokovi:
-
-    A1. Ako tajmer od 15s dođe na nulu, sistem automatski vuče kartu za tog igrača i prebacuje red na sledećeg igrača.
-    A2. Ako igrač ugasi aplikaciju, njegove karte se vraćaju u špil koji se ponovo meša, a on se trajno uklanja iz te partije.
 
 • Specijalni zahtevi: / 
 
