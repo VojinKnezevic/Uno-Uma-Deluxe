@@ -1,0 +1,46 @@
+• Kratak opis: Korisnik inicijalizuje novu partiju na svom uređaju, čime njegov uređaj postaje server (Host) na koji se drugi igrači mogu povezati putem IP adrese i generisanog koda.
+
+• Akteri:
+  - Korisnik (Host) – Inicira kreiranje igre.
+  - Aplikacija (Lokalni Server) – Logika unutar aplikacije koja otvara mrežni port, generiše podatke i čeka konekcije.
+
+• Preduslovi:
+  - Aplikacija je pokrenuta.
+  - Uređaj korisnika je povezan na lokalnu mrežu.
+
+• Postuslovi:
+    - Lokalni server je uspešno pokrenut na host mašini.
+    - Korisnik je automatski ubačen u lobi kao prvi igrač.
+    - Na ekranu su prikazani IP adresa hosta i 6-cifreni kod za pristup.
+
+• Osnovni tok:
+  1. Korisnik bira dugme "Kreiraj lobi" (Host Game) iz glavnog menija.
+  2. Aplikacija proverava status mrežne konekcije uređaja.
+  3. Aplikacija pokreće lokalni server (bind-uje port za slušanje dolaznih konekcija).
+  4. Aplikacija generiše jedinstveni, nasumični 6-cifreni kod za identifikaciju lobija.
+  5. Aplikacija kreira instancu igre sa podrazumevanim (default) podešavanjima pravila.
+  6. Aplikacija preuzima lokalnu IP adresu uređaja.
+  7. Aplikacija prikazuje ekran lobija koji sadrži:
+      7.1. Listu igrača.
+      7.2. IP adresu (koju host treba da prosledi drugim igračima).
+      7.3. 6-cifreni kod (koji služi za validaciju ulaska).
+
+• Podtokovi: /
+
+• Alternativni tokovi:
+
+    8. Nema mrežne konekcije:
+        8.1. Ukoliko uređaj nije povezan na mrežu (nema IP adresu), aplikacija prikazuje poruku greške.
+        8.2. Aplikacija vraća korisnika u glavni meni.
+
+    9. Neuspešno pokretanje servera (Zauzet port):
+        9.1. Ukoliko aplikacija ne može da otvori port (npr. druga aplikacija ga koristi), prikazuje se poruka o grešci.
+        9.2. Aplikacija vraća korisnika u glavni meni.
+
+• Specijalni zahtevi:
+
+    - Aplikacija mora imati dozvolu operativnog sistema za korišćenje mreže (Network Permissions) i prihvatanje dolaznih konekcija.
+    - Generisanje 6-cifrenog koda mora biti nasumično (Random RNG).
+
+• Dodatne informacije: /
+
