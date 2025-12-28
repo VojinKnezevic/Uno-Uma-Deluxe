@@ -18,5 +18,5 @@ MainWindow::~MainWindow()
 }
 
 void MainWindow::play_button_pressed() {
-    ui->pbPlay->setText(ui->pbPlay->text().removeLast().append("aj"));
+    ui->pbPlay->setText(ui->pbPlay->text().removeLast().append("ay"));
 }
