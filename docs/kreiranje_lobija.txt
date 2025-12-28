@@ -9,9 +9,9 @@
   - Uređaj korisnika je povezan na lokalnu mrežu.
 
 • Postuslovi:
-    - Lokalni server je uspešno pokrenut na host mašini.
-    - Korisnik je automatski ubačen u lobi kao prvi igrač.
-    - Na ekranu su prikazani IP adresa hosta i 6-cifreni kod za pristup.
+  - Lokalni server je uspešno pokrenut na host mašini.
+  - Korisnik je automatski ubačen u lobi kao prvi igrač.
+  - Na ekranu su prikazani IP adresa hosta i 6-cifreni kod za pristup.
 
 • Osnovni tok:
   1. Korisnik bira dugme "Kreiraj lobi" (Host Game) iz glavnog menija.
@@ -29,13 +29,13 @@
 
 • Alternativni tokovi:
 
-    8. Nema mrežne konekcije:
-        8.1. Ukoliko uređaj nije povezan na mrežu (nema IP adresu), aplikacija prikazuje poruku greške.
-        8.2. Aplikacija vraća korisnika u glavni meni.
+    A2. Nema mrežne konekcije:
+        A2.1. Ukoliko uređaj nije povezan na mrežu (nema IP adresu), aplikacija prikazuje poruku greške.
+        A2.2. Aplikacija vraća korisnika u glavni meni.
 
-    9. Neuspešno pokretanje servera (Zauzet port):
-        9.1. Ukoliko aplikacija ne može da otvori port (npr. druga aplikacija ga koristi), prikazuje se poruka o grešci.
-        9.2. Aplikacija vraća korisnika u glavni meni.
+    A3. Neuspešno pokretanje servera (Zauzet port):
+        A3.1. Ukoliko aplikacija ne može da otvori port (npr. druga aplikacija ga koristi), prikazuje se poruka o grešci.
+        A3.2. Aplikacija vraća korisnika u glavni meni.
 
 • Specijalni zahtevi:
 
