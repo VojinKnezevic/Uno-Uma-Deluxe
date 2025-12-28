@@ -11,20 +11,19 @@
     - Pokrenut je proces konfiguracije servera (Host) ili proces povezivanja na postojeći server (Klijent).
 
 • Osnovni tok:
-    1. Korisnik u glavnom meniju bira opciju za mrežnu igru.
-    2. Aplikacija nudi izbor između dve opcije: "Kreiraj lobi" i "Uđi u lobi".
-    3. Korisnik vrši izbor:
-        3.1. Ukoliko korisnik izabere "Kreiraj lobi":
-            3.1.1. Sistem vrši skok na Use Case "Kreiranje lobija".
-        3.2. Ukoliko korisnik izabere "Uđi u lobi":
-            3.2.1. Sistem vrši skok na Use Case "Ulaženje u lobi".
+    1. Korisnik na glavnom meniju ima izbor između dve opcije: "Kreiraj lobi" i "Uđi u lobi".
+    2. Korisnik vrši izbor:
+        2.1. Ukoliko korisnik izabere "Kreiraj lobi":
+            2.1.1. Sistem vrši skok na Use Case "Kreiranje lobija".
+        2.2. Ukoliko korisnik izabere "Uđi u lobi":
+            2.2.1. Sistem vrši skok na Use Case "Ulaženje u lobi".
 
 • Podtokovi: /
 
 • Alternativni tokovi:
-    4.1. Korisnik odustaje:
-        4.1.1. Korisnik pritiska dugme "Nazad" (Back).
-        4.1.2. Sistem prekida proces formiranja lobija i vraća korisnika na početni ekran.
+    A1. Korisnik odustaje:
+        A1.1. Korisnik pritiska dugme "Nazad" (Back).
+        A1.2. Sistem prekida proces formiranja lobija i vraća korisnika na početni ekran.
 
 • Specijalni zahtevi: /
 
