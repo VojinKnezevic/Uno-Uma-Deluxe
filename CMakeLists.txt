@@ -23,6 +23,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        src/common/card.h src/common/card.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET uno-uma-deluxe APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
