@@ -1,0 +1,30 @@
+• Kratak opis: Korisnik inicira proces postavljanja ili pristupanja igri birajući između uloge hosta ili klijenta. Ovaj slučaj korišćenja predstavlja apstraktni početak procesa koji se realizuje kroz jedan od dva specijalizovana potprocesa.
+
+• Akteri:
+    - Korisnik: Igrač koji želi da započne mrežnu partiju.
+
+• Preduslovi:
+    - Aplikacija je uspešno pokrenuta na uređaju.
+    - Uređaj ima aktivnu mrežnu konekciju.
+
+• Postuslovi:
+    - Pokrenut je proces konfiguracije servera (Host) ili proces povezivanja na postojeći server (Klijent).
+
+• Osnovni tok:
+    1. Korisnik na glavnom meniju ima izbor između dve opcije: "Kreiraj lobi" i "Uđi u lobi".
+    2. Korisnik vrši izbor:
+        2.1. Ukoliko korisnik izabere "Kreiraj lobi":
+            2.1.1. Sistem vrši skok na Use Case "Kreiranje lobija".
+        2.2. Ukoliko korisnik izabere "Uđi u lobi":
+            2.2.1. Sistem vrši skok na Use Case "Ulaženje u lobi".
+
+• Podtokovi: /
+
+• Alternativni tokovi:
+    A1. Korisnik odustaje:
+        A1.1. Korisnik pritiska dugme "Nazad" (Back).
+        A1.2. Sistem prekida proces formiranja lobija i vraća korisnika na početni ekran.
+
+• Specijalni zahtevi: /
+
+• Dodatne informacije: /
