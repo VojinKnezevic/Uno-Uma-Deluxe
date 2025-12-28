@@ -1,0 +1,39 @@
+• Kratak opis: Centralni proces aplikacije koji obuhvata samu simulaciju Uno igre. Host (Server) upravlja stanjem partije i validacijom poteza, dok igrači interaguju sa interfejsom prateći definisana pravila.
+
+• Akteri:
+    - Igrač. Korisnik koji donosi odluke i povlači poteze.
+    - Server. Igrač čija aplikacija vrši validaciju pravila, deli karte i upravlja sinhronizacijom svih klijenata.
+
+
+• Preduslovi:
+    - Uspešno završen Use Case Formiranje lobija. 
+    - Postavljen profil korisnika (Use Case: Postavljanje korisničkog imena i avatara).
+    - Inicijalizovan Use Case Chat (spreman za korišćenje u pozadini).
+
+• Postuslovi:
+    - Uspešan kraj: Jedan od igrača nema više karata u rukama, proglašen je pobednik i ažurirani su podaci o partiji.
+    - Neuspešan kraj: Host je napustio partiju, što dovodi do prekida konekcije za sve ostale igrače.
+
+• Osnovni tok:
+    1. Server vrši inicijalno mešanje i deljenje karata svim igračima (po 7 karata).
+    2. Server određuje početnog igrača i otvara prvu kartu sa špila.
+    3. Igrač čiji je red na potezu bira kartu iz svoje ruke:
+        3.1. Igrač šalje zahtev Serveru za odigravanje karte.
+        3.2. Server proverava validnost. Karta mora odgovarati boji, broju ili biti specijalna karta.
+        3.3. Ako je potez validan, karta se postavlja na vrh špila odigranih karata, a specijalni efekti (+2, Skip, Reverse) se primenjuju na sledećeg igrača.
+    4. Ukoliko igrač nema adekvatnu kartu, bira opciju "Vuci kartu".
+    5. Pri odigravanju pretposlednje karte, igrač mora aktivirati komandu "Uno".
+    6. Server nakon svakog poteza obaveštava sve ostale klijente o promeni stanja na stolu i broju karata kod igrača.
+    7. Igra se nastavlja u krug dok jedan igrač ne ostane sa 0 karata.
+
+• Podtokovi:
+    8. Korišćenje Chat-a. Korisnik u bilo kom trenutku može otvoriti prozor za ćaskanje i poslati poruku koja se preko servera prosleđuje ostalima.
+
+• Alternativni tokovi:
+    4.1. Nevalidan potez: Ukoliko Server odbije kartu (npr. pogrešna boja), igrač dobija vizuelno upozorenje i karta se vraća u njegovu ruku.
+    5.1. Zaboravljen "Uno": Ako igrač ne pritisne "Uno" pre kraja poteza, a drugi igrač ga prijavi, Server mu dodeljuje kaznene karte.
+    9. Host napušta partiju: Ukoliko Host prekine sesiju, aplikacija prikazuje poruku i svi igrači se vraćaju u glavni meni.
+
+• Specijalni zahtevi: / 
+
+• Dodatne informacije: /
