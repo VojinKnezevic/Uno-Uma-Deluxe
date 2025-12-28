@@ -17,10 +17,12 @@
     3. Dokle god je broj preostalih rundi veći od nule, ponavljaju se sledeći koraci:
         3.1. Aplikacija (Server) identifikuje igrača na potezu i postavlja tajmer na 15 sekundi.
         3.2. Ako igrač ima jednu kartu, a nije je prijavio, pokreće se UNO tajmer od 3s tokom kojeg drugi igrači mogu da ga kazne.
+            3.2.1. Ako igrač ima jednu kartu a nije je prijavio, te je prošao tajmer pokreće se tok S1.
         3.3. Akcija igrača na potezu:
-            3.3.1. Igrač klikne na špil i vuče kartu.
+            3.3.1. Igrač klikne na špil i vuče kartu. Pokreće se podtok S2.
             3.3.2. Igrač odabere kartu iz ruke i pokušava da je odigra
         3.4. Ažuriranje stanja: Nakon validnog poteza, aplikacija uklanja kartu iz ruke, ažurira špil i proverava broj karata.
+            3.4.1. Proveravaju se specijalne karte, poziva se podtok S3.
         3.5. Ako igrač ostane bez karata, aplikacija povećava broj njegovih pobeda, smanjuje preostali broj rundi i šalje notifikaciju svima.
     4. Kada broj rundi postane nula, prikazuje se dijalog sa proglasom ukupnog pobednika.
     5. Nakon zatvaranja dijaloga, aplikacija vraća korisnika u glavni meni.
@@ -33,7 +35,7 @@
 
 
 • Podtokovi:
-    S1. Ako igrač sa jednom kartom ne pritisne dugme, ostalim igračima se aktivira "UNO" dugme. Ako ga neko drugi pritisne, igrač na potezu automatski vuče jednu kartu.
+    S1. Ostalim igračima se aktivira "UNO" dugme. Ako ga neko drugi pritisne, igrač na potezu automatski vuče jednu kartu.
     
     S2. Jedna karta sa vrha špila se prebacuje u kolekciju karata igrača.
 
