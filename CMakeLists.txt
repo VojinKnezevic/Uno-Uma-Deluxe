@@ -17,6 +17,8 @@ set(PROJECT_SOURCES
         src/ui/mainwindow.cpp
         src/ui/mainwindow.h
         src/ui/mainwindow.ui
+        src/client/config.cpp
+        src/client/config.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
