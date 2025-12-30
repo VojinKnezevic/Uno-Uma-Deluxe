@@ -1,0 +1,32 @@
+• Kratak opis: Korisnik pokreće dijalog postavljanja korisničkog imena i avata-
+ra iz glavnog menija. Aplikacija učitava prethodno postavljene podatke. Kori-
+snik postavlja korisničko ime i avatar. 
+
+• Akteri:
+– Korisnik – postavlja korisničko ime i avatar
+
+• Preduslovi: Aplikacija je pokrenuta i pokazuje glavni meni.
+
+• Postuslovi: Aplikacija je zapamtila postavljeno korisničko ime i avatar.
+
+• Osnovni tok:
+1. Korisnik bira dugme "Postavi korisničko ime i avatar" iz glavnog menija.
+2. Aplikacija dohvata prethodno postavljeno korisničko ime i avatar.
+3. Aplikacija prikazuje dijalog za postavljanje korisničkog imena i avatara.
+4. Korisnik unosi ime i bira avatar
+5. Korisnik bira dugme "Sačuvaj"
+6. Aplikacija pamti postavljeno korisničko ime i avatar
+7. Aplikacija zatvara dijalog za postavljanje korisničkog imena i avatara.
+
+• Alternativni tokovi:
+– A1: Neočekivani izlaz iz aplikacije. Ukoliko u bilo kojem koraku korisnik
+isključi aplikaciju bez da je izabrao dugme "Sačuvaj", informacije koje je uneo
+se ne pamte i aplikacija završava rad. Slučaj upotrebe se završava.
+
+• Podtokovi: /
+
+• Specijalni zahtevi: /
+
+• Dodatne informacije: Informacije koje korisnik unese aplikacija pamti u rad-
+noj memoriji. Informacije se trajno skladište na disku za vreme završavanja ra-
+da aplikacije.

@@ -1,0 +1,234 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 OPR/125.0.0.0" version="29.2.9">
+  <diagram name="Page-1" id="xvhApEV8IYyqZMZpvVD9">
+    <mxGraphModel dx="997" dy="584" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Korisnik (Host)" vertex="1">
+          <mxGeometry height="60" width="30" x="105" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value=":Lokalni server" vertex="1">
+          <mxGeometry height="40" width="100" x="388.01" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value=":Glavni meni" vertex="1">
+          <mxGeometry height="40" width="80" x="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-4" edge="1" parent="1" source="UpBBtmj8oZttd2zFGBiv-8" style="endArrow=none;dashed=1;html=1;rounded=0;" target="UpBBtmj8oZttd2zFGBiv-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="1050" as="sourcePoint" />
+            <mxPoint x="120" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-5" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-41" style="endArrow=none;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="279.65999999999997" y="1050" as="sourcePoint" />
+            <mxPoint x="280.0715151515152" y="80.00000000000006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-6" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="438.1863636363637" y="480" as="sourcePoint" />
+            <mxPoint x="438.4215151515152" y="260.00000000000006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-9" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" target="UpBBtmj8oZttd2zFGBiv-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="760" as="sourcePoint" />
+            <mxPoint x="120" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="590" width="10" x="115" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value=":Operativni sistem" vertex="1">
+          <mxGeometry height="40" width="120" x="540" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-4" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-21" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="1050" as="sourcePoint" />
+            <mxPoint x="600.4199999999998" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-17" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-9" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=block;endFill=1;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="UpBBtmj8oZttd2zFGBiv-2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-18" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="4: Pokreni&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;lokalni server&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3744" y="-1" as="geometry">
+            <mxPoint x="-18" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="110" width="10" x="275" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-10" edge="1" parent="1" source="UpBBtmj8oZttd2zFGBiv-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-11" connectable="0" parent="UpBBtmj8oZttd2zFGBiv-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1: Kreiraj lobi" vertex="1">
+          <mxGeometry relative="1" x="0.0025" y="1" as="geometry">
+            <mxPoint y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-10" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="160" as="sourcePoint" />
+            <mxPoint x="500" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-11" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="2: Proveri status mreže" vertex="1">
+          <mxGeometry relative="1" x="0.0025" y="1" as="geometry">
+            <mxPoint x="-2" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-13" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-12" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;dashed=1;strokeWidth=2;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-14" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="3: Status mreže" vertex="1">
+          <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
+            <mxPoint x="-32" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="595" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-16" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" target="BofJ7D7KMqleh7qGRIpv-15" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="438" y="760" as="sourcePoint" />
+            <mxPoint x="438.4215151515152" y="80.00000000000006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="360" width="10" x="433.01" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-19" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="443.01" y="340" as="sourcePoint" />
+            <mxPoint x="548.01" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-20" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="5: Binduj port&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;za&amp;nbsp;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;slušanje dolaznih&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;konekcija&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3744" y="-1" as="geometry">
+            <mxPoint x="-27" y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-22" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" target="BofJ7D7KMqleh7qGRIpv-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="600" y="760" as="sourcePoint" />
+            <mxPoint x="600.4199999999998" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="595" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-23" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-21" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="548.01" y="380" as="sourcePoint" />
+            <mxPoint x="443.01" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-24" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="6: Broj porta" vertex="1">
+          <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
+            <mxPoint x="-14" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-25" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeWidth=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="468.01" y="420" />
+              <mxPoint x="468.01" y="440" />
+              <mxPoint x="443.01" y="440" />
+            </Array>
+            <mxPoint x="443.01" y="420" as="sourcePoint" />
+            <mxPoint x="443.01" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-28" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="7: Generiši 6-cifren kod&lt;div&gt;za indentifikaciju lobija&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1371" as="geometry">
+            <mxPoint x="62" y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value=":Igra" vertex="1">
+          <mxGeometry height="40" width="80" x="720" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-30" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="760" as="sourcePoint" />
+            <mxPoint x="759.5799999999998" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-31" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=open;endFill=0;strokeWidth=2;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="BofJ7D7KMqleh7qGRIpv-29">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="443.01" y="500" as="sourcePoint" />
+            <mxPoint x="638.01" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-32" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="8: Instanciraj igru sa&amp;nbsp;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;podrazumevanim podešavanjima&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3744" y="-1" as="geometry">
+            <mxPoint x="-33" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-34" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="443.01" y="559.71" as="sourcePoint" />
+            <mxPoint x="548.01" y="559.71" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-35" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="9: Preuzmi IP&lt;div&gt;adresu uređaja&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3744" y="-1" as="geometry">
+            <mxPoint x="-20" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="595" y="559.71" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-37" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-36" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="548.01" y="599.71" as="sourcePoint" />
+            <mxPoint x="443.01" y="599.71" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-38" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="10: IP adresa" vertex="1">
+          <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
+            <mxPoint x="-9" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-39" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="620" as="sourcePoint" />
+            <mxPoint x="285" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-40" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="11: Lobi" vertex="1">
+          <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
+            <mxPoint x="-11" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-42" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" target="BofJ7D7KMqleh7qGRIpv-41" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="280" y="760" as="sourcePoint" />
+            <mxPoint x="280.0715151515152" y="80.00000000000006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-41" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="275" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-43" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-41" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="660" as="sourcePoint" />
+            <mxPoint x="125" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BofJ7D7KMqleh7qGRIpv-44" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="12: Prikaži ekran&lt;div&gt;lobija&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
+            <mxPoint x="-14" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
