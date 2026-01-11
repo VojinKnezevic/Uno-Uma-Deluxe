@@ -26,6 +26,11 @@ set(SERVER_SOURCES
     src/server/gameserver.h
 )
 
+set(CLIENT_SOURCES
+    src/client/gameclient.cpp
+    src/client/gameclient.h
+)
+
 set(PROJECT_SOURCES
     src/client/main.cpp
     src/client/config.cpp
@@ -41,6 +46,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
+        ${CLIENT_SOURCES}
     )
 else()
     if(ANDROID)
@@ -48,12 +54,14 @@ else()
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
+            ${CLIENT_SOURCES}
         )
     else()
         add_executable(uno-uma-deluxe
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
+            ${CLIENT_SOURCES}
         )
     endif()
 endif()

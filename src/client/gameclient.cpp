@@ -1,0 +1,67 @@
+#include "gameclient.h"
+
+GameClient::GameClient(QObject* parent)
+    : QObject(parent)
+    , m_socket(new QTcpSocket(this))
+    , m_port(0)
+{
+    connect(m_socket, &QTcpSocket::connected, this, &GameClient::onConnected);
+    connect(m_socket, &QTcpSocket::disconnected, this, &GameClient::onDisconnected);
+    connect(m_socket, &QAbstractSocket::errorOccurred, this, &GameClient::onErrorOccurred);
+}
+
+GameClient::~GameClient()
+{
+    disconnectFromServer();
+}
+
+void GameClient::connectToServer(const QString& host, quint16 port)
+{
+    if (isConnected()) {
+        return;
+    }
+
+    m_host = host;
+    m_port = port;
+    m_socket->connectToHost(host, port);
+}
+
+void GameClient::disconnectFromServer()
+{
+    if (!isConnected()) {
+        return;
+    }
+
+    m_socket->disconnectFromHost();
+}
+
+bool GameClient::isConnected() const
+{
+    return m_socket->state() == QAbstractSocket::ConnectedState;
+}
+
+QString GameClient::host() const
+{
+    return m_host;
+}
+
+quint16 GameClient::port() const
+{
+    return m_port;
+}
+
+void GameClient::onConnected()
+{
+    emit connected();
+}
+
+void GameClient::onDisconnected()
+{
+    emit disconnected();
+}
+
+void GameClient::onErrorOccurred(QAbstractSocket::SocketError error)
+{
+    Q_UNUSED(error)
+    emit errorOccurred(m_socket->errorString());
+}
