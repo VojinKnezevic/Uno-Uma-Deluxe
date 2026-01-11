@@ -1,0 +1,29 @@
+• Kratak opis: Korisniku omogućava da šalje tekstualne poruke, čiju ispravnost proverava server, tokom igranja jedne partije u malom polju koje se nalazi sa strane ekrana. Pritiskom na dugme pored polja za unos teksta korisnik šalje poruku ka ostalim korisnicima u lobiju.
+
+• Akteri: 
+– Korisnik - Šalje tekstualnu poruku drugim korisnicima u trenutnoj partiji.
+– Server - Omogućava komunikaciju između korisnika u toku partije i reguliše pravilnost poslatih poruka.
+
+• Preduslovi: Aplikacija je pokrenuta i u toku je jedna partija igre.
+
+• Postuslovi: Aplikacija pokazuje poruku ostalim igračima u istoj partiji.
+
+• Osnovni tok:
+1. Korisnik bira polje za unos teksta.
+2. Korisnik unosi tekst u polje za unos teksta.
+3. Korisnik bira dugme pored polja za unos teksta ili pritiska taster "Enter" radi slanja poruke.
+4. Aplikacija dohvata korisničko ime, korisnikov avatar, poruku i trenutno vreme.
+5. Aplikacija proverava ispravnost poruke, korisničkog imena, korisnikovog avatara, trenutnog vremena i prosleđene poruke.
+	5.1. Ako je neka od prosleđenih informacija neispravna:
+		5.1.1. Aplikacija ispisuje korisniku upozorenje o neuspešnom slanju njihove poruke, a ostalim korisnicima se ne prosleđuje data poruka.
+	5.2. Ako su sve prosleđene informacije ispravne:
+		5.2.1. Aplikacija prosleđuje poruku zajedno sa ostalim dohvaćenim informacijama svim korisnicima u datoj partiji gde se prikazuje u polju za ćaskanje iznad polja za unos teksta.
+
+• Alternativni tokovi:
+– A1: Neočekivani izlaz iz aplikacije. Ako u bilo kojem trenutku Korisnik izađe iz aplikacije bez pritiska na dugme za slanje poruke ili pritiska na taster "Enter", poruka uneta u polju za unos teksta se ne pamti i aplikacija završava rad. Slučaj upotrebe se završava.
+
+• Podtokovi: /
+
+• Specijalni zahtevi: Aplikacija je povezana sa serverom.
+
+• Dodatne informacije: Sve poruke koje korisnik šalje se ne čuvaju trajno, već se samo prikazuju u polju za ćaskanje u toku date partije.

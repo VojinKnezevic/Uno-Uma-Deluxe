@@ -1,0 +1,49 @@
+• Kratak opis: Centralni proces aplikacije koji obuhvata samu simulaciju Uno igre. Host (Server) upravlja stanjem partije i validacijom poteza, dok igrači interaguju sa interfejsom prateći definisana pravila.
+
+• Akteri:
+    - Igrač. Korisnik koji donosi odluke i povlači poteze.
+    - Server. Igrač čija aplikacija vrši validaciju pravila, deli karte i upravlja sinhronizacijom svih klijenata.
+
+
+• Preduslovi: 
+    - Aplikacija se uspešno pokreće i prikazuje se glavni meni.
+
+• Postuslovi:
+    - Igra je uspešno završena. Pobednik je proglašen i ažurirani su bodovi igrača.
+
+• Osnovni tok:
+    1. Izvršava se use case "Formiranje lobija".
+    2. Aplikacija učitava parametre partije.
+    3. Dokle god je broj preostalih rundi veći od nule, ponavljaju se sledeći koraci:
+        3.1. Aplikacija (Server) identifikuje igrača na potezu i postavlja tajmer na 15 sekundi.
+        3.2. Ako igrač ima jednu kartu, a nije je prijavio, pokreće se UNO tajmer od 3s tokom kojeg drugi igrači mogu da ga kazne.
+            3.2.1. Ako igrač ima jednu kartu a nije je prijavio, te je prošao tajmer pokreće se tok S1.
+        3.3. Akcija igrača na potezu:
+            3.3.1. Igrač klikne na špil i vuče kartu. Pokreće se podtok S2.
+            3.3.2. Igrač odabere kartu iz ruke i pokušava da je odigra
+        3.4. Ažuriranje stanja: Nakon validnog poteza, aplikacija uklanja kartu iz ruke, ažurira špil i proverava broj karata.
+            3.4.1. Proveravaju se specijalne karte, poziva se podtok S3.
+        3.5. Ako igrač ostane bez karata, aplikacija povećava broj njegovih pobeda, smanjuje preostali broj rundi i šalje notifikaciju svima.
+    4. Kada broj rundi postane nula, prikazuje se dijalog sa proglasom ukupnog pobednika.
+    5. Nakon zatvaranja dijaloga, aplikacija vraća korisnika u glavni meni.
+
+
+• Alternativni tokovi:
+
+    A1. Ako tajmer od 15s dođe na nulu, sistem automatski vuče kartu za tog igrača i prebacuje red na sledećeg igrača.
+    A2. Ako igrač ugasi aplikaciju, njegove karte se vraćaju u špil koji se ponovo meša, a on se trajno uklanja iz te partije.
+
+
+• Podtokovi:
+    S1. Ostalim igračima se aktivira "UNO" dugme. Ako ga neko drugi pritisne, igrač na potezu automatski vuče jednu kartu.
+    
+    S2. Jedna karta sa vrha špila se prebacuje u kolekciju karata igrača.
+
+    S3. Specijalne karte i validacija.
+        S3.1. "Wild / Draw 4" karta: Otvara se dijalog za izbor boje, menja se boja vrha špila. Kod +4, sledeći igrač vuče 4 karte i gubi red.
+        S3.2. "Draw 2" karta: Sledeći igrač vuče 2 karte i gubi red.
+        S3.3. "Reverse" karta: Invertuje se smer kretanja kursora (smer igre).
+
+• Specijalni zahtevi: / 
+
+• Dodatne informacije: /
