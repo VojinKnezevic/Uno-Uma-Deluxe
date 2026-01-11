@@ -28,6 +28,8 @@ set(SERVER_SOURCES
 
 set(PROJECT_SOURCES
     src/client/main.cpp
+    src/client/config.cpp
+    src/client/config.h
     src/ui/mainwindow.cpp
     src/ui/mainwindow.h
     src/ui/mainwindow.ui
