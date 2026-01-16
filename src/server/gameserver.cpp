@@ -1,8 +1,10 @@
 #include "gameserver.h"
+#include "../common/message.h"
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
     , m_server(new QTcpServer(this))
+    , m_nextPlayerId(1)
 {
     connect(m_server, &QTcpServer::newConnection, this, &GameServer::onNewConnection);
 }
@@ -32,6 +34,15 @@ void GameServer::stop()
         return;
     }
 
+    for (QTcpSocket* socket : m_clients.keys()) {
+        socket->disconnectFromHost();
+        socket->deleteLater();
+    }
+
+    m_clients.clear();
+    m_buffers.clear();
+    m_nextPlayerId = 1;
+
     m_server->close();
     emit serverStopped();
 }
@@ -50,6 +61,50 @@ void GameServer::onNewConnection()
 {
     while (m_server->hasPendingConnections()) {
         QTcpSocket* socket = m_server->nextPendingConnection();
-        Q_UNUSED(socket)
+
+        PlayerInfo playerInfo(m_nextPlayerId++, QString("Player%1").arg(m_nextPlayerId - 1));
+        m_clients.insert(socket, playerInfo);
+        m_buffers.insert(socket, QByteArray());
+
+        connect(socket, &QTcpSocket::disconnected, this, &GameServer::onClientDisconnected);
+        connect(socket, &QTcpSocket::readyRead, this, &GameServer::onDataReceived);
+
+        emit playerJoined(playerInfo.username);
+    }
+}
+
+void GameServer::onClientDisconnected()
+{
+    QTcpSocket* socket = qobject_cast<QTcpSocket*>(sender());
+    if (!socket || !m_clients.contains(socket)) {
+        return;
+    }
+
+    PlayerInfo playerInfo = m_clients.value(socket);
+    emit playerLeft(playerInfo.username);
+
+    m_clients.remove(socket);
+    m_buffers.remove(socket);
+
+    socket->deleteLater();
+}
+
+void GameServer::onDataReceived()
+{
+    QTcpSocket* socket = qobject_cast<QTcpSocket*>(sender());
+    if (!socket || !m_clients.contains(socket)) {
+        return;
+    }
+
+    QByteArray& buffer = m_buffers[socket];
+    buffer.append(socket->readAll());
+
+    while (Message::isComplete(buffer)) {
+        quint32 messageSize = Message::messageSize(buffer);
+        QByteArray messageData = buffer.mid(sizeof(quint32), messageSize);
+        buffer.remove(0, sizeof(quint32) + messageSize);
+
+        Message message = Message::deserialize(messageData);
+        Q_UNUSED(message)
     }
 }

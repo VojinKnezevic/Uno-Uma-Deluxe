@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QMap>
+#include "../common/lobbystate.h"
 
 class GameServer : public QObject {
     Q_OBJECT
@@ -25,9 +27,14 @@ signals:
 
 private slots:
     void onNewConnection();
+    void onClientDisconnected();
+    void onDataReceived();
 
 private:
     QTcpServer* m_server;
+    QMap<QTcpSocket*, PlayerInfo> m_clients;
+    QMap<QTcpSocket*, QByteArray> m_buffers;
+    quint8 m_nextPlayerId;
 };
 
 #endif
