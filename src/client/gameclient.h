@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QHostAddress>
+#include "../common/message.h"
 
 class GameClient : public QObject {
     Q_OBJECT
@@ -19,20 +20,25 @@ public:
     QString host() const;
     quint16 port() const;
 
+    void sendMessage(const Message& message);
+
 signals:
     void connected();
     void disconnected();
     void errorOccurred(const QString& error);
+    void messageReceived(const Message& message);
 
 private slots:
     void onConnected();
     void onDisconnected();
     void onErrorOccurred(QAbstractSocket::SocketError error);
+    void onReadyRead();
 
 private:
     QTcpSocket* m_socket;
     QString m_host;
     quint16 m_port;
+    QByteArray m_buffer;
 };
 
 #endif

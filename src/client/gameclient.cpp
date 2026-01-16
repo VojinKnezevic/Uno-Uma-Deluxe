@@ -8,6 +8,7 @@ GameClient::GameClient(QObject* parent)
     connect(m_socket, &QTcpSocket::connected, this, &GameClient::onConnected);
     connect(m_socket, &QTcpSocket::disconnected, this, &GameClient::onDisconnected);
     connect(m_socket, &QAbstractSocket::errorOccurred, this, &GameClient::onErrorOccurred);
+    connect(m_socket, &QTcpSocket::readyRead, this, &GameClient::onReadyRead);
 }
 
 GameClient::~GameClient()
@@ -64,4 +65,29 @@ void GameClient::onErrorOccurred(QAbstractSocket::SocketError error)
 {
     Q_UNUSED(error)
     emit errorOccurred(m_socket->errorString());
+}
+
+void GameClient::sendMessage(const Message& message)
+{
+    if (!isConnected()) {
+        return;
+    }
+
+    QByteArray data = message.serialize();
+    m_socket->write(data);
+    m_socket->flush();
+}
+
+void GameClient::onReadyRead()
+{
+    m_buffer.append(m_socket->readAll());
+
+    while (Message::isComplete(m_buffer)) {
+        quint32 messageSize = Message::messageSize(m_buffer);
+        QByteArray messageData = m_buffer.mid(sizeof(quint32), messageSize);
+        m_buffer.remove(0, sizeof(quint32) + messageSize);
+
+        Message message = Message::deserialize(messageData);
+        emit messageReceived(message);
+    }
 }
