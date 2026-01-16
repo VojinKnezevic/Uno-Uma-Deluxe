@@ -14,11 +14,13 @@ GameServer::~GameServer()
     stop();
 }
 
-bool GameServer::start(quint16 port)
+bool GameServer::start(quint16 port, const QString& password)
 {
     if (isRunning()) {
         return true;
     }
+
+    m_password = password;
 
     if (!m_server->listen(QHostAddress::Any, port)) {
         return false;
@@ -70,6 +72,7 @@ void GameServer::onNewConnection()
         connect(socket, &QTcpSocket::readyRead, this, &GameServer::onDataReceived);
 
         emit playerJoined(playerInfo.username);
+        broadcastLobbyState();
     }
 }
 
@@ -87,6 +90,8 @@ void GameServer::onClientDisconnected()
     m_buffers.remove(socket);
 
     socket->deleteLater();
+
+    broadcastLobbyState();
 }
 
 void GameServer::onDataReceived()
@@ -107,4 +112,46 @@ void GameServer::onDataReceived()
         Message message = Message::deserialize(messageData);
         Q_UNUSED(message)
     }
+}
+
+void GameServer::setPassword(const QString& password)
+{
+    m_password = password;
+}
+
+QString GameServer::password() const
+{
+    return m_password;
+}
+
+void GameServer::broadcast(const Message& message)
+{
+    QByteArray data = message.serialize();
+    for (QTcpSocket* socket : m_clients.keys()) {
+        socket->write(data);
+        socket->flush();
+    }
+}
+
+void GameServer::sendTo(QTcpSocket* socket, const Message& message)
+{
+    if (!socket || !m_clients.contains(socket)) {
+        return;
+    }
+
+    QByteArray data = message.serialize();
+    socket->write(data);
+    socket->flush();
+}
+
+void GameServer::broadcastLobbyState()
+{
+    m_lobbyState.players.clear();
+    for (const PlayerInfo& player : m_clients.values()) {
+        m_lobbyState.players.append(player);
+    }
+
+    QByteArray payload = m_lobbyState.serialize();
+    Message message(MessageType::LobbyStateUpdate, payload);
+    broadcast(message);
 }
