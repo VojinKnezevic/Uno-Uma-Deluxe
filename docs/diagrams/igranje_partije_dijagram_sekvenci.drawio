@@ -1,0 +1,255 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0" version="29.3.2">
+  <diagram name="Page-1" id="igranje-partije-sekvenca">
+    <mxGraphModel dx="2198" dy="2150" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-22" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-4" value="Validacija poteza (Boja/Broj)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="839" y="1106" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-40" edge="1" parent="1" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" value="Potvrda poteza (Uspešno)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1266.58" />
+            </Array>
+            <mxPoint x="642" y="1266.58" as="sourcePoint" />
+            <mxPoint x="198" y="1266.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-25" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Obaveštenje ostalima (Sync State)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="Igrač (Host/Server)" vertex="1">
+          <mxGeometry height="1674" width="202" x="541" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-48" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="350" width="10" x="636" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-16" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Podeljene karte (Host ruka)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="842" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-17" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Podeljene karte (Klijent ruka)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="678" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="Logika igre (State)" vertex="1">
+          <mxGeometry height="1674" width="202" x="918" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-44" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="110" width="10" x="1014" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="msg6" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;dashed=1;dashPattern=8 8;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="695" y="580" as="sourcePoint" />
+            <mxPoint x="110" y="580" as="targetTarget" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="Igrač (Klijent)" vertex="1">
+          <mxGeometry height="1674" width="164" x="116" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-5" parent="1" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" value="alt" vertex="1">
+          <mxGeometry height="282" width="843" x="187" y="1126" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-6" parent="a0XaNv2rhObVreFvKJ2G-5" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" value="[Potez validan]" vertex="1">
+          <mxGeometry height="20" width="813" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-7" parent="a0XaNv2rhObVreFvKJ2G-5" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" value="[Potez nije validan]" vertex="1">
+          <mxGeometry height="4" width="843" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-8" parent="1" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" value="alt" vertex="1">
+          <mxGeometry height="622" width="863" x="177" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-9" parent="a0XaNv2rhObVreFvKJ2G-8" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" value="[Na potezu je Klijent]" vertex="1">
+          <mxGeometry height="20" width="833" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-10" parent="a0XaNv2rhObVreFvKJ2G-8" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" value="[Na potezu je Host]" vertex="1">
+          <mxGeometry height="4" width="863" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-11" parent="1" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" value="opt" vertex="1">
+          <mxGeometry height="141" width="466" x="187" y="1617" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-12" parent="a0XaNv2rhObVreFvKJ2G-11" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" value="[Use Case Chat: Korišćenje Chat-a]" vertex="1">
+          <mxGeometry height="20" width="436" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-13" parent="1" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=40" value="loop" vertex="1">
+          <mxGeometry height="828" width="883" x="167" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-14" parent="a0XaNv2rhObVreFvKJ2G-13" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" value="[Dok neko ne ostane bez karata]" vertex="1">
+          <mxGeometry height="20" width="843" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-15" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-4" value="Inicijalizuj špil i podeli karte">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="839" y="582" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-18" edge="1" parent="1" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=none;endFill=0;" target="a0XaNv2rhObVreFvKJ2G-4" value="Prikaži prvu bačenu kartu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="863.5" y="720" />
+            </Array>
+            <mxPoint x="642" y="720" as="sourcePoint" />
+            <mxPoint x="1076" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-19" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=none;endFill=0;startArrow=classic;startFill=1;dashed=1;" target="a0XaNv2rhObVreFvKJ2G-4" value="Početna karta i status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="846" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-20" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Početna karta i status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="822" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-21" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Zahtev za odigravanje karte (ID karte)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="429" y="1058" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-24" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Ažuriraj stanje stola">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="842" y="1247" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-26" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Greška: Nevažialan potez">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-29" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Obaveštenje o potezu Hosta (Sync State)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-31" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Broadcast poruke svim klijentima">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1738" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-34" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Stanje finalnih rezultata">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1951" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-35" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-2" value="Zatvaranje konekcije i povratak u meni">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="1999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-36" parent="1" style="fillColor=none;strokeColor=#9E916F;" value="Use Case: igranje Partije počinje" vertex="1">
+          <mxGeometry height="25" width="183" x="-16" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-38" parent="1" style="fillColor=none;strokeColor=#9E916F;" value="Ciklus poteza" vertex="1">
+          <mxGeometry height="30" width="90" x="60" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-39" parent="1" style="fillColor=none;strokeColor=#9E916F;" value="Postuslov: Kraj partije" vertex="1">
+          <mxGeometry height="32" width="137" x="36.5" y="1778" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-43" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="90" width="10" x="637" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="110" width="10" x="1014" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-47" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="10" x="193" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="1014" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-27" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-4" value="Odigraj kartu lokalno">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="839" y="1491" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="10" x="637" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-28" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Ažuriraj stanje">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="842" y="1539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-53" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-52" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="198" y="1690" as="sourcePoint" />
+            <mxPoint x="642" y="1690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="50" width="10" x="193" y="1662.5" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-54" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="10" x="637" y="1680" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-30" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-52" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Poslata poruka">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="429" y="1690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="130" width="10" x="636" y="1880" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-33" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-3" value="Rezultat partije">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="842" y="1903" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-55" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="1014" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="a0XaNv2rhObVreFvKJ2G-32" edge="1" parent="1" source="a0XaNv2rhObVreFvKJ2G-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="a0XaNv2rhObVreFvKJ2G-4" value="Proveri pobednika (0 karata)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="839" y="1855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
