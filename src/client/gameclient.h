@@ -5,6 +5,7 @@
 #include <QTcpSocket>
 #include <QHostAddress>
 #include "../common/message.h"
+#include "../common/lobbystate.h"
 
 class GameClient : public QObject {
     Q_OBJECT
@@ -22,11 +23,18 @@ public:
 
     void sendMessage(const Message& message);
 
+    void joinLobby(const QString& username, const QString& password = QString());
+    void leaveLobby();
+    void setReady(bool ready);
+
+    const LobbyState& lobbyState() const;
+
 signals:
     void connected();
     void disconnected();
     void errorOccurred(const QString& error);
     void messageReceived(const Message& message);
+    void lobbyStateChanged(const LobbyState& state);
 
 private slots:
     void onConnected();
@@ -39,6 +47,7 @@ private:
     QString m_host;
     quint16 m_port;
     QByteArray m_buffer;
+    LobbyState m_lobbyState;
 };
 
 #endif

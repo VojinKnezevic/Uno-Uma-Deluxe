@@ -1,4 +1,6 @@
 #include "gameclient.h"
+#include <QDataStream>
+#include <QIODevice>
 
 GameClient::GameClient(QObject* parent)
     : QObject(parent)
@@ -88,6 +90,45 @@ void GameClient::onReadyRead()
         m_buffer.remove(0, sizeof(quint32) + messageSize);
 
         Message message = Message::deserialize(messageData);
+
+        if (message.type() == MessageType::LobbyStateUpdate) {
+            m_lobbyState = LobbyState::deserialize(message.payload());
+            emit lobbyStateChanged(m_lobbyState);
+        }
+
         emit messageReceived(message);
     }
+}
+
+void GameClient::joinLobby(const QString& username, const QString& password)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << username << password;
+
+    Message message(MessageType::Join, payload);
+    sendMessage(message);
+}
+
+void GameClient::leaveLobby()
+{
+    Message message(MessageType::Leave);
+    sendMessage(message);
+}
+
+void GameClient::setReady(bool ready)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << ready;
+
+    Message message(MessageType::ReadyToggle, payload);
+    sendMessage(message);
+}
+
+const LobbyState& GameClient::lobbyState() const
+{
+    return m_lobbyState;
 }
