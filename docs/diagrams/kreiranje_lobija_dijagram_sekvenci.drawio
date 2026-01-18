@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 OPR/125.0.0.0" version="29.2.9">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 OPR/125.0.0.0" version="29.3.2">
   <diagram name="Page-1" id="xvhApEV8IYyqZMZpvVD9">
-    <mxGraphModel dx="997" dy="584" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1662" dy="973" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -38,7 +38,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="UpBBtmj8oZttd2zFGBiv-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="590" width="10" x="115" y="130" as="geometry" />
+          <mxGeometry height="580" width="10" x="115" y="140" as="geometry" />
         </mxCell>
         <mxCell id="BofJ7D7KMqleh7qGRIpv-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value=":Operativni sistem" vertex="1">
           <mxGeometry height="40" width="120" x="540" y="40" as="geometry" />
@@ -62,8 +62,9 @@
         <mxCell id="BofJ7D7KMqleh7qGRIpv-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
           <mxGeometry height="110" width="10" x="275" y="130" as="geometry" />
         </mxCell>
-        <mxCell id="UpBBtmj8oZttd2zFGBiv-10" edge="1" parent="1" source="UpBBtmj8oZttd2zFGBiv-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-9">
+        <mxCell id="UpBBtmj8oZttd2zFGBiv-10" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;" target="BofJ7D7KMqleh7qGRIpv-9">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint x="39" y="130" as="sourcePoint" />
             <mxPoint x="230" y="130" as="targetPoint" />
           </mxGeometry>
         </mxCell>
@@ -220,13 +221,19 @@
         <mxCell id="BofJ7D7KMqleh7qGRIpv-43" edge="1" parent="1" source="BofJ7D7KMqleh7qGRIpv-41" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=1;exitDx=0;exitDy=0;">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="270" y="660" as="sourcePoint" />
-            <mxPoint x="125" y="660" as="targetPoint" />
+            <mxPoint x="40" y="660" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="BofJ7D7KMqleh7qGRIpv-44" connectable="0" parent="BofJ7D7KMqleh7qGRIpv-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="12: Prikaži ekran&lt;div&gt;lobija&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1935" y="2" as="geometry">
             <mxPoint x="-14" y="-22" as="offset" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="4XaoLEybgTTDWjSvpT0O-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#808080;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="4XaoLEybgTTDWjSvpT0O-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#808080;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="20" y="640" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
