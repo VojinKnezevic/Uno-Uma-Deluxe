@@ -24,7 +24,8 @@ void MainWindow::createLobbyPressed() {
 }
 
 void MainWindow::joinLobbyPressed() {
-
+    jlw = new JoinLobbyWindow(this);
+    jlw->open();
 }
 
 void MainWindow::settingsPressed() {

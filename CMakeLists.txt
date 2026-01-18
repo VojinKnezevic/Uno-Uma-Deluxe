@@ -33,6 +33,9 @@ set(PROJECT_SOURCES
     src/ui/mainwindow.cpp
     src/ui/mainwindow.h
     src/ui/mainwindow.ui
+    src/ui/joinlobbywindow.cpp
+    src/ui/joinlobbywindow.h
+    src/ui/joinlobbywindow.ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

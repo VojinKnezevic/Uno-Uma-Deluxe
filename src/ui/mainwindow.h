@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "joinlobbywindow.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -19,6 +20,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    JoinLobbyWindow *jlw;
 
 private slots:
     void createLobbyPressed();
