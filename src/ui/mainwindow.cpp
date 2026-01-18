@@ -1,5 +1,5 @@
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
+#include "ui_mainwindow.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -9,7 +9,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     this->setWindowTitle("Uno Uma Deluxe");
 
-    connect(ui->pbPlay, &QPushButton::clicked, this, &MainWindow::play_button_pressed);
+    connect(ui->pbCreateLobby, &QPushButton::clicked, this, &MainWindow::createLobbyPressed);
+    connect(ui->pbJoinLobby, &QPushButton::clicked, this, &MainWindow::joinLobbyPressed);
+    connect(ui->pbSettings, &QPushButton::clicked, this, &MainWindow::settingsPressed);
 }
 
 MainWindow::~MainWindow()
@@ -17,6 +19,14 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::play_button_pressed() {
-    ui->pbPlay->setText(ui->pbPlay->text().removeLast().append("ay"));
+void MainWindow::createLobbyPressed() {
+
+}
+
+void MainWindow::joinLobbyPressed() {
+
+}
+
+void MainWindow::settingsPressed() {
+
 }

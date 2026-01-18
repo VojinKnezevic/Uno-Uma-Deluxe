@@ -81,16 +81,23 @@
           <item>
            <layout class="QVBoxLayout" name="verticalLayout_2">
             <item>
-             <widget class="QPushButton" name="pbPlay">
+             <widget class="QPushButton" name="pbCreateLobby">
               <property name="text">
-               <string>Play</string>
+               <string>Kreiraj lobi</string>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="pushButton_2">
+             <widget class="QPushButton" name="pbJoinLobby">
               <property name="text">
-               <string>Set username and avatar</string>
+               <string>Uđi u lobi</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pbSettings">
+              <property name="text">
+               <string>Postavi korisničko ime i avatar</string>
               </property>
              </widget>
             </item>

@@ -21,6 +21,8 @@ private:
     Ui::MainWindow *ui;
 
 private slots:
-    void play_button_pressed();
+    void createLobbyPressed();
+    void joinLobbyPressed();
+    void settingsPressed();
 };
 #endif // MAINWINDOW_H
