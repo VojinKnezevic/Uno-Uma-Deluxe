@@ -6,7 +6,7 @@ JoinLobbyWindow::JoinLobbyWindow(QWidget *parent, Qt::WindowFlags f)
     , ui(new Ui::JoinLobbyWindow)
 {
     ui->setupUi(this);
-    this->setWindowTitle("Uđi u lobi");
+    this->setWindowTitle("Info o lobiju");
 }
 
 JoinLobbyWindow::~JoinLobbyWindow()
