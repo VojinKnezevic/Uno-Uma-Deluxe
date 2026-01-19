@@ -22,6 +22,8 @@ Config::Config() {
 
     if (const QJsonValue v = json["username"]; v.isString())
         mUsername = v.toString();
+    if (const QJsonValue v = json["avatar"]; !v.isUndefined())
+        mAvatar = v.toInt();
 }
 
 Config::~Config() {
@@ -33,6 +35,7 @@ Config::~Config() {
 
     QJsonObject json;
     json["username"] = mUsername;
+    json["avatar"] = mAvatar;
 
     configFile.write(QJsonDocument(json).toJson());
 }

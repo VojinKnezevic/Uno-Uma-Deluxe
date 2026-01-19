@@ -7,7 +7,8 @@ class Config {
 public:
     static Config& getConfig();
 
-    QString mUsername;
+    QString mUsername = "Guest";
+    int mAvatar = 0;
 
 private:
     Config();
