@@ -29,5 +29,6 @@ void MainWindow::joinLobbyPressed() {
 }
 
 void MainWindow::settingsPressed() {
-
+    sw = new SettingsWindow(this);
+    sw->open();
 }
