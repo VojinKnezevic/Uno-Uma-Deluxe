@@ -5,6 +5,8 @@ add_executable(test_gameserver
     test_gameserver.cpp
     ../src/server/gameserver.cpp
     ../src/server/gameserver.h
+    ../src/common/chatmessage.cpp
+    ../src/common/chatmessage.h
     ../src/common/message.cpp
     ../src/common/message.h
     ../src/common/lobbystate.cpp

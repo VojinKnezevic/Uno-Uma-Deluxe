@@ -110,7 +110,12 @@ void GameServer::onDataReceived()
         buffer.remove(0, sizeof(quint32) + messageSize);
 
         Message message = Message::deserialize(messageData);
-        Q_UNUSED(message)
+
+        if (message.type() == MessageType::ChatMessage) {
+            ChatMessage chatMsg = ChatMessage::deserialize(message.payload());
+            emit chatMessageReceived(chatMsg.sender, chatMsg.text);
+            broadcast(message);
+        }
     }
 }
 

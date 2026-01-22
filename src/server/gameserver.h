@@ -5,6 +5,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QMap>
+#include "../common/chatmessage.h"
 #include "../common/lobbystate.h"
 #include "../common/message.h"
 
@@ -28,6 +29,7 @@ signals:
     void playerLeft(const QString& username);
     void serverStarted(quint16 port);
     void serverStopped();
+    void chatMessageReceived(const QString& sender, const QString& text);
 
 private slots:
     void onNewConnection();

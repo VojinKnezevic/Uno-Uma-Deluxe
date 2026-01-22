@@ -6,6 +6,7 @@
 #include <QSignalSpy>
 #include <QTest>
 #include "../src/server/gameserver.h"
+#include "../src/common/chatmessage.h"
 #include "../src/common/message.h"
 #include "../src/common/lobbystate.h"
 
@@ -174,4 +175,20 @@ TEST_CASE("GameServer broadcasts lobby state updates", "[gameserver][lobbystate]
     client1.disconnectFromHost();
     client2.disconnectFromHost();
     server.stop();
+}
+
+TEST_CASE("ChatMessage serialization and deserialization", "[chatmessage]") {
+    // Arrange
+    QString sender = "Player1";
+    QString text = "Hello World!";
+    ChatMessage original(sender, text, 123456);
+
+    // Act
+    QByteArray serialized = original.serialize();
+    ChatMessage deserialized = ChatMessage::deserialize(serialized);
+
+    // Assert
+    REQUIRE(deserialized.sender == sender);
+    REQUIRE(deserialized.text == text);
+    REQUIRE(deserialized.timestamp == 123456);
 }
