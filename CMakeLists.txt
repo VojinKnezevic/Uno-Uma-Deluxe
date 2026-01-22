@@ -13,6 +13,8 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
+    src/common/chatmessage.cpp
+    src/common/chatmessage.h
     src/common/lobbystate.cpp
     src/common/lobbystate.h
     src/common/message.cpp

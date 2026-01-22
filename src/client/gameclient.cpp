@@ -96,6 +96,11 @@ void GameClient::onReadyRead()
             emit lobbyStateChanged(m_lobbyState);
         }
 
+        if (message.type() == MessageType::ChatMessage) {
+            ChatMessage chatMsg = ChatMessage::deserialize(message.payload());
+            emit chatMessageReceived(chatMsg.sender, chatMsg.text);
+        }
+
         emit messageReceived(message);
     }
 }
@@ -131,4 +136,12 @@ void GameClient::setReady(bool ready)
 const LobbyState& GameClient::lobbyState() const
 {
     return m_lobbyState;
+}
+
+void GameClient::sendChatMessage(const QString& text)
+{
+    ChatMessage chatMsg("", text);
+    QByteArray payload = chatMsg.serialize();
+    Message message(MessageType::ChatMessage, payload);
+    sendMessage(message);
 }

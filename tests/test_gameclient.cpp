@@ -6,6 +6,7 @@
 #include <QSignalSpy>
 #include <QTest>
 #include "../src/client/gameclient.h"
+#include "../src/common/chatmessage.h"
 #include "../src/common/message.h"
 
 TEST_CASE("GameClient connection to server", "[gameclient][connection]") {
@@ -153,4 +154,41 @@ TEST_CASE("GameClient buffers partial messages", "[gameclient][buffering]") {
     Message received = qvariant_cast<Message>(arguments.at(0));
     REQUIRE(received.type() == MessageType::Join);
     REQUIRE(received.payload() == QByteArray("TestUser"));
+}
+
+TEST_CASE("GameClient receives chat messages", "[gameclient][chat]") {
+    // Arrange
+    int argc = 0;
+    char* argv[] = {nullptr};
+    QCoreApplication app(argc, argv);
+
+    QTcpServer server;
+    REQUIRE(server.listen(QHostAddress::LocalHost, 0));
+    quint16 port = server.serverPort();
+
+    GameClient client;
+    client.connectToServer("127.0.0.1", port);
+    QTest::qWait(100);
+
+    REQUIRE(server.hasPendingConnections());
+    QTcpSocket* serverSocket = server.nextPendingConnection();
+    REQUIRE(serverSocket != nullptr);
+
+    QSignalSpy chatSpy(&client, &GameClient::chatMessageReceived);
+
+    // Act - server sends chat message
+    ChatMessage chatMsg("TestUser", "Hello World");
+    QByteArray payload = chatMsg.serialize();
+    Message message(MessageType::ChatMessage, payload);
+    QByteArray data = message.serialize();
+
+    serverSocket->write(data);
+    serverSocket->flush();
+    QTest::qWait(200);
+
+    // Assert
+    REQUIRE(chatSpy.count() == 1);
+    QList<QVariant> args = chatSpy.takeFirst();
+    REQUIRE(args.at(0).toString() == "TestUser");
+    REQUIRE(args.at(1).toString() == "Hello World");
 }

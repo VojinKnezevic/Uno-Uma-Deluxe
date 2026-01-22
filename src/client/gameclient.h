@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QHostAddress>
+#include "../common/chatmessage.h"
 #include "../common/message.h"
 #include "../common/lobbystate.h"
 
@@ -26,6 +27,7 @@ public:
     void joinLobby(const QString& username, const QString& password = QString());
     void leaveLobby();
     void setReady(bool ready);
+    void sendChatMessage(const QString& text);
 
     const LobbyState& lobbyState() const;
 
@@ -35,6 +37,7 @@ signals:
     void errorOccurred(const QString& error);
     void messageReceived(const Message& message);
     void lobbyStateChanged(const LobbyState& state);
+    void chatMessageReceived(const QString& sender, const QString& text);
 
 private slots:
     void onConnected();
