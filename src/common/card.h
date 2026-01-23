@@ -6,7 +6,7 @@ class Card
 public:
 
     enum COLOR { blue, green, red, yellow, black };
-    enum SPECIAL_CARD { reverse, skip, draw_two, wild, wild_draw_four };
+    enum SPECIAL_CARD { reverse, skip, draw_two, wild, wild_draw_four, not_special };
 
     Card();
 
@@ -32,7 +32,7 @@ public:
 
 private:
     COLOR m_color = black;
-    SPECIAL_CARD m_type;
+    SPECIAL_CARD m_type = not_special;
     int m_number = -1;
 };
 
