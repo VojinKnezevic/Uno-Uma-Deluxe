@@ -23,6 +23,8 @@ set(COMMON_SOURCES
     src/common/card.h
     src/common/deck.cpp
     src/common/deck.h
+    src/common/pile.cpp
+    src/common/pile.h
 )
 
 set(SERVER_SOURCES

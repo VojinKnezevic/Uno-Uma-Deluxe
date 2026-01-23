@@ -33,3 +33,31 @@ bool Card::canBePlayed(const Card &card, const Card &currentTopCard) const {
     }
     return card.type() == currentTopCard.type();
 }
+
+QString Card::colorEnumToString() {
+    switch(m_color) {
+        case COLOR::blue:
+            return "Blue";
+        case COLOR::red:
+            return "Red";
+        case COLOR::green:
+            return "Green";
+        case COLOR::yellow:
+            return "Yellow";
+        case COLOR::black:
+            return "Black";
+        default:
+            // TO-DO: Add way to debug this more precisely
+            return "Unknown color";
+    }
+}
+
+Card::COLOR colorStringToEnum(QString &colorName) {
+    if (colorName == "Blue") { return Card::COLOR::blue; }
+    if (colorName == "Red") { return Card::COLOR::red; }
+    if (colorName == "Green") { return Card::COLOR::green; }
+    if (colorName == "Yellow") { return Card::COLOR::yellow; }
+    if (colorName == "Black") { return Card::COLOR::black; }
+    // TO-DO: Add way to debug this and return something else for an unknown value
+    return Card::COLOR::black;
+}
