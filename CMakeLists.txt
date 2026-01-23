@@ -19,6 +19,10 @@ set(COMMON_SOURCES
     src/common/message.h
     src/common/messagetype.h
     src/common/networkconfig.h
+    src/common/card.cpp
+    src/common/card.h
+    src/common/deck.cpp
+    src/common/deck.h
 )
 
 set(SERVER_SOURCES
@@ -41,7 +45,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
-        src/common/deck.h src/common/deck.cpp
     )
 else()
     if(ANDROID)
