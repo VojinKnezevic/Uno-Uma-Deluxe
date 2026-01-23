@@ -14,9 +14,13 @@ void Deck::shuffle() {
 Card Deck::drawTopCard() {
     Card topCard = m_cards.last();
     m_cards.pop_back();
+    m_numOfCards--;
     return topCard;
 }
 
-void Deck::addCard(Card card) { m_cards.push_back(card); }
+void Deck::addCard(Card card) {
+    m_cards.push_back(card);
+    m_numOfCards++;
+}
 
 bool Deck::isEmpty() { return m_cards.empty(); }

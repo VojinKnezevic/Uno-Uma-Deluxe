@@ -18,7 +18,7 @@ public:
 
 private:
     QVector<Card> m_cards;
-    unsigned m_numOfCards;
+    unsigned m_numOfCards = 108;
 };
 
 #endif // DECK_H
