@@ -39,6 +39,8 @@ set(PROJECT_SOURCES
     src/ui/mainwindow.cpp
     src/ui/mainwindow.h
     src/ui/mainwindow.ui
+    src/ui/cardrenderer.cpp
+    src/ui/cardrenderer.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
