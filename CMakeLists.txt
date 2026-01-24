@@ -13,6 +13,8 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
+    src/common/chatmessage.cpp
+    src/common/chatmessage.h
     src/common/lobbystate.cpp
     src/common/lobbystate.h
     src/common/message.cpp
@@ -85,3 +87,5 @@ install(TARGETS uno-uma-deluxe
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(uno-uma-deluxe)
 endif()
+
+add_subdirectory(tests)
