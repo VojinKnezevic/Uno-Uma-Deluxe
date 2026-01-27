@@ -17,6 +17,8 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+    delete jlw;
+    delete sw;
 }
 
 void MainWindow::createLobbyPressed() {
@@ -24,11 +26,13 @@ void MainWindow::createLobbyPressed() {
 }
 
 void MainWindow::joinLobbyPressed() {
+    delete jlw;
     jlw = new JoinLobbyWindow(this);
     jlw->open();
 }
 
 void MainWindow::settingsPressed() {
+    delete sw;
     sw = new SettingsWindow(this);
     sw->open();
 }

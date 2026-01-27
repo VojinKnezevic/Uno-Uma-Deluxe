@@ -21,8 +21,8 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    JoinLobbyWindow *jlw;
-    SettingsWindow *sw;
+    JoinLobbyWindow *jlw = nullptr;
+    SettingsWindow *sw = nullptr;
 
 private slots:
     void createLobbyPressed();
