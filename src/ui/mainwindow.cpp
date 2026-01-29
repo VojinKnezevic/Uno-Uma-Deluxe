@@ -61,6 +61,7 @@ void MainWindow::createLobbyPressed() {
     // Create lobby code
 
     ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
+    ui->pbReady->hide();
 }
 
 void MainWindow::joinLobbyPressed() {

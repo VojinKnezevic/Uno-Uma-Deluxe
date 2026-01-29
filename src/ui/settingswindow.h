@@ -20,6 +20,7 @@ private:
 
 private slots:
     void saveData();
+    void avatarChanged();
 };
 
 #endif // SETTINGSWINDOW_H
