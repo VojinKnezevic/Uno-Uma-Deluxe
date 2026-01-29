@@ -16,6 +16,9 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
+    static const int MainMenuIndex = 0;
+    static const int LobbyIndex = 1;
+
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
@@ -25,8 +28,11 @@ private:
     SettingsWindow *sw = nullptr;
 
 private slots:
+    // Main Menu
     void createLobbyPressed();
     void joinLobbyPressed();
     void settingsPressed();
+    // Lobby
+    void backFromLobbyPressed();
 };
 #endif // MAINWINDOW_H
