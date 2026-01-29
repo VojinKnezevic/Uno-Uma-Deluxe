@@ -1,5 +1,9 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QPixmap>
+#include <QLabel>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -18,6 +22,32 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
+
+    // Example user for user list
+    auto dummyUserLayout = new QHBoxLayout();
+    QPixmap avatarPixmap("../../resources/avatars/avatar0");
+    auto dummyAvatar = new QLabel();
+    dummyAvatar->setPixmap(avatarPixmap.scaledToWidth(64));
+    auto dummyUsername = new QLabel("Neki lik neznammmmmm");
+    dummyUserLayout->addWidget(dummyAvatar);
+    dummyUserLayout->addWidget(dummyUsername);
+    dummyUserLayout->addStretch(1);
+    //ui->vlUsers->removeItem(ui->vlUsers->itemAt(0));
+    //delete ui->vlUsers->itemAt(0);
+    ui->vlUsers->insertLayout(ui->vlUsers->count() - 1, dummyUserLayout);
+    //ui->vlUsers->addLayout(dummyUserLayout);
+    //ui->vlUsers->addStretch(1);
+
+    // Example chat messages
+    auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
+    if (saLayout != nullptr){
+        for (int i = 0; i < 50; i++){
+            auto dummyMsg = new QLabel(QString("Neki lik: Hello there, message num %0").arg(i));
+            saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
+        }
+        auto dummyMsg = new QLabel(QString("Neki lik: Gotta send a really really long text to see if how this will look in the chatbox"));
+        saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
+    }
 }
 
 MainWindow::~MainWindow()
