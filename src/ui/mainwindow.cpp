@@ -32,20 +32,18 @@ MainWindow::MainWindow(QWidget *parent)
     dummyUserLayout->addWidget(dummyAvatar);
     dummyUserLayout->addWidget(dummyUsername);
     dummyUserLayout->addStretch(1);
-    //ui->vlUsers->removeItem(ui->vlUsers->itemAt(0));
-    //delete ui->vlUsers->itemAt(0);
     ui->vlUsers->insertLayout(ui->vlUsers->count() - 1, dummyUserLayout);
-    //ui->vlUsers->addLayout(dummyUserLayout);
-    //ui->vlUsers->addStretch(1);
 
     // Example chat messages
     auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
     if (saLayout != nullptr){
         for (int i = 0; i < 50; i++){
             auto dummyMsg = new QLabel(QString("Neki lik: Hello there, message num %0").arg(i));
+            dummyMsg->setWordWrap(true);
             saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
         }
         auto dummyMsg = new QLabel(QString("Neki lik: Gotta send a really really long text to see if how this will look in the chatbox"));
+        dummyMsg->setWordWrap(true);
         saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
     }
 }
