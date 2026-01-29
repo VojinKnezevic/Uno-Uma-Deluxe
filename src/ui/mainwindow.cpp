@@ -4,6 +4,7 @@
 #include <QVBoxLayout>
 #include <QPixmap>
 #include <QLabel>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -66,6 +67,19 @@ void MainWindow::joinLobbyPressed() {
     delete jlw;
     jlw = new JoinLobbyWindow(this);
     jlw->open();
+
+    connect(jlw, &QDialog::accepted, this, &MainWindow::joinedLobby);
+}
+
+void MainWindow::joinedLobby(){
+    // TODO
+    // Join lobby code
+
+    QMessageBox msgbox;
+    msgbox.setText("joined lobby successfully");
+    msgbox.exec();
+
+    ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
 }
 
 void MainWindow::settingsPressed() {

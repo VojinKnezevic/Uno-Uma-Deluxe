@@ -31,6 +31,7 @@ private slots:
     // Main Menu
     void createLobbyPressed();
     void joinLobbyPressed();
+    void joinedLobby();
     void settingsPressed();
     // Lobby
     void backFromLobbyPressed();
