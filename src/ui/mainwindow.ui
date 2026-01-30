@@ -214,9 +214,6 @@
           </property>
          </widget>
         </item>
-        <item row="8" column="5">
-         <widget class="QLineEdit" name="leChatInput"/>
-        </item>
         <item row="8" column="1">
          <widget class="QLineEdit" name="leIP">
           <property name="text">
@@ -321,6 +318,9 @@
           </property>
          </widget>
         </item>
+        <item row="8" column="5">
+         <widget class="ChatInput" name="leChatInput"/>
+        </item>
        </layout>
       </widget>
      </widget>
@@ -339,6 +339,13 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ChatInput</class>
+   <extends>QLineEdit</extends>
+   <header location="global">chatinput.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

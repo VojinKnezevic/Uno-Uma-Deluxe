@@ -45,6 +45,15 @@ set(PROJECT_SOURCES
     src/ui/uiutils.cpp
     src/ui/chatbox.h
     src/ui/chatbox.cpp
+    src/ui/chatinput.h
+    src/ui/chatinput.cpp
+)
+
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

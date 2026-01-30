@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "chatinput.h"
 #include "../client/config.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -25,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
     connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
+    connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
 }
 
 MainWindow::~MainWindow()
@@ -106,7 +108,9 @@ void MainWindow::backFromLobbyPressed() {
 
 void MainWindow::chatSendPressed()
 {
+    QString msg = ui->leChatInput->text();
+    if (msg.isEmpty()) return;
     Config &conf = Config::getConfig();
-    chatbox->addMsg(conf.mUsername, ui->leChatInput->text());
+    chatbox->addMsg(conf.mUsername, msg);
     ui->leChatInput->clear();
 }
