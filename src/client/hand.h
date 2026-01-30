@@ -9,7 +9,7 @@ public:
     Hand();
     void selectCard(Card card);
     Card getSelectedCard();
-    void render(QPainter painter);
+    void render(QPainter *painter);
 
 private:
     QVector<Card> m_cards;

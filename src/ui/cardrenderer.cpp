@@ -1,18 +1,42 @@
 #include "cardrenderer.h"
 
-CardRenderer::CardRenderer(): m_cardSize(QSize()) {}
+CardRenderer::CardRenderer(Card *card)
+    : QGraphicsObject(), m_card(card) {}
 
-void CardRenderer::render(QPainter painter, Card card, QRect rectangle) {
-    QString colorName = card.colorEnumToString();
-    if (colorName == "Blue") { painter.setBrush(QColor(0, 0, 205)); }
-    if (colorName == "Red") { painter.setBrush(QColor(255, 0, 0)); }
-    if (colorName == "Green") { painter.setBrush(QColor(50, 205, 50)); }
-    if (colorName == "Yellow") { painter.setBrush(QColor(255, 255, 51)); }
-    if (colorName == "Black") { painter.setBrush(QColor(0, 0, 0)); }
+CardRenderer::~CardRenderer() { delete m_card; }
 
-    painter.drawRoundedRect(rectangle, 5, 5);
+QRect CardRenderer::getBoundRectangle() { return QRect(0, 0, CardRenderer::getCardWidth(), CardRenderer::getCardHeight()); }
+
+void CardRenderer::render(QPainter *painter) {
+    QPixmap cardImage;
+    QString imagePath;
+
+    if (m_isCardVisibleForPlayer) {
+        imagePath = getImage(m_card);
+    }
+    else {
+        // TO-DO: Add actual path after images are created
+        imagePath = QString("placeholder path");
+    }
+
+    cardImage.load(imagePath);
+    painter->drawPixmap(0, 0, m_cardWidth, m_cardHeight, cardImage);
 }
 
-void CardRenderer::setCardSize(QSize size) { m_cardSize = size; }
+void CardRenderer::setVisibility(bool visibility) { m_isCardVisibleForPlayer = visibility; }
 
-QSize CardRenderer::getCardSize() { return m_cardSize; }
+bool CardRenderer::getVisibility() { return m_isCardVisibleForPlayer; }
+
+void CardRenderer::setCardWidth(int width) { m_cardWidth = width; }
+
+void CardRenderer::setCardHeight(int height) { m_cardHeight = height; }
+
+int CardRenderer::getCardWidth() { return m_cardWidth; }
+
+int CardRenderer::getCardHeight() { return m_cardHeight; }
+
+// TO-DO: Add actual path after images are created
+QString CardRenderer::getImage(Card *card) {
+    std::string path = "placeholder";
+    return QString::fromStdString(path);
+}
