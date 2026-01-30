@@ -3,6 +3,7 @@
 
 #include "joinlobbywindow.h"
 #include "settingswindow.h"
+#include "userlist.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -26,6 +27,12 @@ private:
     Ui::MainWindow *ui;
     JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
+
+    Userlist* userlist = nullptr;
+
+    bool host = false;
+
+    void switchToLobby();
 
 private slots:
     // Main Menu

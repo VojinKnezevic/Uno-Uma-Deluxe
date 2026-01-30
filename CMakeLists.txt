@@ -39,6 +39,10 @@ set(PROJECT_SOURCES
     src/ui/settingswindow.cpp
     src/ui/settingswindow.h
     src/ui/settingswindow.ui
+    src/ui/userlist.h
+    src/ui/userlist.cpp
+    src/ui/uiutils.h
+    src/ui/uiutils.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

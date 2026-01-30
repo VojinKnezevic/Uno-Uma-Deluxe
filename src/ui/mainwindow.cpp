@@ -5,6 +5,7 @@
 #include <QPixmap>
 #include <QLabel>
 #include <QMessageBox>
+#include "uiutils.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -23,17 +24,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
-
-    // Example user for user list
-    auto dummyUserLayout = new QHBoxLayout();
-    QPixmap avatarPixmap("../../resources/avatars/avatar0");
-    auto dummyAvatar = new QLabel();
-    dummyAvatar->setPixmap(avatarPixmap.scaledToWidth(64));
-    auto dummyUsername = new QLabel("Neki lik neznammmmmm");
-    dummyUserLayout->addWidget(dummyAvatar);
-    dummyUserLayout->addWidget(dummyUsername);
-    dummyUserLayout->addStretch(1);
-    ui->vlUsers->insertLayout(ui->vlUsers->count() - 1, dummyUserLayout);
 
     // Example chat messages
     auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
@@ -54,14 +44,39 @@ MainWindow::~MainWindow()
     delete ui;
     delete jlw;
     delete sw;
+
+    delete userlist;
+}
+
+void MainWindow::switchToLobby()
+{
+    // Ready / Start buttons
+    if (host){
+        ui->pbReady->hide();
+        ui->pbStartGame->show();
+    }
+    else {
+        ui->pbReady->show();
+        ui->pbStartGame->hide();
+    }
+
+    // Userlist setup
+    delete userlist;
+    userlist = new Userlist(ui->vlUsers, this);
+
+    // Chatbox setup
+    //auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
+    UIUtils::clearLayout(ui->saChat->layout());
+
+    ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
 }
 
 void MainWindow::createLobbyPressed() {
     // TODO
     // Create lobby code
 
-    ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
-    ui->pbReady->hide();
+    host = true;
+    switchToLobby();
 }
 
 void MainWindow::joinLobbyPressed() {
@@ -80,7 +95,8 @@ void MainWindow::joinedLobby(){
     msgbox.setText("joined lobby successfully");
     msgbox.exec();
 
-    ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
+    host = false;
+    switchToLobby();
 }
 
 void MainWindow::settingsPressed() {
