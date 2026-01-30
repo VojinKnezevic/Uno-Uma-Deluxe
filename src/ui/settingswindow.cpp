@@ -38,5 +38,5 @@ void SettingsWindow::avatarChanged(){
         avatarPath = QString("../../resources/avatars/avatar0.png");
         avatarPixmap.load(avatarPath);
     }
-    ui->lbAvatar->setPixmap(avatarPixmap.scaledToWidth(64));
+    ui->lbAvatar->setPixmap(avatarPixmap);
 }

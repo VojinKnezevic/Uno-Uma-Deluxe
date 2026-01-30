@@ -58,6 +58,21 @@
          <string>cvet</string>
         </property>
        </item>
+       <item>
+        <property name="text">
+         <string>bundeva</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>vatrene pločice</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>mandelbrot</string>
+        </property>
+       </item>
       </widget>
      </item>
      <item row="2" column="1">
