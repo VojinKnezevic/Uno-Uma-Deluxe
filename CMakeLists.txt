@@ -19,6 +19,12 @@ set(COMMON_SOURCES
     src/common/message.h
     src/common/messagetype.h
     src/common/networkconfig.h
+    src/common/card.cpp
+    src/common/card.h
+    src/common/deck.cpp
+    src/common/deck.h
+    src/common/pile.cpp
+    src/common/pile.h
 )
 
 set(SERVER_SOURCES
@@ -36,6 +42,10 @@ set(PROJECT_SOURCES
     src/ui/gamewindow.h
     src/ui/gamewindow.cpp
     src/ui/gamewindow.ui
+    src/ui/cardrenderer.cpp
+    src/ui/cardrenderer.h
+    src/client/hand.cpp
+    src/client/hand.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
