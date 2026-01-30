@@ -2,7 +2,7 @@
 
 CardRenderer::CardRenderer(): m_cardSize(QSize()) {}
 
-void CardRenderer::render(QPainter painter, Card card, QRect rectangle) {
+void CardRenderer::render(QPainter &painter, Card card, QRect rectangle) {
     QString colorName = card.colorEnumToString();
     if (colorName == "Blue") { painter.setBrush(QColor(0, 0, 205)); }
     if (colorName == "Red") { painter.setBrush(QColor(255, 0, 0)); }

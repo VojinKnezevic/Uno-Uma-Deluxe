@@ -11,7 +11,7 @@ class CardRenderer
 {
 public:
     CardRenderer();
-    void render(QPainter painter, Card card, QRect rectangle);
+    void render(QPainter &painter, Card card, QRect rectangle);
     void setCardSize(QSize size);
     QSize getCardSize();
 
