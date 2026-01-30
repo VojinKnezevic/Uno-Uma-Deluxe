@@ -27,6 +27,9 @@ public:
     QString colorEnumToString();
     COLOR colorStringToEnum(QString &colorName);
 
+    QString typeEnumToString();
+    SPECIAL_CARD typeStringToEnum(QString &specialCardName);
+
 private:
     COLOR m_color = black;
     SPECIAL_CARD m_type = not_special;

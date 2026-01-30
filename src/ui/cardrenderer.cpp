@@ -15,8 +15,7 @@ void CardRenderer::render(QPainter *painter) {
         imagePath = getImage(m_card);
     }
     else {
-        // TO-DO: Add actual path after images are created
-        imagePath = QString("placeholder path");
+        imagePath = QString("../../resources/cards/CardBack.png");
     }
 
     cardImage.load(imagePath);
@@ -35,8 +34,28 @@ int CardRenderer::getCardWidth() { return m_cardWidth; }
 
 int CardRenderer::getCardHeight() { return m_cardHeight; }
 
-// TO-DO: Add actual path after images are created
 QString CardRenderer::getImage(Card *card) {
-    std::string path = "placeholder";
+    std::string path = "../../resources/cards/";
+    std::string colorName = card->colorEnumToString().toStdString();
+    std::string specialTypeName = card->typeEnumToString().toStdString();
+
+    if (colorName == "Black") {
+        if (specialTypeName == "Wild") { path += "wild.png"; }
+        else { path += "wild_draw_four.png"; }
+    }
+    else {
+        path += colorName;
+
+        if (card->typeEnumToString() == "Regular") {
+            path += std::to_string(card->numberValue()) + ".png";
+        } else if (specialTypeName == "Reverse") {
+            path += "reverse.png";
+        } else if (specialTypeName == "Skip") {
+            path += "skip.png";
+        } else if (specialTypeName == "Draw_Two") {
+            path += "draw_two.png";
+        }
+    }
+
     return QString::fromStdString(path);
 }

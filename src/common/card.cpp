@@ -52,7 +52,7 @@ QString Card::colorEnumToString() {
     }
 }
 
-Card::COLOR colorStringToEnum(QString &colorName) {
+Card::COLOR Card::colorStringToEnum(QString &colorName) {
     if (colorName == "Blue") { return Card::COLOR::blue; }
     if (colorName == "Red") { return Card::COLOR::red; }
     if (colorName == "Green") { return Card::COLOR::green; }
@@ -60,4 +60,35 @@ Card::COLOR colorStringToEnum(QString &colorName) {
     if (colorName == "Black") { return Card::COLOR::black; }
     // TO-DO: Add way to debug this and return something else for an unknown value
     return Card::COLOR::black;
+}
+
+// TO-DO: Add way to handle unknown special card types
+QString Card::typeEnumToString() {
+    switch (m_type) {
+    case SPECIAL_CARD::reverse:
+        return "Reverse";
+    case SPECIAL_CARD::skip:
+        return "Skip";
+    case SPECIAL_CARD::draw_two:
+        return "Draw_Two";
+    case SPECIAL_CARD::wild:
+        return "Wild";
+    case SPECIAL_CARD::wild_draw_four:
+        return "Wild_Draw_Four";
+    case SPECIAL_CARD::not_special:
+        return "Regular";
+    default:
+        return "Regular";
+    }
+}
+
+// TO-DO: Add way to handle unknown special card types
+Card::SPECIAL_CARD Card::typeStringToEnum(QString &specialCardName) {
+    if (specialCardName == "Regular") { return SPECIAL_CARD::not_special; }
+    if (specialCardName == "Wild_Draw_Four") { return SPECIAL_CARD::wild_draw_four; }
+    if (specialCardName == "Wild") { return SPECIAL_CARD::wild; }
+    if (specialCardName == "Draw_Two") { return SPECIAL_CARD::draw_two; }
+    if (specialCardName == "Skip") { return SPECIAL_CARD::skip; }
+    if (specialCardName == "Reverse") { return SPECIAL_CARD::reverse; }
+    return SPECIAL_CARD::not_special;
 }
