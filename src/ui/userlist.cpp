@@ -29,9 +29,15 @@ void Userlist::addUser(int avatar, QString username, bool host)
 {
     auto userLayout = new QHBoxLayout();
     QPixmap avatarPixmap(avatarPath.arg(avatar));
+    if (avatarPixmap.isNull()){
+        avatarPixmap.load(avatarPath.arg(0));
+    }
+
     auto avatarLabel = new QLabel();
     avatarLabel->setPixmap(avatarPixmap.scaledToWidth(64));
+
     auto usernameLabel = new QLabel(username);
+
     userLayout->addWidget(avatarLabel);
     userLayout->addWidget(usernameLabel);
     userLayout->addStretch();
