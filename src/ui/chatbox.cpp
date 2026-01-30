@@ -20,5 +20,6 @@ void Chatbox::addMsg(QString username, QString msg)
 {
     auto msgLabel = new QLabel(username + ": " + msg);
     msgLabel->setWordWrap(true);
+    msgLabel->setTextFormat(Qt::PlainText);
     ulayout->addWidget(msgLabel);
 }

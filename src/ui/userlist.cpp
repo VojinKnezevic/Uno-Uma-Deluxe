@@ -37,6 +37,7 @@ void Userlist::addUser(int avatar, QString username, bool host)
     avatarLabel->setPixmap(avatarPixmap.scaledToWidth(64));
 
     auto usernameLabel = new QLabel(username);
+    usernameLabel->setTextFormat(Qt::PlainText);
 
     userLayout->addWidget(avatarLabel);
     userLayout->addWidget(usernameLabel);
