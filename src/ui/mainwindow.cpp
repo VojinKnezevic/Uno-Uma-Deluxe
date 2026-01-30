@@ -1,11 +1,11 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "../client/config.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QPixmap>
 #include <QLabel>
 #include <QMessageBox>
-#include "uiutils.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -24,19 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
-
-    // Example chat messages
-    auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
-    if (saLayout != nullptr){
-        for (int i = 0; i < 50; i++){
-            auto dummyMsg = new QLabel(QString("Neki lik: Hello there, message num %0").arg(i));
-            dummyMsg->setWordWrap(true);
-            saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
-        }
-        auto dummyMsg = new QLabel(QString("Neki lik: Gotta send a really really long text to see if how this will look in the chatbox"));
-        dummyMsg->setWordWrap(true);
-        saLayout->insertWidget(saLayout->count() - 1, dummyMsg);
-    }
+    connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
 }
 
 MainWindow::~MainWindow()
@@ -46,6 +34,7 @@ MainWindow::~MainWindow()
     delete sw;
 
     delete userlist;
+    delete chatbox;
 }
 
 void MainWindow::switchToLobby()
@@ -65,8 +54,11 @@ void MainWindow::switchToLobby()
     userlist = new Userlist(ui->vlUsers, this);
 
     // Chatbox setup
-    //auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
-    UIUtils::clearLayout(ui->saChat->layout());
+    delete chatbox;
+    auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
+    if (saLayout == nullptr) throw;
+    chatbox = new Chatbox(saLayout, this);
+
 
     ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
 }
@@ -110,4 +102,11 @@ void MainWindow::backFromLobbyPressed() {
     // tell the server we're leaving the lobby
 
     ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
+}
+
+void MainWindow::chatSendPressed()
+{
+    Config &conf = Config::getConfig();
+    chatbox->addMsg(conf.mUsername, ui->leChatInput->text());
+    ui->leChatInput->clear();
 }

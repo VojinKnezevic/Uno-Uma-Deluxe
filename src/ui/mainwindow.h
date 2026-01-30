@@ -4,6 +4,7 @@
 #include "joinlobbywindow.h"
 #include "settingswindow.h"
 #include "userlist.h"
+#include "chatbox.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -29,6 +30,7 @@ private:
     SettingsWindow *sw = nullptr;
 
     Userlist* userlist = nullptr;
+    Chatbox* chatbox = nullptr;
 
     bool host = false;
 
@@ -42,5 +44,6 @@ private slots:
     void settingsPressed();
     // Lobby
     void backFromLobbyPressed();
+    void chatSendPressed();
 };
 #endif // MAINWINDOW_H

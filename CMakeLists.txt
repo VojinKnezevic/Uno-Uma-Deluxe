@@ -43,6 +43,8 @@ set(PROJECT_SOURCES
     src/ui/userlist.cpp
     src/ui/uiutils.h
     src/ui/uiutils.cpp
+    src/ui/chatbox.h
+    src/ui/chatbox.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
