@@ -10,13 +10,12 @@ public:
 
     unsigned getNumOfCards();
     Card throwCard(unsigned index);
-    void takeCard(Card *card);
+    void takeCard(CardRenderer *card);
     QString getUsername();
 
 private:
     QString m_username;
-    Hand m_hand;
-    unsigned m_numOfCards;
+    QVector<CardRenderer*> m_hand;
 };
 
 #endif // PLAYER_H
