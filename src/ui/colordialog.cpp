@@ -9,8 +9,6 @@
 ColorDialog::ColorDialog(QWidget* parent) : QDialog(parent)
     , ui(new Ui::ColorDialog){
     ui->setupUi(this);
-
-    connect(ui->pbChoose,&QPushButton::clicked,this,&ColorDialog::colorChosen);
 }
 
 ColorDialog::~ColorDialog()
