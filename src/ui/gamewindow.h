@@ -1,6 +1,11 @@
 #ifndef GAMEWINDOW_H
 #define GAMEWINDOW_H
 
+#include"../client/hand.h"
+#include"cardrenderer.h"
+#include"../common/pile.h"
+#include"../common/deck.h"
+#include"../common/card.h"
 #include <QDialog>
 #include <QMainWindow>
 
@@ -18,6 +23,14 @@ public:
 
 private:
     Ui::GameWindow *ui;
+
+signals:
+
+public slots:
+
+
+private slots:
+
 };
 
 #endif // GAMEWINDOW_H

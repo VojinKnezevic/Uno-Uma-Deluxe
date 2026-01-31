@@ -54,6 +54,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
+        src/ui/colordialog.ui
+        src/ui/colordialog.cpp src/ui/colordialog.h
     )
 else()
     if(ANDROID)
