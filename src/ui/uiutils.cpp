@@ -12,3 +12,12 @@ void UIUtils::clearLayout(QLayout *layout)
         delete qli;
     }
 }
+
+void UIUtils::setAvatar(QLabel *label, int avatar, int width)
+{
+    QPixmap avatarPixmap(avatarPath.arg(avatar));
+    if (avatarPixmap.isNull()){
+        avatarPixmap.load(avatarPath.arg(0));
+    }
+    label->setPixmap(avatarPixmap.scaledToWidth(64));
+}

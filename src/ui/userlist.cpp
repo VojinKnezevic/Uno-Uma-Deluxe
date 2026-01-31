@@ -4,7 +4,6 @@
 #include "uiutils.h"
 #include "../client/config.h"
 
-const QString Userlist::avatarPath = "../../resources/avatars/avatar%0.png";
 const QString Userlist::crownPath = "../../resources/avatars/crown.png";
 
 Userlist::Userlist(QVBoxLayout* ulayout, QObject *parent)
@@ -28,13 +27,9 @@ void Userlist::clearUsers()
 void Userlist::addUser(int avatar, QString username, bool host)
 {
     auto userLayout = new QHBoxLayout();
-    QPixmap avatarPixmap(avatarPath.arg(avatar));
-    if (avatarPixmap.isNull()){
-        avatarPixmap.load(avatarPath.arg(0));
-    }
 
     auto avatarLabel = new QLabel();
-    avatarLabel->setPixmap(avatarPixmap.scaledToWidth(64));
+    UIUtils::setAvatar(avatarLabel, avatar, 64);
 
     auto usernameLabel = new QLabel(username);
     usernameLabel->setWordWrap(true);
