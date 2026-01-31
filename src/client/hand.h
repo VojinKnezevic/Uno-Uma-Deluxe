@@ -2,19 +2,35 @@
 #define HAND_H
 
 #include "../ui/cardrenderer.h"
+#include <QGraphicsScene>
 
-class Hand
+class Hand: public QGraphicsScene
 {
+    Q_OBJECT
+
 public:
     Hand();
-    void selectCard(Card card);
-    Card getSelectedCard();
-    void render(QPainter painter);
+
+    void setCardPosition(CardRenderer *card, int index);
+    void newCardPlacement(CardRenderer *card);
+    void updateCardPlacement();
+    void updateHand();
+
+    void selectIndex(int index);
+    int getIndex();
+    Card selectedCard();
+
+signals:
+    void selectCard(CardRenderer *card);
+
+public slots:
+    void addCard(CardRenderer *card, int index);
+    void removeCard(CardRenderer *card);
 
 private:
-    QVector<Card> m_cards;
-    int m_selectedIndex = -1;
-    Card m_selectedCard;
+    QVector<CardRenderer*> m_renderedCards;
+    int m_selectedIndex;
+    CardRenderer *m_selectedCard;
 };
 
 #endif // HAND_H
