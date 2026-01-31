@@ -1,4 +1,5 @@
 #include "config.h"
+#include <Paths.h>
 
 #include <QFile>
 #include <QJsonObject>
@@ -10,7 +11,7 @@ Config &Config::getConfig() {
 }
 
 Config::Config() {
-    QFile configFile(configFilePath);
+    QFile configFile(Paths::config);
 
     if (!configFile.open(QIODevice::ReadOnly)) {
         return;
@@ -27,7 +28,7 @@ Config::Config() {
 }
 
 Config::~Config() {
-    QFile configFile(configFilePath);
+    QFile configFile(Paths::config);
 
     if (!configFile.open(QIODevice::WriteOnly)) {
         return;

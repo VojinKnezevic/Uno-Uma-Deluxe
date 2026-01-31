@@ -2,6 +2,7 @@
 #include "ui_settingswindow.h"
 #include "../client/config.h"
 #include <QComboBox>
+#include <uiutils.h>
 
 SettingsWindow::SettingsWindow(QWidget *parent)
     : QDialog(parent)
@@ -32,11 +33,5 @@ void SettingsWindow::saveData()
 }
 
 void SettingsWindow::avatarChanged(){
-    QString avatarPath = QString("../../resources/avatars/avatar%0.png").arg(ui->cbAvatar->currentIndex());
-    QPixmap avatarPixmap(avatarPath);
-    if (avatarPixmap.isNull()){
-        avatarPath = QString("../../resources/avatars/avatar0.png");
-        avatarPixmap.load(avatarPath);
-    }
-    ui->lbAvatar->setPixmap(avatarPixmap);
+    UIUtils::setAvatar(ui->lbAvatar, ui->cbAvatar->currentIndex(), 128);
 }

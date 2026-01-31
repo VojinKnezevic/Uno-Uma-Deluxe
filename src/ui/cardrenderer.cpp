@@ -1,4 +1,5 @@
 #include "cardrenderer.h"
+#include <Paths.h>
 
 CardRenderer::CardRenderer(Card *card)
     : QGraphicsObject(), m_card(card) {}
@@ -18,7 +19,7 @@ void CardRenderer::render(QPainter *painter, QRect rectangle) {
         imagePath = getImage(m_card);
     }
     else {
-        imagePath = QString("../../resources/cards/CardBack.png");
+        imagePath = Paths::cardBack;
     }
 
     cardImage.load(imagePath);
@@ -40,7 +41,7 @@ int CardRenderer::getCardHeight() { return m_cardHeight; }
 Card CardRenderer::getCard() { return *m_card; }
 
 QString CardRenderer::getImage(Card *card) {
-    std::string path = "../../resources/cards/";
+    std::string path = Paths::cards.toStdString();
     std::string colorName = card->colorEnumToString().toStdString();
     std::string specialTypeName = card->typeEnumToString().toStdString();
 

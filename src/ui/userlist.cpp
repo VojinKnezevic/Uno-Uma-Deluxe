@@ -1,10 +1,10 @@
 #include "userlist.h"
-#include <QPixmap>
-#include <QLabel>
 #include "uiutils.h"
 #include "../client/config.h"
+#include <Paths.h>
 
-const QString Userlist::crownPath = "../../resources/avatars/crown.png";
+#include <QPixmap>
+#include <QLabel>
 
 Userlist::Userlist(QVBoxLayout* ulayout, QObject *parent)
     : ulayout(ulayout)
@@ -40,7 +40,7 @@ void Userlist::addUser(int avatar, QString username, bool host)
     userLayout->addStretch();
 
     if (host){
-        QPixmap crownPixmap(crownPath);
+        QPixmap crownPixmap(Paths::crown);
         auto crownLabel = new QLabel();
         crownLabel->setPixmap(crownPixmap.scaledToWidth(32));
         userLayout->addWidget(crownLabel);

@@ -1,12 +1,14 @@
 #include "gamewindow.h"
 #include "ui_gamewindow.h"
 #include "colordialog.h"
+#include <Paths.h>
+
 GameWindow::GameWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
 {
     ui->setupUi(this);
-    QPixmap bkgnd("../../resources/nhnn9whdahz71.png");
+    QPixmap bkgnd(Paths::gameBackground);
     bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
     QPalette palette;
     palette.setBrush(QPalette::Window, bkgnd);

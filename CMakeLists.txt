@@ -90,6 +90,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
+        src/common/Paths.h
     )
 else()
     if(ANDROID)

@@ -15,9 +15,6 @@ private:
     Config(const Config&) = delete;
     void operator=(const Config&) = delete;
     ~Config();
-
-    inline static const char* configFilePath = "config.json";
-
 };
 
 #endif // CONFIG_H

@@ -6,8 +6,6 @@
 
 namespace UIUtils
 {
-    const QString avatarPath = "../../resources/avatars/avatar%0.png";
-
     void clearLayout(QLayout* layout);
     void setAvatar(QLabel* label, int avatar, int width);
 };

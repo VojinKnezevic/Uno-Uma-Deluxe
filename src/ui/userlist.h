@@ -13,7 +13,6 @@ public:
 private:
     // qvector of playerinfo or pointer to lobbystate or smth like that
     QVBoxLayout* ulayout;
-    static const QString crownPath;
 
     void clearUsers();
     void addUser(int avatar, QString username, bool host);
