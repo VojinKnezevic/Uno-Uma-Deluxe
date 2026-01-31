@@ -12,6 +12,7 @@ public:
     Card topCard();
     void setTopColor(QString &color);
     QString topColor();
+    bool isEmpty();
 
 private:
     QVector<Card> m_cards;

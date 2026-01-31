@@ -1,17 +1,12 @@
 #include "card.h"
 
-Card::Card() {}
+Card::Card(Card::COLOR color, Card::SPECIAL_CARD type, int number)
+    : m_color(color), m_type(type), m_number(number) {}
+
+Card::Card(Card &card)
+    : m_color(card.color()), m_type(card.type()), m_number(card.numberValue()) {}
 
 Card::~Card() {}
-
-Card::Card(Card::COLOR color, int number)
-    : m_color(color), m_number(number) {}
-
-Card::Card(Card::COLOR color, Card::SPECIAL_CARD type)
-    : m_color(color), m_type(type) {}
-
-Card::Card(Card::SPECIAL_CARD type)
-    : m_type(type) {}
 
 Card::COLOR Card::color() const { return m_color; }
 
@@ -25,13 +20,13 @@ bool Card::operator==(const Card &card) const {
 
 bool Card::operator!=(const Card &card) const { return !(*this == card); }
 
-bool Card::canBePlayed(const Card &card, const Card &currentTopCard) const {
-    if (card.type() == wild || card.type() == wild_draw_four) { return true; }
-    if (card.color() == currentTopCard.color()) { return true; }
-    if (card.numberValue() != -1) {
-        if (card.numberValue() == currentTopCard.numberValue()) { return true; }
+bool Card::canBePlayed(const Card &currentTopCard) const {
+    if (this->type() == wild || this->type() == wild_draw_four) { return true; }
+    if (this->color() == currentTopCard.color()) { return true; }
+    if (this->numberValue() != -1) {
+        if (this->numberValue() == currentTopCard.numberValue()) { return true; }
     }
-    return card.type() == currentTopCard.type();
+    return this->type() == currentTopCard.type();
 }
 
 QString Card::colorEnumToString() {
