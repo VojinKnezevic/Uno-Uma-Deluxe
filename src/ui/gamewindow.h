@@ -29,9 +29,15 @@ private:
     Ui::GameWindow *ui;
     QString m_selectedColor;
 
+protected:
+    void closeEvent(QCloseEvent *event) override;
+
 public slots:
     void colorChanged(QString &color);
     void pileIntialization(QString cardType, QString color, int value);
+
+signals:
+    void closed();
 };
 
 #endif // GAMEWINDOW_H

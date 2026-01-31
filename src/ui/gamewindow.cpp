@@ -3,6 +3,8 @@
 #include "colordialog.h"
 #include <Paths.h>
 
+#include <QCloseEvent>
+
 GameWindow::GameWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
@@ -33,6 +35,14 @@ QString GameWindow::selectedColor(){
 
 void GameWindow::setSelectedColor(QString &color){
     this->m_selectedColor=color;
+}
+
+void GameWindow::closeEvent(QCloseEvent *event)
+{
+    // TODO : tell server we left, etc.
+
+    emit(closed());
+    event->accept();
 }
 
 void GameWindow::colorChanged(QString &color){}

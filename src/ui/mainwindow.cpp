@@ -37,6 +37,7 @@ MainWindow::~MainWindow()
     delete ui;
     delete jlw;
     delete sw;
+    delete gw;
 
     delete userlist;
     delete chatbox;
@@ -66,6 +67,11 @@ void MainWindow::switchToLobby()
 
 
     ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
+}
+
+void MainWindow::switchToMenu()
+{
+    ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
 }
 
 void MainWindow::createLobbyPressed() {
@@ -106,7 +112,7 @@ void MainWindow::backFromLobbyPressed() {
     // TODO
     // tell the server we're leaving the lobby
 
-    ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
+    switchToMenu();
 }
 
 void MainWindow::chatSendPressed()
@@ -120,8 +126,15 @@ void MainWindow::chatSendPressed()
 
 void MainWindow::startGamePressed()
 {
-    // FIXME
-    GameWindow* gw = new GameWindow();
+    delete gw;
+    gw = new GameWindow();
+    connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
     gw->show();
     this->hide();
+}
+
+void MainWindow::gameWindowClosed()
+{
+    this->show();
+    switchToMenu();
 }
