@@ -9,6 +9,8 @@
 #include <QDialog>
 #include <QMainWindow>
 #include <QGraphicsScene>
+#include <QLabel>
+#include <QGraphicsView>
 
 namespace Ui {
 class GameWindow;
@@ -28,6 +30,14 @@ public:
 private:
     Ui::GameWindow *ui;
     QString m_selectedColor;
+
+    QLabel* playerAvatars[4];
+    QLabel* playerNames[4];
+    QGraphicsView* playerGraphicsViews[4];
+
+    void initPlayerArrays();
+    void setupPlayer(int playerIndex, QString username, int avatar);
+    void setupPlayer(int playerIndex);
 
 protected:
     void closeEvent(QCloseEvent *event) override;

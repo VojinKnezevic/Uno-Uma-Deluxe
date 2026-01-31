@@ -21,5 +21,5 @@ void UIUtils::setAvatar(QLabel *label, int avatar, int width)
     if (avatarPixmap.isNull()){
         avatarPixmap.load(Paths::avatars.arg(0));
     }
-    label->setPixmap(avatarPixmap.scaledToWidth(64));
+    label->setPixmap(avatarPixmap.scaledToWidth(width));
 }

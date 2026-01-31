@@ -70,6 +70,9 @@
       <height>125</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer2">
     <property name="geometry">
@@ -84,7 +87,7 @@
    <widget class="QLabel" name="lbP1Name">
     <property name="geometry">
      <rect>
-      <x>410</x>
+      <x>550</x>
       <y>530</y>
       <width>100</width>
       <height>40</height>
@@ -97,10 +100,10 @@
    <widget class="QLabel" name="lbP1Avatar">
     <property name="geometry">
      <rect>
-      <x>510</x>
-      <y>530</y>
-      <width>91</width>
-      <height>41</height>
+      <x>410</x>
+      <y>440</y>
+      <width>128</width>
+      <height>128</height>
      </rect>
     </property>
     <property name="text">
@@ -110,8 +113,8 @@
    <widget class="QLabel" name="lbP4Name">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>200</y>
+      <x>150</x>
+      <y>190</y>
       <width>100</width>
       <height>40</height>
      </rect>
@@ -123,10 +126,10 @@
    <widget class="QLabel" name="lbP4Avatar">
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>200</y>
-      <width>100</width>
-      <height>40</height>
+      <x>10</x>
+      <y>100</y>
+      <width>128</width>
+      <height>128</height>
      </rect>
     </property>
     <property name="text">
@@ -136,8 +139,8 @@
    <widget class="QLabel" name="lbP3Name">
     <property name="geometry">
      <rect>
-      <x>485</x>
-      <y>155</y>
+      <x>620</x>
+      <y>160</y>
       <width>100</width>
       <height>40</height>
      </rect>
@@ -149,10 +152,10 @@
    <widget class="QLabel" name="lbP3Avatar">
     <property name="geometry">
      <rect>
-      <x>585</x>
-      <y>155</y>
-      <width>100</width>
-      <height>40</height>
+      <x>490</x>
+      <y>160</y>
+      <width>128</width>
+      <height>128</height>
      </rect>
     </property>
     <property name="text">
@@ -162,8 +165,8 @@
    <widget class="QLabel" name="lbP2Name">
     <property name="geometry">
      <rect>
-      <x>960</x>
-      <y>200</y>
+      <x>1090</x>
+      <y>190</y>
       <width>100</width>
       <height>40</height>
      </rect>
@@ -175,10 +178,10 @@
    <widget class="QLabel" name="lbP2Avatar">
     <property name="geometry">
      <rect>
-      <x>1060</x>
-      <y>200</y>
-      <width>100</width>
-      <height>40</height>
+      <x>960</x>
+      <y>110</y>
+      <width>128</width>
+      <height>128</height>
      </rect>
     </property>
     <property name="text">
@@ -264,7 +267,7 @@
      <x>0</x>
      <y>0</y>
      <width>1400</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
