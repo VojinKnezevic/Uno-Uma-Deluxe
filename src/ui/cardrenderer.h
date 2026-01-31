@@ -1,7 +1,7 @@
 #ifndef CARDRENDERER_H
 #define CARDRENDERER_H
 
-#include "../common/card.h"
+#include <card.h>
 #include <QPainter>
 #include <QRect>
 #include <QGraphicsItem>
@@ -34,9 +34,9 @@ signals:
 
 private:
     Card *m_card;
-    int m_cardHeight = 65;
-    int m_cardWidth = 100;
-    bool m_isCardVisibleForPlayer = true;
+    int m_cardHeight;
+    int m_cardWidth;
+    bool m_isCardVisibleForPlayer;
 };
 
 #endif // CARDRENDERER_H

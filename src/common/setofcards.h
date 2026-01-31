@@ -1,7 +1,7 @@
 #ifndef SETOFCARDS_H
 #define SETOFCARDS_H
 
-#include "card.h"
+#include <card.h>
 #include <QVector>
 
 class SetOfCards

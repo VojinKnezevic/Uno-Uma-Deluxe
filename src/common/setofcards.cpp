@@ -1,4 +1,4 @@
-#include "setofcards.h"
+#include <setofcards.h>
 
 SetOfCards::SetOfCards()
     : m_cards(QVector<Card*>()) {}

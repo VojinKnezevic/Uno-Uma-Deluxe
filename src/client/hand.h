@@ -1,7 +1,7 @@
 #ifndef HAND_H
 #define HAND_H
 
-#include "../ui/cardrenderer.h"
+#include <cardrenderer.h>
 #include <QGraphicsScene>
 
 class Hand: public QGraphicsScene

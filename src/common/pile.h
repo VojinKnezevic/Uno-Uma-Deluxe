@@ -1,7 +1,7 @@
 #ifndef PILE_H
 #define PILE_H
 
-#include "setofcards.h"
+#include <setofcards.h>
 
 class Pile: public SetOfCards
 {

@@ -1,4 +1,4 @@
-#include "card.h"
+#include <card.h>
 
 Card::Card(Card::COLOR color, Card::SPECIAL_CARD type, int number)
     : m_color(color), m_type(type), m_number(number) {}

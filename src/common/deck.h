@@ -3,7 +3,7 @@
 
 #include <algorithm>
 #include <random>
-#include "setofcards.h"
+#include <setofcards.h>
 
 class Deck: public SetOfCards
 {
