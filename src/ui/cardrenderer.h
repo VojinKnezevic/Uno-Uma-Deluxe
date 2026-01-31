@@ -12,11 +12,11 @@ class CardRenderer: public QGraphicsObject
 {
     Q_OBJECT
 public:
-    CardRenderer();
+    CardRenderer(Card *card);
     ~CardRenderer();
 
     QRect getBoundRectangle();
-    void render(QPainter *painter, Card *card, QRect rectangle);
+    void render(QPainter *painter, QRect rectangle);
 
     void setVisibility(bool visibility);
     bool getVisibility();
@@ -29,6 +29,7 @@ public:
     QString getImage(Card* card);
 
 private:
+    Card *m_card;
     int m_cardHeight = 65;
     int m_cardWidth = 100;
     bool m_isCardVisibleForPlayer = true;
