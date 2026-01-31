@@ -37,6 +37,8 @@ int CardRenderer::getCardWidth() { return m_cardWidth; }
 
 int CardRenderer::getCardHeight() { return m_cardHeight; }
 
+Card CardRenderer::getCard() { return *m_card; }
+
 QString CardRenderer::getImage(Card *card) {
     std::string path = "../../resources/cards/";
     std::string colorName = card->colorEnumToString().toStdString();

@@ -11,13 +11,14 @@ class Hand: public QGraphicsScene
 public:
     Hand();
 
-    void cardPlacement();
+    void setCardPosition(CardRenderer *card, int index);
+    void newCardPlacement(CardRenderer *card);
+    void updateCardPlacement();
     void updateHand();
 
     void selectIndex(int index);
     int getIndex();
-    CardRenderer selectedCard();
-    void render(QPainter *painter);
+    Card selectedCard();
 
 signals:
     void selectCard(CardRenderer *card);

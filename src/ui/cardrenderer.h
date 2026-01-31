@@ -25,8 +25,12 @@ public:
     void setCardWidth(int width);
     int getCardHeight();
     int getCardWidth();
+    Card getCard();
 
     QString getImage(Card* card);
+
+signals:
+    void selectCard(CardRenderer *card);
 
 private:
     Card *m_card;
