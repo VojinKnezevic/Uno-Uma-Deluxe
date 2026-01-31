@@ -1,20 +1,17 @@
 #ifndef PILE_H
 #define PILE_H
 
-#include "card.h"
-#include <QVector>
+#include <setofcards.h>
 
-class Pile
+class Pile: public SetOfCards
 {
 public:
     Pile();
-    void addCard(Card card);
     Card topCard();
     void setTopColor(QString &color);
     QString topColor();
 
 private:
-    QVector<Card> m_cards;
     QString m_topCardColor;
 };
 

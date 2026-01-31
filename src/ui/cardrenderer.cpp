@@ -1,8 +1,8 @@
-#include "cardrenderer.h"
+#include <cardrenderer.h>
 #include <Paths.h>
 
 CardRenderer::CardRenderer(Card *card)
-    : QGraphicsObject(), m_card(card) {}
+    : QGraphicsObject(), m_card(card), m_isCardVisibleForPlayer(true) {}
 
 CardRenderer::~CardRenderer() { delete m_card; }
 
@@ -42,24 +42,24 @@ Card CardRenderer::getCard() { return *m_card; }
 
 QString CardRenderer::getImage(Card *card) {
     std::string path = Paths::cards.toStdString();
-    std::string colorName = card->colorEnumToString().toStdString();
-    std::string specialTypeName = card->typeEnumToString().toStdString();
+    std::string colorName = card->colorEnumToString().toLower().toStdString();
+    std::string specialTypeName = card->typeEnumToString().toLower().toStdString();
 
-    if (colorName == "Black") {
-        if (specialTypeName == "Wild") { path += "wild.png"; }
-        else { path += "wild_draw_four.png"; }
+    if (card->color() == Card::COLOR::black) {
+        if (card->type() == Card::SPECIAL_CARD::wild) { path += specialTypeName + ".png"; }
+        else { path += specialTypeName + ".png"; }
     }
     else {
         path += colorName;
 
-        if (card->typeEnumToString() == "Regular") {
+        if (card->type() == Card::SPECIAL_CARD::not_special) {
             path += std::to_string(card->numberValue()) + ".png";
-        } else if (specialTypeName == "Reverse") {
-            path += "reverse.png";
-        } else if (specialTypeName == "Skip") {
-            path += "skip.png";
-        } else if (specialTypeName == "Draw_Two") {
-            path += "draw_two.png";
+        } else if (card->type() == Card::SPECIAL_CARD::reverse) {
+            path += specialTypeName + ".png";
+        } else if (card->type() == Card::SPECIAL_CARD::skip) {
+            path += specialTypeName + ".png";
+        } else if (card->type() == Card::SPECIAL_CARD::draw_two) {
+            path += specialTypeName + ".png";
         }
     }
 

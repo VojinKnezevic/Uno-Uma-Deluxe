@@ -1,11 +1,8 @@
-#include "pile.h"
+#include <pile.h>
 
-Pile::Pile()
-    : m_cards(QVector<Card>()) {}
+Pile::Pile() {}
 
-void Pile::addCard(Card card) { m_cards.push_back(card); }
-
-Card Pile::topCard() { return m_cards.last(); }
+Card Pile::topCard() { return  *m_cards.last(); }
 
 void Pile::setTopColor(QString &color) { m_topCardColor = color; }
 

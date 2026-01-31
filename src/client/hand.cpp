@@ -1,4 +1,4 @@
-#include "hand.h"
+#include <hand.h>
 
 Hand::Hand() {}
 
@@ -25,6 +25,8 @@ void Hand::updateHand() {
     }
 }
 
+QVector<CardRenderer*> Hand::getCards() { return m_renderedCards; }
+
 void Hand::selectIndex(int index) { m_selectedIndex = index; }
 
 int Hand::getIndex() { return m_selectedIndex; }
@@ -39,12 +41,10 @@ void Hand::newCardPlacement(CardRenderer *card) {
     setCardPosition(card, cardIndex);
 }
 
-void Hand::addCard(CardRenderer *card, int index) {
-    if (m_selectedIndex == index) {
-        m_renderedCards.append(card);
-        newCardPlacement(card);
-        updateHand();
-    }
+void Hand::addCard(CardRenderer *card) {
+    m_renderedCards.append(card);
+    newCardPlacement(card);
+    updateHand();
 }
 
 void Hand::removeCard(CardRenderer *card) {
