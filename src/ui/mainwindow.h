@@ -45,5 +45,6 @@ private slots:
     // Lobby
     void backFromLobbyPressed();
     void chatSendPressed();
+    void startGamePressed();
 };
 #endif // MAINWINDOW_H

@@ -2,6 +2,8 @@
 #include "ui_mainwindow.h"
 #include "chatinput.h"
 #include "../client/config.h"
+#include <gamewindow.h>
+
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QPixmap>
@@ -27,6 +29,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
     connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
+    connect(ui->pbStartGame, &QPushButton::clicked, this, &MainWindow::startGamePressed);
 }
 
 MainWindow::~MainWindow()
@@ -113,4 +116,12 @@ void MainWindow::chatSendPressed()
     Config &conf = Config::getConfig();
     chatbox->addMsg(conf.mUsername, msg);
     ui->leChatInput->clear();
+}
+
+void MainWindow::startGamePressed()
+{
+    // FIXME
+    GameWindow* gw = new GameWindow();
+    gw->show();
+    this->hide();
 }
