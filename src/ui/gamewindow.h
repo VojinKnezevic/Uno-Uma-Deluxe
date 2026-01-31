@@ -22,17 +22,16 @@ public:
     explicit GameWindow(QWidget *parent = nullptr);
     ~GameWindow();
     void openColorDialog();
+    QString selectedColor();
+    void setSelectedColor(QString &color);
 
 private:
     Ui::GameWindow *ui;
     QString m_selectedColor;
 
-signals:
-
 public slots:
     void colorChanged(QString &color);
     void pileIntialization(QString cardType, QString color, int value);
-private slots:
 };
 
 #endif // GAMEWINDOW_H

@@ -18,12 +18,21 @@ GameWindow::~GameWindow()
 {
     delete ui;
 }
+
 void GameWindow::openColorDialog()
 {
     ColorDialog* dlg = new ColorDialog(this);
-
     dlg->exec();
 }
-void GameWindow::colorChanged(QString &color){
-    this->m_selectedColor = color;
+
+QString GameWindow::selectedColor(){
+    return this->m_selectedColor;
 }
+
+void GameWindow::setSelectedColor(QString &color){
+    this->m_selectedColor=color;
+}
+
+void GameWindow::colorChanged(QString &color){}
+
+void GameWindow::pileIntialization(QString cardType, QString color, int value){}
