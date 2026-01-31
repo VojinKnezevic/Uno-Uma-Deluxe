@@ -1,18 +1,21 @@
 #include "cardrenderer.h"
 
-CardRenderer::CardRenderer(Card *card)
-    : QGraphicsObject(), m_card(card) {}
+CardRenderer::CardRenderer()
+    : QGraphicsObject() {}
 
-CardRenderer::~CardRenderer() { delete m_card; }
+CardRenderer::~CardRenderer() {}
 
 QRect CardRenderer::getBoundRectangle() { return QRect(0, 0, CardRenderer::getCardWidth(), CardRenderer::getCardHeight()); }
 
-void CardRenderer::render(QPainter *painter) {
+void CardRenderer::render(QPainter *painter, Card *card, QRect rectangle) {
+    setCardHeight(rectangle.height());
+    setCardWidth(rectangle.width());
+
     QPixmap cardImage;
     QString imagePath;
 
     if (m_isCardVisibleForPlayer) {
-        imagePath = getImage(m_card);
+        imagePath = getImage(card);
     }
     else {
         imagePath = QString("../../resources/cards/CardBack.png");
