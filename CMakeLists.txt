@@ -25,6 +25,8 @@ set(COMMON_SOURCES
     src/common/deck.h
     src/common/pile.cpp
     src/common/pile.h
+    src/common/player.cpp
+    src/common/player.h
 )
 
 set(SERVER_SOURCES
