@@ -26,11 +26,21 @@ GameWindow::GameWindow(QWidget *parent)
     setupPlayer(1, "Kul lik", 2);
     setupPlayer(2);
     setupPlayer(3, "Guy #2", 3);
+
+    connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
+    connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
+
+    delete chatbox;
+    auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
+    if (saLayout == nullptr) throw;
+    chatbox = new Chatbox(saLayout, this);
 }
 
 GameWindow::~GameWindow()
 {
     delete ui;
+
+    delete chatbox;
 }
 
 void GameWindow::openColorDialog()
@@ -93,3 +103,12 @@ void GameWindow::closeEvent(QCloseEvent *event)
 void GameWindow::colorChanged(QString &color){}
 
 void GameWindow::pileIntialization(QString cardType, QString color, int value){}
+
+void GameWindow::chatSendPressed()
+{
+    QString msg = ui->leChatInput->text();
+    if (msg.isEmpty()) return;
+    Config &conf = Config::getConfig();
+    chatbox->addMsg(conf.mUsername, msg);
+    ui->leChatInput->clear();
+}

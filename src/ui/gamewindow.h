@@ -6,6 +6,8 @@
 #include"../common/pile.h"
 #include"../common/deck.h"
 #include"../common/card.h"
+#include <chatbox.h>
+
 #include <QDialog>
 #include <QMainWindow>
 #include <QGraphicsScene>
@@ -29,6 +31,9 @@ public:
 
 private:
     Ui::GameWindow *ui;
+
+    Chatbox* chatbox;
+
     QString m_selectedColor;
 
     QLabel* playerAvatars[4];
@@ -45,6 +50,7 @@ protected:
 public slots:
     void colorChanged(QString &color);
     void pileIntialization(QString cardType, QString color, int value);
+    void chatSendPressed();
 
 signals:
     void closed();
