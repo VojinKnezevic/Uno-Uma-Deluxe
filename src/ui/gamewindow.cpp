@@ -1,5 +1,6 @@
 #include "gamewindow.h"
 #include "ui_gamewindow.h"
+#include "colordialog.h"
 GameWindow::GameWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
@@ -16,4 +17,13 @@ GameWindow::GameWindow(QWidget *parent)
 GameWindow::~GameWindow()
 {
     delete ui;
+}
+void GameWindow::openColorDialog()
+{
+    ColorDialog* dlg = new ColorDialog(this);
+
+    dlg->exec();
+}
+void GameWindow::colorChanged(QString &color){
+    this->m_selectedColor = color;
 }
