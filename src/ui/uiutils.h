@@ -3,12 +3,9 @@
 
 #include <QLayout>
 
-class UIUtils
+namespace UIUtils
 {
-public:
-    static void clearLayout(QLayout*);
-private:
-    UIUtils();
+    void clearLayout(QLayout*);
 };
 
 #endif // UIUTILS_H

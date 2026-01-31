@@ -12,5 +12,3 @@ void UIUtils::clearLayout(QLayout *layout)
         delete qli;
     }
 }
-
-UIUtils::UIUtils() {}
