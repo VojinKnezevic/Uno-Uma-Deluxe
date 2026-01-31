@@ -13,6 +13,8 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
+    src/common/chatmessage.cpp
+    src/common/chatmessage.h
     src/common/lobbystate.cpp
     src/common/lobbystate.h
     src/common/message.cpp
@@ -32,6 +34,11 @@ set(SERVER_SOURCES
     src/server/gameserver.h
 )
 
+set(CLIENT_SOURCES
+    src/client/gameclient.cpp
+    src/client/gameclient.h
+)
+
 set(PROJECT_SOURCES
     src/client/main.cpp
     src/client/config.cpp
@@ -43,6 +50,13 @@ set(PROJECT_SOURCES
     src/ui/cardrenderer.h
     src/client/hand.cpp
     src/client/hand.h
+)
+
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -58,6 +72,7 @@ else()
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
+            ${CLIENT_SOURCES}
         )
     else()
         add_executable(uno-uma-deluxe
