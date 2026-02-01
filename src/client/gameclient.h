@@ -7,6 +7,7 @@
 #include "../common/chatmessage.h"
 #include "../common/message.h"
 #include "../common/lobbystate.h"
+#include "../common/messagetype.h"
 
 class GameClient : public QObject {
     Q_OBJECT
@@ -38,6 +39,7 @@ signals:
     void messageReceived(const Message& message);
     void lobbyStateChanged(const LobbyState& state);
     void chatMessageReceived(const QString& sender, const QString& text);
+    void joinResult(JoinResult result);
 
 private slots:
     void onConnected();

@@ -3,6 +3,7 @@
 #include "ui_mainwindow.h"
 #include "chatinput.h"
 #include "../client/config.h"
+#include "../common/messagetype.h"
 #include <gamewindow.h>
 
 #include <QHBoxLayout>
@@ -41,8 +42,30 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Lobby state updated. Player count: " << state.players.size();
     });
 
+    connect(client, &GameClient::joinResult, this, [this](JoinResult result) {
+        qDebug() << "Join result:" << static_cast<int>(result);
+        if (result == JoinResult::Success) {
+            qDebug() << "Join successful!";
+            switchToLobby();
+        } else {
+            // Disconnect on any failure
+            client->disconnectFromServer();
 
-
+            if (result == JoinResult::WrongPassword) {
+                qDebug() << "Wrong password!";
+                QMessageBox::warning(this, "Error", "Wrong password!");
+            } else if (result == JoinResult::LobbyFull) {
+                qDebug() << "Lobby is full!";
+                QMessageBox::warning(this, "Error", "Lobby is full!");
+            } else if (result == JoinResult::UsernameTaken) {
+                qDebug() << "Username already taken!";
+                QMessageBox::warning(this, "Error", "Username already taken!");
+            } else {
+                qDebug() << "Join failed!";
+                QMessageBox::warning(this, "Error", "Failed to join lobby!");
+            }
+        }
+    });
 
     this->setWindowTitle("Uno Uma Deluxe");
 
@@ -81,6 +104,8 @@ void MainWindow::switchToLobby()
     else {
         ui->pbReady->show();
         ui->pbStartGame->hide();
+        ui->leCode->clear();
+        ui->leIP->clear();
     }
 
     // Userlist setup
@@ -110,7 +135,7 @@ void MainWindow::createLobbyPressed() {
         server = new GameServer(this);
     }
 
-    bool started = server->start(PORT);
+    bool started = server->start(PORT, code);
     if(!started){
         QMessageBox::warning(this, "Error", "Failed to bind port!");
         return;
@@ -156,13 +181,7 @@ void MainWindow::joinedLobby(){
         client->joinLobby(username, password);
     }, Qt::SingleShotConnection);
 
-
-    QMessageBox msgbox;
-    msgbox.setText("joined lobby successfully");
-    msgbox.exec();
-
     host = false;
-    switchToLobby();
 }
 
 void MainWindow::settingsPressed() {
