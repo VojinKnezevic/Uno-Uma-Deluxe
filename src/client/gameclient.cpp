@@ -101,6 +101,16 @@ void GameClient::onReadyRead()
             emit chatMessageReceived(chatMsg.sender, chatMsg.text);
         }
 
+        if (message.type() == MessageType::JoinResponse) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            quint8 resultValue;
+            stream >> resultValue;
+
+            JoinResult result = static_cast<JoinResult>(resultValue);
+            emit joinResult(result);
+        }
+
         emit messageReceived(message);
     }
 }

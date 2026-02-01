@@ -1,5 +1,19 @@
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
+#include "gameserver.h"
+#include "ui_mainwindow.h"
+#include "chatinput.h"
+#include "../client/config.h"
+#include "../common/messagetype.h"
+#include <gamewindow.h>
+
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QPixmap>
+#include <QLabel>
+#include <QMessageBox>
+#include <QTimer>
+#include <QNetworkInterface>
+#include <QRandomGenerator>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -7,16 +21,218 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    client = new GameClient(this);
+
+    connect(client, &GameClient::connected, this, [this]() {
+        qDebug() << "Connected to server!";
+    });
+
+    connect(client, &GameClient::disconnected, this, [this]() {
+        qDebug() << "Disconnected to server!";
+    });
+
+    connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
+        if(chatbox){
+            chatbox->addMsg(sender, text);
+        }
+
+    });
+
+    connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
+        qDebug() << "Lobby state updated. Player count: " << state.players.size();
+    });
+
+    connect(client, &GameClient::joinResult, this, [this](JoinResult result) {
+        qDebug() << "Join result:" << static_cast<int>(result);
+        if (result == JoinResult::Success) {
+            qDebug() << "Join successful!";
+            switchToLobby();
+        } else {
+            // Disconnect on any failure
+            client->disconnectFromServer();
+
+            if (result == JoinResult::WrongPassword) {
+                qDebug() << "Wrong password!";
+                QMessageBox::warning(this, "Error", "Wrong password!");
+            } else if (result == JoinResult::LobbyFull) {
+                qDebug() << "Lobby is full!";
+                QMessageBox::warning(this, "Error", "Lobby is full!");
+            } else if (result == JoinResult::UsernameTaken) {
+                qDebug() << "Username already taken!";
+                QMessageBox::warning(this, "Error", "Username already taken!");
+            } else {
+                qDebug() << "Join failed!";
+                QMessageBox::warning(this, "Error", "Failed to join lobby!");
+            }
+        }
+    });
+
     this->setWindowTitle("Uno Uma Deluxe");
 
-    connect(ui->pbPlay, &QPushButton::clicked, this, &MainWindow::play_button_pressed);
+    ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
+
+    // Main Menu
+    connect(ui->pbCreateLobby, &QPushButton::clicked, this, &MainWindow::createLobbyPressed);
+    connect(ui->pbJoinLobby, &QPushButton::clicked, this, &MainWindow::joinLobbyPressed);
+    connect(ui->pbSettings, &QPushButton::clicked, this, &MainWindow::settingsPressed);
+
+    // Lobby Screen
+    connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
+    connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
+    connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
+    connect(ui->pbStartGame, &QPushButton::clicked, this, &MainWindow::startGamePressed);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+
+    delete userlist;
+    delete chatbox;
 }
 
-void MainWindow::play_button_pressed() {
-    ui->pbPlay->setText(ui->pbPlay->text().removeLast().append("ay"));
+void MainWindow::switchToLobby()
+{
+    // Ready / Start buttons
+    if (host){
+        ui->pbReady->hide();
+        ui->pbStartGame->show();
+    }
+    else {
+        ui->pbReady->show();
+        ui->pbStartGame->hide();
+        ui->leCode->clear();
+        ui->leIP->clear();
+    }
+
+    // Userlist setup
+    delete userlist;
+    userlist = new Userlist(ui->vlUsers, this);
+
+    // Chatbox setup
+    delete chatbox;
+    auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
+    if (saLayout == nullptr) throw;
+    chatbox = new Chatbox(saLayout, this);
+
+
+    ui->stackedWidget->setCurrentIndex(MainWindow::LobbyIndex);
+}
+
+void MainWindow::switchToMenu()
+{
+    ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
+}
+
+void MainWindow::createLobbyPressed() {
+    int PORT = 7777;
+    QString code = generateLobbyCode();
+
+    if(!server){
+        server = new GameServer(this);
+    }
+
+    bool started = server->start(PORT, code);
+    if(!started){
+        QMessageBox::warning(this, "Error", "Failed to bind port!");
+        return;
+    }
+
+    ui->leCode->setText(code);
+    ui->leIP->setText(getHostIPAddress());
+
+    client->connectToServer("127.0.0.1", PORT);
+
+    connect(client, &GameClient::connected, this, [this, code](){
+        Config &conf = Config::getConfig();
+        client->joinLobby(conf.mUsername, code);
+    }, Qt::SingleShotConnection);
+
+
+
+    host = true;
+    switchToLobby();
+}
+
+void MainWindow::joinLobbyPressed() {
+    jlw = new JoinLobbyWindow(this);
+    jlw->setAttribute(Qt::WA_DeleteOnClose);
+    jlw->open();
+
+    connect(jlw, &QDialog::accepted, this, &MainWindow::joinedLobby);
+}
+
+void MainWindow::joinedLobby(){
+    Config &conf = Config::getConfig();
+    QString ip = jlw->getIP();
+
+    QString password = jlw->getPassword();
+    QString username = conf.mUsername;
+
+    //TODO Add parsing from IP, for now assume ip is without port and we assume default 7777
+    quint16 port = 7777;
+
+    client->connectToServer(ip,port);
+
+    connect(client, &GameClient::connected, this, [this, username, password]() {
+        client->joinLobby(username, password);
+    }, Qt::SingleShotConnection);
+
+    host = false;
+}
+
+void MainWindow::settingsPressed() {
+    sw = new SettingsWindow(this);
+    sw->setAttribute(Qt::WA_DeleteOnClose);
+    sw->open();
+}
+
+void MainWindow::backFromLobbyPressed() {
+    client->leaveLobby();
+    client->disconnectFromServer();
+
+
+    switchToMenu();
+}
+
+void MainWindow::chatSendPressed()
+{
+    QString msg = ui->leChatInput->text();
+    if (msg.isEmpty()) return;
+
+    client->sendChatMessage(msg);
+
+    ui->leChatInput->clear();
+}
+
+void MainWindow::startGamePressed()
+{
+    gw = new GameWindow();
+    gw->setAttribute(Qt::WA_DeleteOnClose);
+    connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
+    gw->show();
+    this->hide();
+}
+
+void MainWindow::gameWindowClosed()
+{
+    this->show();
+    switchToMenu();
+}
+
+QString MainWindow::generateLobbyCode() {
+    return QString::number(QRandomGenerator::global()->bounded(100000,1000000));
+}
+
+QString MainWindow::getHostIPAddress() {
+    QList<QHostAddress> ipList = QNetworkInterface::allAddresses();
+
+    for (const QHostAddress &addr: ipList){
+        if(addr!= QHostAddress::LocalHost &&
+            addr.toIPv4Address() &&
+            !addr.isLoopback()){
+            return addr.toString();
+        }
+    }
+    return "127.0.0.1";
 }
