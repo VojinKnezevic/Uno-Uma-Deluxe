@@ -13,6 +13,8 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
+    src/common/chatmessage.cpp
+    src/common/chatmessage.h
     src/common/lobbystate.cpp
     src/common/lobbystate.h
     src/common/message.cpp
@@ -88,6 +90,13 @@ include_directories(
     src/ui
 )
 
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
+)
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
@@ -95,6 +104,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
         src/common/Paths.h
+        ${CLIENT_SOURCES}
     )
 else()
     if(ANDROID)
@@ -109,6 +119,7 @@ else()
             ${PROJECT_SOURCES}
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
+            ${CLIENT_SOURCES}
         )
     endif()
 endif()
@@ -140,3 +151,5 @@ install(TARGETS uno-uma-deluxe
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(uno-uma-deluxe)
 endif()
+
+#add_subdirectory(tests)

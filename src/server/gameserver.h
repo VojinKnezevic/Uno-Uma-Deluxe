@@ -3,6 +3,11 @@
 
 #include <QObject>
 #include <QTcpServer>
+#include <QTcpSocket>
+#include <QMap>
+#include "../common/chatmessage.h"
+#include "../common/lobbystate.h"
+#include "../common/message.h"
 
 class GameServer : public QObject {
     Q_OBJECT
@@ -11,16 +16,37 @@ public:
     explicit GameServer(QObject* parent = nullptr);
     ~GameServer();
 
-    bool start(quint16 port);
+    bool start(quint16 port, const QString& password = QString());
     void stop();
     bool isRunning() const;
+    quint16 port() const;
+
+    void setPassword(const QString& password);
+    QString password() const;
 
 signals:
     void playerJoined(const QString& username);
     void playerLeft(const QString& username);
+    void serverStarted(quint16 port);
+    void serverStopped();
+    void chatMessageReceived(const QString& sender, const QString& text);
+
+private slots:
+    void onNewConnection();
+    void onClientDisconnected();
+    void onDataReceived();
 
 private:
+    void broadcast(const Message& message);
+    void sendTo(QTcpSocket* socket, const Message& message);
+    void broadcastLobbyState();
+
     QTcpServer* m_server;
+    QMap<QTcpSocket*, PlayerInfo> m_clients;
+    QMap<QTcpSocket*, QByteArray> m_buffers;
+    quint8 m_nextPlayerId;
+    QString m_password;
+    LobbyState m_lobbyState;
 };
 
 #endif

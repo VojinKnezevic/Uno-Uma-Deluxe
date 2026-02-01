@@ -6,6 +6,8 @@
 #include "userlist.h"
 #include "chatbox.h"
 #include <gamewindow.h>
+#include <gameclient.h>
+#include <gameserver.h>
 
 #include <QMainWindow>
 
@@ -31,6 +33,11 @@ private:
     JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
     GameWindow *gw = nullptr;
+
+    GameClient *client = nullptr;
+    GameServer *server = nullptr;
+    QString generateLobbyCode();
+    QString getHostIPAddress();
 
     Userlist* userlist = nullptr;
     Chatbox* chatbox = nullptr;

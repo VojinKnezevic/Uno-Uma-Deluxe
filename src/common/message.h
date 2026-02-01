@@ -3,6 +3,7 @@
 
 #include <QByteArray>
 #include <QDataStream>
+#include <QMetaType>
 
 #include "messagetype.h"
 
@@ -26,5 +27,7 @@ private:
     MessageType m_type;
     QByteArray m_payload;
 };
+
+Q_DECLARE_METATYPE(Message)
 
 #endif
