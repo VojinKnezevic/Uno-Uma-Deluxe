@@ -1,4 +1,5 @@
 #include "config.h"
+#include <Paths.h>
 
 #include <QFile>
 #include <QJsonObject>
@@ -10,7 +11,7 @@ Config &Config::getConfig() {
 }
 
 Config::Config() {
-    QFile configFile(configFilePath);
+    QFile configFile(Paths::config);
 
     if (!configFile.open(QIODevice::ReadOnly)) {
         return;
@@ -22,10 +23,12 @@ Config::Config() {
 
     if (const QJsonValue v = json["username"]; v.isString())
         mUsername = v.toString();
+    if (const QJsonValue v = json["avatar"]; !v.isUndefined())
+        mAvatar = v.toInt();
 }
 
 Config::~Config() {
-    QFile configFile(configFilePath);
+    QFile configFile(Paths::config);
 
     if (!configFile.open(QIODevice::WriteOnly)) {
         return;
@@ -33,6 +36,7 @@ Config::~Config() {
 
     QJsonObject json;
     json["username"] = mUsername;
+    json["avatar"] = mAvatar;
 
     configFile.write(QJsonDocument(json).toJson());
 }

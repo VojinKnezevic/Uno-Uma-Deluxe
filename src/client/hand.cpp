@@ -1,0 +1,58 @@
+#include <hand.h>
+
+Hand::Hand() {}
+
+void Hand::setCardPosition(CardRenderer *card, int index) {
+    int x = index * card->getCardWidth();
+    int y = 0;
+    card->setPos(x, y);
+}
+
+void Hand::updateCardPlacement() {
+    int cardIndex = 0;
+
+    for (auto card: m_renderedCards) {
+        cardIndex = m_renderedCards.indexOf(card);
+        setCardPosition(card, cardIndex);
+    }
+}
+
+void Hand::updateHand() {
+    if (!m_renderedCards.isEmpty()) {
+        int handWidth = m_renderedCards.first()->getCardWidth() * m_renderedCards.size();
+        int handHeight = m_renderedCards.first()->getCardHeight();
+        this->setSceneRect(0, 0, handWidth, handHeight);
+    }
+}
+
+QVector<CardRenderer*> Hand::getCards() { return m_renderedCards; }
+
+void Hand::selectIndex(int index) { m_selectedIndex = index; }
+
+int Hand::getIndex() { return m_selectedIndex; }
+
+Card Hand::selectedCard() { return m_selectedCard->getCard(); }
+
+void Hand::newCardPlacement(CardRenderer *card) {
+    int cardIndex;
+    if (m_renderedCards.isEmpty()) { cardIndex = 0; }
+    else cardIndex = m_renderedCards.size() - 1;
+
+    setCardPosition(card, cardIndex);
+}
+
+void Hand::addCard(CardRenderer *card) {
+    m_renderedCards.append(card);
+    newCardPlacement(card);
+    updateHand();
+}
+
+void Hand::removeCard(CardRenderer *card) {
+    if (m_renderedCards.contains(card)) {
+        m_renderedCards.removeOne(card);
+        delete card;
+
+        updateHand();
+        updateCardPlacement();
+    }
+}

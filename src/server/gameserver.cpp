@@ -1,5 +1,6 @@
 #include "gameserver.h"
 #include "../common/message.h"
+#include "../common/messagetype.h"
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
@@ -111,10 +112,41 @@ void GameServer::onDataReceived()
 
         Message message = Message::deserialize(messageData);
 
-        if (message.type() == MessageType::ChatMessage) {
+        if (message.type() == MessageType::Join) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            QString username, password;
+            stream >> username >> password;
+
+            JoinResult result = JoinResult::Success;
+            if(!m_password.isEmpty() && password != m_password){
+                result = JoinResult::WrongPassword;
+            }
+
+            QByteArray responsePayload;
+            QDataStream responseStream(&responsePayload, QIODevice::WriteOnly);
+            responseStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            responseStream << static_cast<quint8>(result);
+
+            Message response(MessageType::JoinResponse, responsePayload);
+            sendTo(socket, response);
+
+            if(result == JoinResult::Success){
+                m_clients[socket].username = username;
+                broadcastLobbyState();
+            }
+        }
+        else if (message.type() == MessageType::ChatMessage) {
             ChatMessage chatMsg = ChatMessage::deserialize(message.payload());
-            emit chatMessageReceived(chatMsg.sender, chatMsg.text);
-            broadcast(message);
+
+            QString sender = m_clients[socket].username;
+            ChatMessage newChatMessage(sender, chatMsg.text, chatMsg.timestamp);
+
+            QByteArray payload = newChatMessage.serialize();
+            Message newMessage(MessageType::ChatMessage, payload);
+            broadcast(newMessage);
+
+            emit chatMessageReceived(sender, chatMsg.text);
         }
     }
 }

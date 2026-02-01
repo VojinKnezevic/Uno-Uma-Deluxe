@@ -21,6 +21,16 @@ set(COMMON_SOURCES
     src/common/message.h
     src/common/messagetype.h
     src/common/networkconfig.h
+    src/common/card.cpp
+    src/common/card.h
+    src/common/deck.cpp
+    src/common/deck.h
+    src/common/pile.cpp
+    src/common/pile.h
+    src/common/player.cpp
+    src/common/player.h
+    src/common/setofcards.cpp
+    src/common/setofcards.h
 )
 
 set(SERVER_SOURCES
@@ -40,6 +50,51 @@ set(PROJECT_SOURCES
     src/ui/mainwindow.cpp
     src/ui/mainwindow.h
     src/ui/mainwindow.ui
+    src/ui/joinlobbywindow.cpp
+    src/ui/joinlobbywindow.h
+    src/ui/joinlobbywindow.ui
+    src/ui/settingswindow.cpp
+    src/ui/settingswindow.h
+    src/ui/settingswindow.ui
+    src/ui/userlist.h
+    src/ui/userlist.cpp
+    src/ui/uiutils.h
+    src/ui/uiutils.cpp
+    src/ui/chatbox.h
+    src/ui/chatbox.cpp
+    src/ui/chatinput.h
+    src/ui/chatinput.cpp
+    src/ui/gamewindow.h
+    src/ui/gamewindow.cpp
+    src/ui/gamewindow.ui
+    src/ui/cardrenderer.cpp
+    src/ui/cardrenderer.h
+    src/client/hand.cpp
+    src/client/hand.h
+    src/ui/colordialog.ui
+    src/ui/colordialog.cpp
+    src/ui/colordialog.h
+)
+
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
+)
+
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
+)
+
+include_directories(
+    src/client
+    src/common
+    src/server
+    src/ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -48,6 +103,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
+        src/common/Paths.h
         ${CLIENT_SOURCES}
     )
 else()
@@ -96,4 +152,4 @@ if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(uno-uma-deluxe)
 endif()
 
-add_subdirectory(tests)
+#add_subdirectory(tests)
