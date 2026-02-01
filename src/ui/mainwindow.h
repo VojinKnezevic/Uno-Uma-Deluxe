@@ -30,7 +30,7 @@ private:
     Ui::MainWindow *ui;
     JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
-    GameWindow * gw = nullptr;
+    GameWindow *gw = nullptr;
 
     Userlist* userlist = nullptr;
     Chatbox* chatbox = nullptr;

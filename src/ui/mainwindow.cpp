@@ -35,9 +35,6 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete jlw;
-    delete sw;
-    delete gw;
 
     delete userlist;
     delete chatbox;
@@ -83,8 +80,8 @@ void MainWindow::createLobbyPressed() {
 }
 
 void MainWindow::joinLobbyPressed() {
-    delete jlw;
     jlw = new JoinLobbyWindow(this);
+    jlw->setAttribute(Qt::WA_DeleteOnClose);
     jlw->open();
 
     connect(jlw, &QDialog::accepted, this, &MainWindow::joinedLobby);
@@ -103,8 +100,8 @@ void MainWindow::joinedLobby(){
 }
 
 void MainWindow::settingsPressed() {
-    delete sw;
     sw = new SettingsWindow(this);
+    sw->setAttribute(Qt::WA_DeleteOnClose);
     sw->open();
 }
 
@@ -126,8 +123,8 @@ void MainWindow::chatSendPressed()
 
 void MainWindow::startGamePressed()
 {
-    delete gw;
     gw = new GameWindow();
+    gw->setAttribute(Qt::WA_DeleteOnClose);
     connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
     gw->show();
     this->hide();

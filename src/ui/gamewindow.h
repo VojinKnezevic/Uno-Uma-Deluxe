@@ -32,7 +32,7 @@ public:
 private:
     Ui::GameWindow *ui;
 
-    Chatbox* chatbox;
+    Chatbox* chatbox = nullptr;
 
     QString m_selectedColor;
 

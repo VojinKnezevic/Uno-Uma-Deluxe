@@ -31,8 +31,11 @@ GameWindow::GameWindow(QWidget *parent)
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
 
     delete chatbox;
+
     auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
-    if (saLayout == nullptr) throw;
+    if (saLayout == nullptr) {
+        throw;
+    }
     chatbox = new Chatbox(saLayout, this);
 }
 
@@ -46,6 +49,7 @@ GameWindow::~GameWindow()
 void GameWindow::openColorDialog()
 {
     ColorDialog* dlg = new ColorDialog(this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
     dlg->exec();
 }
 
