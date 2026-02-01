@@ -16,6 +16,30 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    client = new GameClient(this);
+
+    connect(client, &GameClient::connected, this, [this]() {
+        qDebug() << "Connected to server!";
+    });
+
+    connect(client, &GameClient::disconnected, this, [this]() {
+        qDebug() << "Disconnected to server!";
+    });
+
+    connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
+        if(chatbox){
+            chatbox->addMsg(sender, text);
+        }
+
+    });
+
+    connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
+        qDebug() << "Lobby state updated. Player count: " << state.players.size();
+    });
+
+
+
+
     this->setWindowTitle("Uno Uma Deluxe");
 
     ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
