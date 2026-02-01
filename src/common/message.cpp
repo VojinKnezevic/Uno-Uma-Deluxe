@@ -53,13 +53,11 @@ Message Message::deserialize(const QByteArray& data)
     QDataStream stream(data);
     stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
 
-    quint32 size;
     quint8 type;
-
-    stream >> size >> type;
+    stream >> type;
     msg.m_type = static_cast<MessageType>(type);
 
-    int payloadSize = size - sizeof(quint8);
+    int payloadSize = data.size() - sizeof(quint8);
     if (payloadSize > 0) {
         msg.m_payload.resize(payloadSize);
         stream.readRawData(msg.m_payload.data(), payloadSize);
