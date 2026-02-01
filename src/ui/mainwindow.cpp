@@ -102,6 +102,7 @@ void MainWindow::switchToMenu()
 
 void MainWindow::createLobbyPressed() {
     int PORT = 7777;
+    QString code = generateLobbyCode();
 
     if(!server){
         server = new GameServer(this);
@@ -113,11 +114,13 @@ void MainWindow::createLobbyPressed() {
         return;
     }
 
+    ui->leCode->setText(code);
+
     client->connectToServer("127.0.0.1", PORT);
 
-    connect(client, &GameClient::connected, this, [this](){
+    connect(client, &GameClient::connected, this, [this, code](){
         Config &conf = Config::getConfig();
-        client->joinLobby(conf.mUsername, "");
+        client->joinLobby(conf.mUsername, code);
     }, Qt::SingleShotConnection);
 
 
@@ -135,8 +138,20 @@ void MainWindow::joinLobbyPressed() {
 }
 
 void MainWindow::joinedLobby(){
-    // TODO
-    // Join lobby code
+    Config &conf = Config::getConfig();
+    QString ip = jlw->getIP();
+
+    QString password = jlw->getPassword();
+    QString username = conf.mUsername;
+
+    quint16 port = 7777;
+
+    client->connectToServer(ip,port);
+
+    connect(client, &GameClient::connected, this, [this, username, password]() {
+        client->joinLobby(username, password);
+    }, Qt::SingleShotConnection);
+
 
     QMessageBox msgbox;
     msgbox.setText("joined lobby successfully");
@@ -181,4 +196,9 @@ void MainWindow::gameWindowClosed()
 {
     this->show();
     switchToMenu();
+}
+
+QString MainWindow::generateLobbyCode() {
+    // TODO: Implement random code generation
+    return "123123";
 }

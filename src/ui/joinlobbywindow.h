@@ -15,6 +15,8 @@ class JoinLobbyWindow : public QDialog
 public:
     JoinLobbyWindow(QWidget *parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
     ~JoinLobbyWindow();
+    QString getIP() const;
+    QString getPassword() const;
 
 private:
     Ui::JoinLobbyWindow *ui;

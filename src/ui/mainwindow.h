@@ -35,6 +35,7 @@ private:
     GameWindow *gw = nullptr;
     GameClient *client = nullptr;
     GameServer *server = nullptr;
+    QString generateLobbyCode();
 
     Userlist* userlist = nullptr;
     Chatbox* chatbox = nullptr;

@@ -13,3 +13,11 @@ JoinLobbyWindow::~JoinLobbyWindow()
 {
     delete ui;
 }
+
+QString JoinLobbyWindow::getIP() const {
+    return ui->leIP->text();
+}
+
+QString JoinLobbyWindow::getPassword() const {
+    return ui->leKod->text();
+}
