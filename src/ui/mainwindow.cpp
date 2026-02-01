@@ -144,6 +144,7 @@ void MainWindow::joinedLobby(){
     QString password = jlw->getPassword();
     QString username = conf.mUsername;
 
+    //TODO Add parsing from IP, for now assume ip is without port and we assume default 7777
     quint16 port = 7777;
 
     client->connectToServer(ip,port);
@@ -168,8 +169,9 @@ void MainWindow::settingsPressed() {
 }
 
 void MainWindow::backFromLobbyPressed() {
-    // TODO
-    // tell the server we're leaving the lobby
+    client->leaveLobby();
+    client->disconnectFromServer();
+
 
     switchToMenu();
 }
@@ -178,8 +180,9 @@ void MainWindow::chatSendPressed()
 {
     QString msg = ui->leChatInput->text();
     if (msg.isEmpty()) return;
-    Config &conf = Config::getConfig();
-    chatbox->addMsg(conf.mUsername, msg);
+
+    client->sendChatMessage(msg);
+
     ui->leChatInput->clear();
 }
 
