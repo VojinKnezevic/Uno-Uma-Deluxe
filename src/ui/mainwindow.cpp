@@ -11,6 +11,8 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QTimer>
+#include <QNetworkInterface>
+#include <QRandomGenerator>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -115,6 +117,7 @@ void MainWindow::createLobbyPressed() {
     }
 
     ui->leCode->setText(code);
+    ui->leIP->setText(getHostIPAddress());
 
     client->connectToServer("127.0.0.1", PORT);
 
@@ -202,6 +205,18 @@ void MainWindow::gameWindowClosed()
 }
 
 QString MainWindow::generateLobbyCode() {
-    // TODO: Implement random code generation
-    return "123123";
+    return QString::number(QRandomGenerator::global()->bounded(100000,1000000));
+}
+
+QString MainWindow::getHostIPAddress() {
+    QList<QHostAddress> ipList = QNetworkInterface::allAddresses();
+
+    for (const QHostAddress &addr: ipList){
+        if(addr!= QHostAddress::LocalHost &&
+            addr.toIPv4Address() &&
+            !addr.isLoopback()){
+            return addr.toString();
+        }
+    }
+    return "127.0.0.1";
 }

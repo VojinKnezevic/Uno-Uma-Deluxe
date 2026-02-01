@@ -36,6 +36,7 @@ private:
     GameClient *client = nullptr;
     GameServer *server = nullptr;
     QString generateLobbyCode();
+    QString getHostIPAddress();
 
     Userlist* userlist = nullptr;
     Chatbox* chatbox = nullptr;
