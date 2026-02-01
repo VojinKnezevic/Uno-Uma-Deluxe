@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "gameserver.h"
 #include "ui_mainwindow.h"
 #include "chatinput.h"
 #include "../client/config.h"
@@ -9,6 +10,7 @@
 #include <QPixmap>
 #include <QLabel>
 #include <QMessageBox>
+#include <QTimer>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -99,8 +101,26 @@ void MainWindow::switchToMenu()
 }
 
 void MainWindow::createLobbyPressed() {
-    // TODO
-    // Create lobby code
+    int PORT = 7777;
+
+    if(!server){
+        server = new GameServer(this);
+    }
+
+    bool started = server->start(PORT);
+    if(!started){
+        QMessageBox::warning(this, "Error", "Failed to bind port!");
+        return;
+    }
+
+    client->connectToServer("127.0.0.1", PORT);
+
+    connect(client, &GameClient::connected, this, [this](){
+        Config &conf = Config::getConfig();
+        client->joinLobby(conf.mUsername, "");
+    }, Qt::SingleShotConnection);
+
+
 
     host = true;
     switchToLobby();

@@ -7,6 +7,7 @@
 #include "chatbox.h"
 #include <gamewindow.h>
 #include <gameclient.h>
+#include <gameserver.h>
 
 #include <QMainWindow>
 
@@ -33,7 +34,7 @@ private:
     SettingsWindow *sw = nullptr;
     GameWindow *gw = nullptr;
     GameClient *client = nullptr;
-    GameClient *server = nullptr;
+    GameServer *server = nullptr;
 
     Userlist* userlist = nullptr;
     Chatbox* chatbox = nullptr;
