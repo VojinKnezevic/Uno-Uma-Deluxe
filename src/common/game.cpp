@@ -2,7 +2,7 @@
 
 Game::Game(QObject* parent, GameServer* server)
     : QObject(parent),  m_server(server), m_currentPlayerId(0), m_deck(Deck()),
-      m_pile(Pile()), m_playerTurnOrder(false), m_gameDone(false)
+      m_pile(Pile()), m_playerTurnOrderClockwise(false), m_gameDone(false)
 {
     initializeDeck();
 }
@@ -24,15 +24,29 @@ void Game::deal() {
     }
 }
 
+void Game::endTurn() { m_currentPlayerId = getNextPlayerId(); }
+
+quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
+
+quint8 Game::getNextPlayerId() {
+    quint8 nextPlayerId = m_currentPlayerId;
+    quint8 turnLeftRight = m_playerTurnOrderClockwise ? 1 : -1;
+    quint8 playerCount = m_players.size();
+    return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
+}
+
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!m_players.contains(playerId)) { return; }
 
     if (m_deck.isEmpty()) { refillDeck(); }
 
     Player player = m_players[playerId];
-    Card topCard = m_deck.takeTopCard();
-    player.takeCard(topCard);
-    broadcastGameState();
+
+    for (; numOfCards > 0; numOfCards--) {
+        Card topCard = m_deck.takeTopCard();
+        player.takeCard(topCard);
+        broadcastGameState();
+    }
 }
 
 void Game::initializeDeck() {

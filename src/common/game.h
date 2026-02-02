@@ -17,6 +17,7 @@ public:
     void start();
     void deal();
     void endTurn();
+    quint8 getNextPlayerId();
     void specialCardEffects(Card &card);
     void addPlayer();
     void skipPlayer();
@@ -35,7 +36,7 @@ private:
     quint8 m_currentPlayerId;
     Deck m_deck;
     Pile m_pile;
-    bool m_playerTurnOrder;
+    bool m_playerTurnOrderClockwise;
     bool m_gameDone;
 };
 
