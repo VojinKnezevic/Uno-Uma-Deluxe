@@ -16,20 +16,22 @@ public:
     void updateCardPlacement();
     void updateHand();
     QVector<CardRenderer*> getCards();
-    void selectIndex(int index);
-    int getIndex();
+    void setPlayerIndex(quint8 index);
+    quint8 getPlayerIndex();
     Card selectedCard();
+
+    // TO-DO: Add mouse click on card event
 
 signals:
     void selectCard(CardRenderer *card);
 
 public slots:
-    void addCard(CardRenderer *card);
+    void addCard(CardRenderer *card, quint8 index);
     void removeCard(CardRenderer *card);
 
 private:
     QVector<CardRenderer*> m_renderedCards;
-    int m_selectedIndex;
+    quint8 m_selectedPlayerIndex;
     CardRenderer *m_selectedCard;
 };
 

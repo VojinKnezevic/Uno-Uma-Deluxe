@@ -27,9 +27,9 @@ void Hand::updateHand() {
 
 QVector<CardRenderer*> Hand::getCards() { return m_renderedCards; }
 
-void Hand::selectIndex(int index) { m_selectedIndex = index; }
+void Hand::setPlayerIndex(quint8 index) { m_selectedPlayerIndex = index; }
 
-int Hand::getIndex() { return m_selectedIndex; }
+quint8 Hand::getPlayerIndex() { return m_selectedPlayerIndex; }
 
 Card Hand::selectedCard() { return m_selectedCard->getCard(); }
 
@@ -41,10 +41,12 @@ void Hand::newCardPlacement(CardRenderer *card) {
     setCardPosition(card, cardIndex);
 }
 
-void Hand::addCard(CardRenderer *card) {
-    m_renderedCards.append(card);
-    newCardPlacement(card);
-    updateHand();
+void Hand::addCard(CardRenderer *card, quint8 index) {
+    if (m_selectedPlayerIndex == index) {
+        m_renderedCards.append(card);
+        newCardPlacement(card);
+        updateHand();
+    }
 }
 
 void Hand::removeCard(CardRenderer *card) {
