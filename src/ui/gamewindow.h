@@ -51,6 +51,7 @@ public slots:
     void colorChanged(QString &color);
     void pileIntialization(QString cardType, QString color, int value);
     void chatSendPressed();
+    void leavePressed();
 
 signals:
     void closed();

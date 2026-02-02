@@ -5,6 +5,7 @@
 #include <uiutils.h>
 #include <config.h>
 
+#include <QMessageBox>
 #include <QCloseEvent>
 
 GameWindow::GameWindow(QWidget *parent)
@@ -29,6 +30,7 @@ GameWindow::GameWindow(QWidget *parent)
 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
+    connect(ui->pbLeave, &QPushButton::clicked, this, &GameWindow::leavePressed);
 
     delete chatbox;
 
@@ -100,8 +102,19 @@ void GameWindow::closeEvent(QCloseEvent *event)
 {
     // TODO : tell server we left, etc.
 
-    emit(closed());
-    event->accept();
+    QMessageBox msg;
+    msg.setText("Da li ste sigurni da želite da napustite igru?");
+    msg.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+    msg.setDefaultButton(QMessageBox::Yes);
+    int ret = msg.exec();
+
+    if (ret == QMessageBox::Yes){
+        emit(closed());
+        event->accept();
+    }
+    else {
+        event->ignore();
+    }
 }
 
 void GameWindow::colorChanged(QString &color){}
@@ -115,4 +128,9 @@ void GameWindow::chatSendPressed()
     Config &conf = Config::getConfig();
     chatbox->addMsg(conf.mUsername, msg);
     ui->leChatInput->clear();
+}
+
+void GameWindow::leavePressed()
+{
+    this->close();
 }
