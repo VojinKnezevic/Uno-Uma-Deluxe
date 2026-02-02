@@ -5,10 +5,13 @@ Game::Game(QObject* parent, GameServer* server)
       m_pile(Pile()), m_playerTurnOrderClockwise(false), m_gameDone(false)
 {
     initializeDeck();
+    // TO-DO? Maybe need to broadcast to server deck initialization here?
 }
 
 Game::~Game() {}
 
+
+// TO-DO: Broadcast to server that game has started
 void Game::start() {
     deal();
     Card topCard = m_deck.takeTopCard();
@@ -16,6 +19,7 @@ void Game::start() {
     broadcastGameState();
 }
 
+// TO-DO: Broadcast all cards have been dealt to players
 void Game::deal() {
     for (int i = 0; i < 7; i++) {
         for (quint8 index = 0; index < m_players.size(); index++) {
@@ -24,7 +28,29 @@ void Game::deal() {
     }
 }
 
-void Game::endTurn() { m_currentPlayerId = getNextPlayerId(); }
+/* TO-DO: Implement method and possibly add paramaters for properly adding players
+   depends on both Player and LobbyState classes
+*/
+void Game::addPlayer() {}
+
+// TO-DO: Implement this method
+void Game::broadcastGameState() {}
+
+void Game::specialCardEffects(Card &card) {
+    if (card.type() == Card::SPECIAL_CARD::reverse) { reversePlayerTurnOrder(); }
+    if (card.type() == Card::SPECIAL_CARD::draw_two) {
+        quint8 nextId = getNextPlayerId();
+        drawCard(nextId, 2);
+    }
+    if (card.type() == Card::SPECIAL_CARD::wild_draw_four) {
+        quint8 nextId = getNextPlayerId();
+        drawCard(nextId, 4);
+    }
+    if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
+}
+
+// TO-DO: Broadcast end of turn
+void Game::endTurn() { nextPlayer(); }
 
 quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
 
@@ -35,6 +61,15 @@ quint8 Game::getNextPlayerId() {
     return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
 }
 
+// TO-DO: Broadcast reversed player order to server
+void Game::reversePlayerTurnOrder() { m_playerTurnOrderClockwise = !m_playerTurnOrderClockwise; }
+
+void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
+
+// TO-DO: Broadcast player skipping next turn
+void Game::skipPlayer() { nextPlayer(); }
+
+// TO-DO: Broadcast player drew card(s)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!m_players.contains(playerId)) { return; }
 

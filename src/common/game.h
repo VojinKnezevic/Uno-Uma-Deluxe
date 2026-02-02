@@ -20,6 +20,7 @@ public:
     quint8 getNextPlayerId();
     void specialCardEffects(Card &card);
     void addPlayer();
+    void nextPlayer();
     void skipPlayer();
     void reversePlayerTurnOrder();
     quint8 getCurrentPlayerId();
