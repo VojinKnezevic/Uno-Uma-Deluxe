@@ -1,4 +1,5 @@
 #include <game.h>
+#include <gamestate.h>
 
 Game::Game(QObject* parent, GameServer* server)
     : QObject(parent),  m_server(server), m_currentPlayerId(0), m_deck(Deck()),
@@ -11,10 +12,12 @@ Game::Game(QObject* parent, GameServer* server)
 Game::~Game() {}
 
 
-// TO-DO: Broadcast to server that game has started
 void Game::start() {
+    if (m_server) {
+        m_server->broadcastGameStarted();
+    }
+
     deal();
-    // TO-DO: Cases where top card is a special action card (such as Wild Draw Four)
     Card topCard = m_deck.takeTopCard();
     m_pile.addCard(topCard);
     broadcastGameState();
@@ -29,13 +32,37 @@ void Game::deal() {
     }
 }
 
-/* TO-DO: Implement method and possibly add paramaters for properly adding players
-   depends on both Player and LobbyState classes
-*/
-void Game::addPlayer() {}
+void Game::addPlayer(const LobbyState& lobbyState) {
+    m_players.clear();
+    for (const PlayerInfo& playerInfo : lobbyState.players) {
+        Player player(playerInfo.id, playerInfo.username, playerInfo.ready);
+        m_players.append(player);
+    }
+}
 
-// TO-DO: Implement this method
-void Game::broadcastGameState() {}
+void Game::broadcastGameState() {
+    if (!m_server) {
+        return;
+    }
+
+    GameState state;
+    state.topCard = m_pile.topCard();
+    state.topColor = m_pile.topColor();
+    state.currentPlayerId = m_currentPlayerId;
+    state.gameOver = m_gameDone;
+    state.winnerId = 0;
+
+    for (const Player& player : m_players) {
+        PlayerGameInfo playerInfo;
+        playerInfo.id = player.getPlayerId();
+        playerInfo.username = player.getUsername();
+        playerInfo.numCards = player.getNumOfCards();
+        playerInfo.hand = player.getPlayerHand();
+        state.players.append(playerInfo);
+    }
+
+    m_server->broadcastPersonalizedGameState(state);
+}
 
 void Game::specialCardEffects(Card &card) {
     if (card.type() == Card::SPECIAL_CARD::reverse) { reversePlayerTurnOrder(); }
@@ -80,7 +107,7 @@ bool Game::checkPlayerId(quint8 playerId) {
 }
 
 // TO-DO: Broadcast card has been played and deal with errors that may occur
-void Game::playCard(quint8 playerId, unsigned cardIndex) {
+void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }
 
     Player player = m_players[playerId];
@@ -93,11 +120,14 @@ void Game::playCard(quint8 playerId, unsigned cardIndex) {
         // TO-DO: Update visual of hand (maybe not here)
         m_pile.addCard(playedCard);
         // TO-DO: set top card color if wild card was played
-        m_pile.setTopColor(playedCard.colorEnumToString());
+        QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
+        m_pile.setTopColor(topColor);
 
         if (player.getNumOfCards() == 0) {
             m_gameDone = true;
-            // TO-DO: Broadcast end of game and show result and winner
+            if (m_server) {
+                m_server->broadcastGameEnded(playerId);
+            }
             return;
         }
 
