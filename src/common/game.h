@@ -26,7 +26,7 @@ public:
     void reversePlayerTurnOrder();
     quint8 getCurrentPlayerId();
     bool checkPlayerId(quint8 playerId);
-    void playCard(quint8 playerId, unsigned cardIndex);
+    void playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor = QString());
     void drawCard(quint8 playerId, unsigned numOfCards);
     void broadcastGameState();
 

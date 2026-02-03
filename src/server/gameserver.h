@@ -30,6 +30,7 @@ public:
     void setGame(Game* game);
 
     void broadcastGameState(const GameState& state);
+    void broadcastPersonalizedGameState(const GameState& state);
     void broadcastGameStarted();
     void broadcastGameEnded(quint8 winnerId);
 
