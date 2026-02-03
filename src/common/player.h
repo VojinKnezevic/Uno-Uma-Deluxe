@@ -2,20 +2,25 @@
 #define PLAYER_H
 
 #include <hand.h>
+#include <lobbystate.h>
 
 class Player
 {
 public:
-    Player(QString &username);
+    Player();
+    Player(quint8 id, const QString &username, bool ready);
 
     unsigned getNumOfCards();
     Card throwCard(unsigned index);
-    void takeCard(CardRenderer *card);
-    QString getUsername();
+    Card getCard(unsigned index) const;
+    void takeCard(const Card &card);
+    QString getUsername() const;
+    QVector<Card> getPlayerHand();
+    quint8 getPlayerId();
 
 private:
-    QString m_username;
-    QVector<CardRenderer*> m_hand;
+    PlayerInfo m_playerInfo;
+    QVector<Card> m_hand;
 };
 
 #endif // PLAYER_H

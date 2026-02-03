@@ -1,0 +1,179 @@
+#include <game.h>
+
+Game::Game(QObject* parent, GameServer* server)
+    : QObject(parent),  m_server(server), m_currentPlayerId(0), m_deck(Deck()),
+      m_pile(Pile()), m_playerTurnOrderClockwise(false), m_gameDone(false)
+{
+    initializeDeck();
+    // TO-DO? Maybe need to broadcast to server deck initialization here?
+}
+
+Game::~Game() {}
+
+
+// TO-DO: Broadcast to server that game has started
+void Game::start() {
+    deal();
+    // TO-DO: Cases where top card is a special action card (such as Wild Draw Four)
+    Card topCard = m_deck.takeTopCard();
+    m_pile.addCard(topCard);
+    broadcastGameState();
+}
+
+// TO-DO: Broadcast all cards have been dealt to players
+void Game::deal() {
+    for (int i = 0; i < 7; i++) {
+        for (quint8 index = 0; index < m_players.size(); index++) {
+            drawCard(index, 1);
+        }
+    }
+}
+
+/* TO-DO: Implement method and possibly add paramaters for properly adding players
+   depends on both Player and LobbyState classes
+*/
+void Game::addPlayer() {}
+
+// TO-DO: Implement this method
+void Game::broadcastGameState() {}
+
+void Game::specialCardEffects(Card &card) {
+    if (card.type() == Card::SPECIAL_CARD::reverse) { reversePlayerTurnOrder(); }
+    if (card.type() == Card::SPECIAL_CARD::draw_two) {
+        quint8 nextId = getNextPlayerId();
+        drawCard(nextId, 2);
+    }
+    if (card.type() == Card::SPECIAL_CARD::wild_draw_four) {
+        quint8 nextId = getNextPlayerId();
+        drawCard(nextId, 4);
+    }
+    if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
+}
+
+// TO-DO: Broadcast end of turn
+void Game::endTurn() { nextPlayer(); }
+
+quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
+
+quint8 Game::getNextPlayerId() {
+    quint8 nextPlayerId = m_currentPlayerId;
+    quint8 turnLeftRight = m_playerTurnOrderClockwise ? 1 : -1;
+    quint8 playerCount = m_players.size();
+    return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
+}
+
+// TO-DO: Broadcast reversed player order to server
+void Game::reversePlayerTurnOrder() { m_playerTurnOrderClockwise = !m_playerTurnOrderClockwise; }
+
+void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
+
+// TO-DO: Broadcast player skipping next turn
+void Game::skipPlayer() { nextPlayer(); }
+
+bool Game::checkPlayerId(quint8 playerId) {
+    bool playerIdExists = false;
+    for (auto players: m_players) {
+        if (players.getPlayerId() == playerId) { playerIdExists = true; }
+    }
+
+    return playerIdExists;
+}
+
+// TO-DO: Broadcast card has been played and deal with errors that may occur
+void Game::playCard(quint8 playerId, unsigned cardIndex) {
+    if (!checkPlayerId(playerId)) { return; }
+
+    Player player = m_players[playerId];
+    if (cardIndex < 0 || cardIndex > player.getNumOfCards()) { return; }
+
+    Card potentialPlayCard = player.getCard(cardIndex);
+    Card topPileCard = m_pile.topCard();
+    if (potentialPlayCard.canBePlayed(topPileCard)) {
+        Card playedCard = player.throwCard(cardIndex);
+        // TO-DO: Update visual of hand (maybe not here)
+        m_pile.addCard(playedCard);
+        // TO-DO: set top card color if wild card was played
+        m_pile.setTopColor(playedCard.colorEnumToString());
+
+        if (player.getNumOfCards() == 0) {
+            m_gameDone = true;
+            // TO-DO: Broadcast end of game and show result and winner
+            return;
+        }
+
+        specialCardEffects(playedCard);
+        endTurn();
+    }
+}
+
+// TO-DO: Broadcast player drew card(s)
+void Game::drawCard(quint8 playerId, unsigned numOfCards) {
+    if (!checkPlayerId(playerId)) { return; }
+
+    if (m_deck.isEmpty()) { refillDeck(); }
+
+    Player player = m_players[playerId];
+
+    for (; numOfCards > 0; numOfCards--) {
+        Card topCard = m_deck.takeTopCard();
+        player.takeCard(topCard);
+        broadcastGameState();
+    }
+}
+
+void Game::refillDeck() {
+    Card topCard = m_pile.takeTopCard();
+    while (!m_pile.isEmpty()) {
+        Card pileCard = m_pile.takeTopCard();
+        m_deck.addCard(pileCard);
+    }
+    m_pile.addCard(topCard);
+    m_deck.shuffle();
+}
+
+void Game::initializeDeck() {
+    for (int i = 0; i < 4; i++) {
+        Card wildCard(Card::COLOR::black, Card::SPECIAL_CARD::wild);
+        Card wildDrawFourCard(Card::COLOR::black, Card::SPECIAL_CARD::wild_draw_four);
+        m_deck.addCard(wildCard);
+        m_deck.addCard(wildDrawFourCard);
+    }
+
+    for (int i = 0; i < 10; i++) {
+        Card blueCard(Card::COLOR::blue, Card::SPECIAL_CARD::not_special, i);
+        m_deck.addCard(blueCard);
+        if (i != 0) { m_deck.addCard(blueCard); }
+    }
+
+    for (int i = 0; i < 10; i++) {
+        Card greenCard(Card::COLOR::green, Card::SPECIAL_CARD::not_special, i);
+        m_deck.addCard(greenCard);
+        if (i != 0) { m_deck.addCard(greenCard); }
+    }
+
+    for (int i = 0; i < 10; i++) {
+        Card redCard(Card::COLOR::red, Card::SPECIAL_CARD::not_special, i);
+        m_deck.addCard(redCard);
+        if (i != 0) { m_deck.addCard(redCard); }
+    }
+
+    for (int i = 0; i < 10; i++) {
+        Card yellowCard(Card::COLOR::yellow, Card::SPECIAL_CARD::not_special, i);
+        m_deck.addCard(yellowCard);
+        if (i != 0) { m_deck.addCard(yellowCard); }
+    }
+
+    for (int i = 0; i < 4; i++) {
+        Card reverseCard(static_cast<Card::COLOR>(i), Card::SPECIAL_CARD::reverse);
+        Card skipCard(static_cast<Card::COLOR>(i), Card::SPECIAL_CARD::skip);
+        Card drawTwoCard(static_cast<Card::COLOR>(i), Card::SPECIAL_CARD::draw_two);
+
+        for (int j = 0; j < 2; j++) {
+            m_deck.addCard(reverseCard);
+            m_deck.addCard(skipCard);
+            m_deck.addCard(drawTwoCard);
+        }
+    }
+
+    m_deck.shuffle();
+}

@@ -31,6 +31,8 @@ set(COMMON_SOURCES
     src/common/player.h
     src/common/setofcards.cpp
     src/common/setofcards.h
+    src/common/game.cpp
+    src/common/game.h
 )
 
 set(SERVER_SOURCES
