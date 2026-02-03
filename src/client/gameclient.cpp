@@ -111,6 +111,23 @@ void GameClient::onReadyRead()
             emit joinResult(result);
         }
 
+        if (message.type() == MessageType::GameStateUpdate) {
+            GameState state = GameState::deserialize(message.payload());
+            emit gameStateChanged(state);
+        }
+
+        if (message.type() == MessageType::GameStarted) {
+            emit gameStarted();
+        }
+
+        if (message.type() == MessageType::GameEnded) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            quint8 winnerId;
+            stream >> winnerId;
+            emit gameEnded(winnerId);
+        }
+
         emit messageReceived(message);
     }
 }
@@ -153,5 +170,22 @@ void GameClient::sendChatMessage(const QString& text)
     ChatMessage chatMsg("", text);
     QByteArray payload = chatMsg.serialize();
     Message message(MessageType::ChatMessage, payload);
+    sendMessage(message);
+}
+
+void GameClient::playCard(unsigned cardIndex, const QString& chosenColor)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << static_cast<quint32>(cardIndex) << chosenColor;
+
+    Message message(MessageType::PlayCard, payload);
+    sendMessage(message);
+}
+
+void GameClient::drawCard()
+{
+    Message message(MessageType::DrawCard);
     sendMessage(message);
 }
