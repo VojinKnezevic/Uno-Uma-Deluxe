@@ -10,6 +10,7 @@ public:
 
     unsigned getNumOfCards();
     Card throwCard(unsigned index);
+    Card getCard(unsigned index);
     void takeCard(Card &card);
     QString getUsername();
     QVector<Card> getPlayerHand();

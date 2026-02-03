@@ -10,6 +10,8 @@ Card Player::throwCard(unsigned index) {
     return card;
 }
 
+Card Player::getCard(unsigned index) { return m_hand[index]; }
+
 void Player::takeCard(Card &card) { m_hand.push_back(card); }
 
 QString Player::getUsername() { return m_username; }

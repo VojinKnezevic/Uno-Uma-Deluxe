@@ -14,6 +14,7 @@ Game::~Game() {}
 // TO-DO: Broadcast to server that game has started
 void Game::start() {
     deal();
+    // TO-DO: Cases where top card is a special action card (such as Wild Draw Four)
     Card topCard = m_deck.takeTopCard();
     m_pile.addCard(topCard);
     broadcastGameState();
@@ -69,6 +70,33 @@ void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
 // TO-DO: Broadcast player skipping next turn
 void Game::skipPlayer() { nextPlayer(); }
 
+// TO-DO: Broadcast card has been played and deal with errors that may occur
+void Game::playCard(quint8 playerId, unsigned cardIndex) {
+    if (!m_players.contains(playerId)) { return; }
+
+    Player player = m_players[playerId];
+    if (cardIndex < 0 || cardIndex > player.getNumOfCards()) { return; }
+
+    Card potentialPlayCard = player.getCard(cardIndex);
+    Card topPileCard = m_pile.topCard();
+    if (potentialPlayCard.canBePlayed(topPileCard)) {
+        Card playedCard = player.throwCard(cardIndex);
+        // TO-DO: Update visual of hand (maybe not here)
+        m_pile.addCard(playedCard);
+        // TO-DO: set top card color if wild card was played
+        m_pile.setTopColor(playedCard.colorEnumToString());
+
+        if (player.getNumOfCards() == 0) {
+            m_gameDone = true;
+            // TO-DO: Broadcast end of game and show result and winner
+            return;
+        }
+
+        specialCardEffects(playedCard);
+        endTurn();
+    }
+}
+
 // TO-DO: Broadcast player drew card(s)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!m_players.contains(playerId)) { return; }
@@ -82,6 +110,16 @@ void Game::drawCard(quint8 playerId, unsigned numOfCards) {
         player.takeCard(topCard);
         broadcastGameState();
     }
+}
+
+void Game::refillDeck() {
+    Card topCard = m_pile.takeTopCard();
+    while (!m_pile.isEmpty()) {
+        Card pileCard = m_pile.takeTopCard();
+        m_deck.addCard(pileCard);
+    }
+    m_pile.addCard(topCard);
+    m_deck.shuffle();
 }
 
 void Game::initializeDeck() {
