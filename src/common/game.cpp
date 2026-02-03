@@ -70,9 +70,18 @@ void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
 // TO-DO: Broadcast player skipping next turn
 void Game::skipPlayer() { nextPlayer(); }
 
+bool Game::checkPlayerId(quint8 playerId) {
+    bool playerIdExists = false;
+    for (auto players: m_players) {
+        if (players.getPlayerId() == playerId) { playerIdExists = true; }
+    }
+
+    return playerIdExists;
+}
+
 // TO-DO: Broadcast card has been played and deal with errors that may occur
 void Game::playCard(quint8 playerId, unsigned cardIndex) {
-    if (!m_players.contains(playerId)) { return; }
+    if (!checkPlayerId(playerId)) { return; }
 
     Player player = m_players[playerId];
     if (cardIndex < 0 || cardIndex > player.getNumOfCards()) { return; }
@@ -99,7 +108,7 @@ void Game::playCard(quint8 playerId, unsigned cardIndex) {
 
 // TO-DO: Broadcast player drew card(s)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
-    if (!m_players.contains(playerId)) { return; }
+    if (!checkPlayerId(playerId)) { return; }
 
     if (m_deck.isEmpty()) { refillDeck(); }
 

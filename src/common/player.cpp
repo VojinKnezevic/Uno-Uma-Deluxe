@@ -1,6 +1,9 @@
 #include <player.h>
 
-Player::Player(QString &username): m_username(username) {}
+Player::Player(): m_playerInfo(PlayerInfo()) {}
+
+Player::Player(quint8 id, const QString &username, bool ready)
+    : m_playerInfo(id, username, ready) {}
 
 unsigned Player::getNumOfCards() { return m_hand.size(); }
 
@@ -10,10 +13,12 @@ Card Player::throwCard(unsigned index) {
     return card;
 }
 
-Card Player::getCard(unsigned index) { return m_hand[index]; }
+Card Player::getCard(unsigned index) const { return Card(m_hand[index]); }
 
-void Player::takeCard(Card &card) { m_hand.push_back(card); }
+void Player::takeCard(const Card &card) { m_hand.push_back(card); }
 
-QString Player::getUsername() { return m_username; }
+QString Player::getUsername() const { return m_playerInfo.username; }
+
+quint8 Player::getPlayerId() { return m_playerInfo.id; }
 
 QVector<Card> Player::getPlayerHand() { return m_hand; }

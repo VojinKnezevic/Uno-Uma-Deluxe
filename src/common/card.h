@@ -11,7 +11,7 @@ public:
     enum SPECIAL_CARD { reverse, skip, draw_two, wild, wild_draw_four, not_special };
 
     Card(COLOR color = black, SPECIAL_CARD type = not_special, int number = -1);
-    Card(Card &card);
+    Card(const Card &card);
     ~Card();
 
     COLOR color() const;
@@ -20,6 +20,7 @@ public:
 
     bool operator ==(const Card &card) const;
     bool operator !=(const Card &card) const;
+    Card& operator=(const Card &card);
     bool canBePlayed(const Card &currentTopCard) const;
 
     QString colorEnumToString();

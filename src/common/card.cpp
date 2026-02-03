@@ -3,7 +3,7 @@
 Card::Card(Card::COLOR color, Card::SPECIAL_CARD type, int number)
     : m_color(color), m_type(type), m_number(number) {}
 
-Card::Card(Card &card)
+Card::Card(const Card &card)
     : m_color(card.color()), m_type(card.type()), m_number(card.numberValue()) {}
 
 Card::~Card() {}
@@ -19,6 +19,13 @@ bool Card::operator==(const Card &card) const {
 }
 
 bool Card::operator!=(const Card &card) const { return !(*this == card); }
+
+Card& Card::operator=(const Card &card) {
+    m_color = card.color();
+    m_type = card.type();
+    m_number = card.numberValue();
+    return *this;
+}
 
 bool Card::canBePlayed(const Card &currentTopCard) const {
     if (this->type() == wild || this->type() == wild_draw_four) { return true; }
