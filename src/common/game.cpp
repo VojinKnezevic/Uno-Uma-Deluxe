@@ -61,7 +61,7 @@ void Game::broadcastGameState() {
         state.players.append(playerInfo);
     }
 
-    m_server->broadcastGameState(state);
+    m_server->broadcastPersonalizedGameState(state);
 }
 
 void Game::specialCardEffects(Card &card) {
@@ -107,7 +107,7 @@ bool Game::checkPlayerId(quint8 playerId) {
 }
 
 // TO-DO: Broadcast card has been played and deal with errors that may occur
-void Game::playCard(quint8 playerId, unsigned cardIndex) {
+void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }
 
     Player player = m_players[playerId];
@@ -120,7 +120,8 @@ void Game::playCard(quint8 playerId, unsigned cardIndex) {
         // TO-DO: Update visual of hand (maybe not here)
         m_pile.addCard(playedCard);
         // TO-DO: set top card color if wild card was played
-        m_pile.setTopColor(playedCard.colorEnumToString());
+        QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
+        m_pile.setTopColor(topColor);
 
         if (player.getNumOfCards() == 0) {
             m_gameDone = true;

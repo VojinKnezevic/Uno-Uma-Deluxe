@@ -159,7 +159,7 @@ void GameServer::onDataReceived()
                 stream >> cardIndex >> chosenColor;
 
                 quint8 playerId = m_clients[socket].id;
-                m_game->playCard(playerId, cardIndex);
+                m_game->playCard(playerId, cardIndex, chosenColor);
             }
         }
         else if (message.type() == MessageType::DrawCard) {
@@ -223,6 +223,37 @@ void GameServer::broadcastGameState(const GameState& state)
     QByteArray payload = state.serialize();
     Message message(MessageType::GameStateUpdate, payload);
     broadcast(message);
+}
+
+void GameServer::broadcastPersonalizedGameState(const GameState& fullState)
+{
+    for (QTcpSocket* socket : m_clients.keys()) {
+        quint8 recipientId = m_clients[socket].id;
+
+        GameState personalState;
+        personalState.topCard = fullState.topCard;
+        personalState.topColor = fullState.topColor;
+        personalState.currentPlayerId = fullState.currentPlayerId;
+        personalState.gameOver = fullState.gameOver;
+        personalState.winnerId = fullState.winnerId;
+
+        for (const PlayerGameInfo& player : fullState.players) {
+            PlayerGameInfo personalPlayer;
+            personalPlayer.id = player.id;
+            personalPlayer.username = player.username;
+            personalPlayer.numCards = player.numCards;
+
+            if (player.id == recipientId) {
+                personalPlayer.hand = player.hand;
+            }
+
+            personalState.players.append(personalPlayer);
+        }
+
+        QByteArray payload = personalState.serialize();
+        Message message(MessageType::GameStateUpdate, payload);
+        sendTo(socket, message);
+    }
 }
 
 void GameServer::broadcastGameStarted()
