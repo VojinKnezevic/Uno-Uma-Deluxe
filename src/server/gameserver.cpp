@@ -1,11 +1,13 @@
 #include "gameserver.h"
 #include "../common/message.h"
 #include "../common/messagetype.h"
+#include "../common/game.h"
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
     , m_server(new QTcpServer(this))
     , m_nextPlayerId(1)
+    , m_game(nullptr)
 {
     connect(m_server, &QTcpServer::newConnection, this, &GameServer::onNewConnection);
 }
@@ -148,6 +150,24 @@ void GameServer::onDataReceived()
 
             emit chatMessageReceived(sender, chatMsg.text);
         }
+        else if (message.type() == MessageType::PlayCard) {
+            if (m_game) {
+                QDataStream stream(message.payload());
+                stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+                quint32 cardIndex;
+                QString chosenColor;
+                stream >> cardIndex >> chosenColor;
+
+                quint8 playerId = m_clients[socket].id;
+                m_game->playCard(playerId, cardIndex);
+            }
+        }
+        else if (message.type() == MessageType::DrawCard) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->drawCard(playerId, 1);
+            }
+        }
     }
 }
 
@@ -190,5 +210,34 @@ void GameServer::broadcastLobbyState()
 
     QByteArray payload = m_lobbyState.serialize();
     Message message(MessageType::LobbyStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::setGame(Game* game)
+{
+    m_game = game;
+}
+
+void GameServer::broadcastGameState(const GameState& state)
+{
+    QByteArray payload = state.serialize();
+    Message message(MessageType::GameStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::broadcastGameStarted()
+{
+    Message message(MessageType::GameStarted);
+    broadcast(message);
+}
+
+void GameServer::broadcastGameEnded(quint8 winnerId)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << winnerId;
+
+    Message message(MessageType::GameEnded, payload);
     broadcast(message);
 }

@@ -6,6 +6,7 @@
 #include <player.h>
 #include <deck.h>
 #include <pile.h>
+#include <lobbystate.h>
 
 class Game: public QObject
 {
@@ -19,7 +20,7 @@ public:
     void endTurn();
     quint8 getNextPlayerId();
     void specialCardEffects(Card &card);
-    void addPlayer();
+    void addPlayer(const LobbyState& lobbyState);
     void nextPlayer();
     void skipPlayer();
     void reversePlayerTurnOrder();
@@ -33,7 +34,7 @@ private:
     void initializeDeck();
     void refillDeck();
 
-    GameServer m_server;
+    GameServer* m_server;
     QVector<Player> m_players;
     quint8 m_currentPlayerId;
     Deck m_deck;
