@@ -106,6 +106,12 @@ bool Game::checkPlayerId(quint8 playerId) {
     return playerIdExists;
 }
 
+void Game::playerUno() {
+    for (auto player: m_players) {
+        if (!player.unoPressed() && player.getNumOfCards() == 1) { drawCard(player.getPlayerId(), 2); }
+    }
+}
+
 // TO-DO: Broadcast card has been played and deal with errors that may occur
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }
@@ -119,7 +125,6 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
         Card playedCard = player.throwCard(cardIndex);
         // TO-DO: Update visual of hand (maybe not here)
         m_pile.addCard(playedCard);
-        // TO-DO: set top card color if wild card was played
         QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
         m_pile.setTopColor(topColor);
 

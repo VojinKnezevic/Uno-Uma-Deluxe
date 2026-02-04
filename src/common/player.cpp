@@ -1,9 +1,9 @@
 #include <player.h>
 
-Player::Player(): m_playerInfo(PlayerInfo()) {}
+Player::Player(): m_playerInfo(PlayerInfo()), m_unoButtonPressed(false) {}
 
 Player::Player(quint8 id, const QString &username, bool ready)
-    : m_playerInfo(id, username, ready) {}
+    : m_playerInfo(id, username, ready), m_unoButtonPressed(false) {}
 
 unsigned Player::getNumOfCards() const { return m_hand.size(); }
 
@@ -22,3 +22,7 @@ QString Player::getUsername() const { return m_playerInfo.username; }
 quint8 Player::getPlayerId() const { return m_playerInfo.id; }
 
 QVector<Card> Player::getPlayerHand() const { return m_hand; }
+
+bool Player::unoPressed() const { return m_unoButtonPressed; }
+
+void Player::setUnoPressed(bool uno) { m_unoButtonPressed = uno; }
