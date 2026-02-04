@@ -52,6 +52,7 @@ void Hand::addCard(CardRenderer *card, quint8 index) {
 
 void Hand::removeCard(CardRenderer *card) {
     if (m_renderedCards.contains(card)) {
+        this->removeItem(card);
         m_renderedCards.removeOne(card);
         delete card;
 
