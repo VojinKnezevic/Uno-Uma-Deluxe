@@ -1,6 +1,7 @@
 #include <hand.h>
+#include <QDebug>
 
-Hand::Hand() {}
+Hand::Hand(QObject *parent): QGraphicsScene(parent) {}
 
 void Hand::setCardPosition(CardRenderer *card, int index) {
     int x = index * card->getCardWidth();
@@ -56,5 +57,19 @@ void Hand::removeCard(CardRenderer *card) {
 
         updateHand();
         updateCardPlacement();
+    }
+}
+
+void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+    qDebug() << "Card click coordinates: " << event->scenePos();
+
+    if (event->isAccepted()) { return; }
+
+    QGraphicsItem *cardGraphicsItem = itemAt(event->scenePos(), QTransform());
+    CardRenderer *card = dynamic_cast<CardRenderer*>(cardGraphicsItem);
+
+    if (card->getVisibility() == true) {
+        event->accept();
+        emit selectCard(card);
     }
 }
