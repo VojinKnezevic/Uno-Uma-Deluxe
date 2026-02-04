@@ -17,10 +17,13 @@ public:
     QString getUsername() const;
     QVector<Card> getPlayerHand() const;
     quint8 getPlayerId() const;
+    bool unoPressed() const;
+    void setUnoPressed(bool uno);
 
 private:
     PlayerInfo m_playerInfo;
     QVector<Card> m_hand;
+    bool m_unoButtonPressed;
 };
 
 #endif // PLAYER_H
