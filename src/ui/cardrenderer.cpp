@@ -6,11 +6,9 @@ CardRenderer::CardRenderer(Card *card)
 
 CardRenderer::~CardRenderer() { delete m_card; }
 
-QRect CardRenderer::getBoundRectangle() { return QRect(0, 0, CardRenderer::getCardWidth(), CardRenderer::getCardHeight()); }
+QRectF CardRenderer::boundingRect() const { return QRectF(0, 0, getCardWidth(), getCardHeight()); }
 
-void CardRenderer::render(QPainter *painter, QRect rectangle) {
-    setCardHeight(rectangle.height());
-    setCardWidth(rectangle.width());
+void CardRenderer::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
 
     QPixmap cardImage;
     QString imagePath;
@@ -28,17 +26,17 @@ void CardRenderer::render(QPainter *painter, QRect rectangle) {
 
 void CardRenderer::setVisibility(bool visibility) { m_isCardVisibleForPlayer = visibility; }
 
-bool CardRenderer::getVisibility() { return m_isCardVisibleForPlayer; }
+bool CardRenderer::getVisibility() const { return m_isCardVisibleForPlayer; }
 
 void CardRenderer::setCardWidth(int width) { m_cardWidth = width; }
 
 void CardRenderer::setCardHeight(int height) { m_cardHeight = height; }
 
-int CardRenderer::getCardWidth() { return m_cardWidth; }
+int CardRenderer::getCardWidth() const { return m_cardWidth; }
 
-int CardRenderer::getCardHeight() { return m_cardHeight; }
+int CardRenderer::getCardHeight() const { return m_cardHeight; }
 
-Card CardRenderer::getCard() { return *m_card; }
+Card CardRenderer::getCard() const { return *m_card; }
 
 QString CardRenderer::getImage(Card *card) {
     std::string path = Paths::cards.toStdString();

@@ -8,6 +8,9 @@
 #include "../common/chatmessage.h"
 #include "../common/lobbystate.h"
 #include "../common/message.h"
+#include "../common/gamestate.h"
+
+class Game;
 
 class GameServer : public QObject {
     Q_OBJECT
@@ -23,6 +26,13 @@ public:
 
     void setPassword(const QString& password);
     QString password() const;
+
+    void setGame(Game* game);
+
+    void broadcastGameState(const GameState& state);
+    void broadcastPersonalizedGameState(const GameState& state);
+    void broadcastGameStarted();
+    void broadcastGameEnded(quint8 winnerId);
 
 signals:
     void playerJoined(const QString& username);
@@ -47,6 +57,7 @@ private:
     quint8 m_nextPlayerId;
     QString m_password;
     LobbyState m_lobbyState;
+    Game* m_game;
 };
 
 #endif

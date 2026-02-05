@@ -49,7 +49,7 @@ QString Card::colorEnumToString() {
         case COLOR::black:
             return "Black";
         default:
-            throw QString("Unknown color");
+            throw std::invalid_argument("Unknown color");
     }
 }
 
@@ -59,7 +59,7 @@ Card::COLOR Card::colorStringToEnum(QString &colorName) {
     if (colorName == "Green") { return Card::COLOR::green; }
     if (colorName == "Yellow") { return Card::COLOR::yellow; }
     if (colorName == "Black") { return Card::COLOR::black; }
-    throw QString("Unknown color");
+    throw std::invalid_argument("Unknown color");
 }
 
 QString Card::typeEnumToString() {
@@ -77,7 +77,7 @@ QString Card::typeEnumToString() {
     case SPECIAL_CARD::not_special:
         return "Regular";
     default:
-        throw QString("Unknown special type");
+        throw std::invalid_argument("Unknown special type");
     }
 }
 
@@ -88,5 +88,5 @@ Card::SPECIAL_CARD Card::typeStringToEnum(QString &specialCardName) {
     if (specialCardName == "Draw_Two") { return SPECIAL_CARD::draw_two; }
     if (specialCardName == "Skip") { return SPECIAL_CARD::skip; }
     if (specialCardName == "Reverse") { return SPECIAL_CARD::reverse; }
-    throw QString("Unknown special type");
+    throw std::invalid_argument("Unknown special type");
 }
