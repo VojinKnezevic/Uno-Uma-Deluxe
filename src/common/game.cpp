@@ -28,13 +28,13 @@ void Game::start() {
     broadcastGameState();
 }
 
-// TO-DO: Broadcast all cards have been dealt to players
 void Game::deal() {
     for (int i = 0; i < 7; i++) {
         for (quint8 index = 0; index < m_players.size(); index++) {
             drawCard(index, 1);
         }
     }
+    broadcastGameState();
 }
 
 void Game::addPlayer(const LobbyState& lobbyState) {
@@ -77,15 +77,15 @@ void Game::specialCardEffects(Card &card) {
     }
     if (card.type() == Card::SPECIAL_CARD::wild_draw_four) {
         quint8 nextId = getNextPlayerId();
-        // TO-DO: Ask player what color does the card represent now
         drawCard(nextId, 4);
     }
     if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
-    // TO-DO: Wild card effect - ask player which color does the card represent now
 }
 
-// TO-DO: Broadcast end of turn
-void Game::endTurn() { nextPlayer(); }
+void Game::endTurn() {
+    nextPlayer();
+    broadcastGameState();
+}
 
 quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
 
@@ -96,13 +96,17 @@ quint8 Game::getNextPlayerId() {
     return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
 }
 
-// TO-DO: Broadcast reversed player order to server
-void Game::reversePlayerTurnOrder() { m_playerTurnOrderClockwise = !m_playerTurnOrderClockwise; }
+void Game::reversePlayerTurnOrder() {
+    m_playerTurnOrderClockwise = !m_playerTurnOrderClockwise;
+    broadcastGameState();
+}
 
 void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
 
-// TO-DO: Broadcast player skipping next turn
-void Game::skipPlayer() { nextPlayer(); }
+void Game::skipPlayer() {
+    nextPlayer();
+    broadcastGameState();
+}
 
 bool Game::checkPlayerId(quint8 playerId) {
     bool playerIdExists = false;
@@ -128,7 +132,6 @@ void Game::callUno(quint8 playerId) {
     }
 }
 
-// TO-DO: Broadcast card has been played and deal with errors that may occur
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }
 
@@ -139,7 +142,6 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     Card topPileCard = m_pile.topCard();
     if (potentialPlayCard.canBePlayed(topPileCard)) {
         Card playedCard = player.throwCard(cardIndex);
-        // TO-DO: Update visual of hand (maybe not here)
         m_pile.addCard(playedCard);
         QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
         m_pile.setTopColor(topColor);
@@ -157,7 +159,6 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     }
 }
 
-// TO-DO: Broadcast player drew card(s)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!checkPlayerId(playerId)) { return; }
 
