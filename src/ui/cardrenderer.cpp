@@ -17,7 +17,7 @@ void CardRenderer::paint(QPainter *painter, const QStyleOptionGraphicsItem *opti
         imagePath = getImage(m_card);
     }
     else {
-        imagePath = Paths::cardBack;
+        imagePath = Paths::cardBack();
     }
 
     cardImage.load(imagePath);
@@ -41,7 +41,7 @@ Card CardRenderer::getCard() const { return *m_card; }
 void CardRenderer::updateGeometry() { prepareGeometryChange(); }
 
 QString CardRenderer::getImage(Card *card) {
-    std::string path = Paths::cards.toStdString();
+    std::string path = Paths::cards().toStdString();
     std::string colorName = card->colorEnumToString().toLower().toStdString();
     std::string specialTypeName = card->typeEnumToString().toLower().toStdString();
 

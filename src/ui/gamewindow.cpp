@@ -22,11 +22,11 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
     ui->setupUi(this);
     setUpUIPointers();
     mapPlayersToUI();
-    QPixmap cardBack(Paths::cardBack);
+    QPixmap cardBack(Paths::cardBack());
     QIcon deckIcon(cardBack);
     ui->pbDeck->setIcon(deckIcon);
     ui->pbDeck->setIconSize(ui->pbDeck->size());
-    QPixmap bkgnd(Paths::gameBackground);
+    QPixmap bkgnd(Paths::gameBackground());
     bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
     QPalette palette;
     palette.setBrush(QPalette::Window, bkgnd);
@@ -84,10 +84,6 @@ void GameWindow::setSelectedColor(QString &color){
 }
 void GameWindow::closeEvent(QCloseEvent *event)
 {
-    if (m_client) {
-        m_client->leaveGame();
-    }
-
     QMessageBox msg;
     msg.setText("Da li ste sigurni da želite da napustite igru?");
     msg.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
@@ -95,6 +91,9 @@ void GameWindow::closeEvent(QCloseEvent *event)
     int ret = msg.exec();
 
     if (ret == QMessageBox::Yes){
+        if (m_client) {
+            m_client->leaveGame();
+        }
         emit(closed());
         event->accept();
     }
@@ -164,6 +163,22 @@ void GameWindow::mapPlayersToUI(){
         if(n==2){
             j++;
         }
+    }
+
+    int usedSlots = (n == 2) ? 4 : n;
+    for (int j = usedSlots; j < 4; j++) {
+        playerNameLabels[j]->hide();
+        playerAvatarLabels[j]->hide();
+        playerViews[j]->hide();
+    }
+
+    if (n == 2) {
+        playerNameLabels[1]->hide();
+        playerAvatarLabels[1]->hide();
+        playerViews[1]->hide();
+        playerNameLabels[3]->hide();
+        playerAvatarLabels[3]->hide();
+        playerViews[3]->hide();
     }
 }
 
@@ -300,7 +315,7 @@ void GameWindow::onGameStateChanged(const GameState& state) {
             }
         } else {
             for (int i = 0; i < playerInfo.numCards; ++i) {
-                addCard(playerIndex, "not_special", "Black", 0);
+                addCard(playerIndex, "Regular", "Black", 0);
             }
         }
     }

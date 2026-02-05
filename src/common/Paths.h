@@ -2,14 +2,16 @@
 #define PATHS_H
 
 #include <QString>
+#include <QCoreApplication>
 
 namespace Paths{
 
-const QString avatars = "../../resources/avatars/avatar%0.png";
-const QString crown = "../../resources/avatars/crown.png";
-const QString cardBack = "../../resources/cards/CardBack.png";
-const QString cards = "../../resources/cards/";
-const QString gameBackground = "../../resources/nhnn9whdahz71.png";
+inline QString resourceBase() { return QCoreApplication::applicationDirPath() + "/../../resources/"; }
+inline QString avatars() { return resourceBase() + "avatars/avatar%0.png"; }
+inline QString crown() { return resourceBase() + "avatars/crown.png"; }
+inline QString cardBack() { return resourceBase() + "cards/CardBack.png"; }
+inline QString cards() { return resourceBase() + "cards/"; }
+inline QString gameBackground() { return resourceBase() + "nhnn9whdahz71.png"; }
 const QString config = "config.json";
 
 }

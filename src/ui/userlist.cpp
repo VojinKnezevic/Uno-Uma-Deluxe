@@ -42,7 +42,7 @@ void Userlist::addUser(int avatar, QString username, bool host, bool ready)
     userLayout->addStretch();
 
     if (host){
-        QPixmap crownPixmap(Paths::crown);
+        QPixmap crownPixmap(Paths::crown());
         auto crownLabel = new QLabel();
         crownLabel->setPixmap(crownPixmap.scaledToWidth(32));
         userLayout->addWidget(crownLabel);
