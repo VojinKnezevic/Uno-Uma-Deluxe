@@ -223,7 +223,13 @@ void MainWindow::backFromLobbyPressed() {
     client->leaveLobby();
     client->disconnectFromServer();
 
+    if (server) {
+        server->stop();
+        delete server;
+        server = nullptr;
+    }
 
+    host = false;
     switchToMenu();
 }
 
