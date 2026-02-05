@@ -50,6 +50,10 @@ void Game::broadcastGameState() {
         return;
     }
 
+    if (m_pile.isEmpty()) {
+        return;
+    }
+
     GameState state;
     state.topCard = m_pile.topCard();
     state.topColor = m_pile.topColor();
@@ -184,8 +188,9 @@ void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     for (; numOfCards > 0; numOfCards--) {
         Card topCard = m_deck.takeTopCard();
         player->takeCard(topCard);
-        broadcastGameState();
     }
+
+    broadcastGameState();
 }
 
 void Game::refillDeck() {
