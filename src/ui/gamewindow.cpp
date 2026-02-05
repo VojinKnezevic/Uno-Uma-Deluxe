@@ -77,7 +77,9 @@ void GameWindow::setSelectedColor(QString &color){
 }
 void GameWindow::closeEvent(QCloseEvent *event)
 {
-    // TODO : tell server we left, etc.
+    if (m_client) {
+        m_client->leaveGame();
+    }
 
     emit(closed());
     event->accept();

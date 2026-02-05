@@ -34,6 +34,7 @@ public:
     void playCard(unsigned cardIndex, const QString& chosenColor = QString());
     void drawCard();
     void callUno();
+    void leaveGame();
 
     const LobbyState& lobbyState() const;
 

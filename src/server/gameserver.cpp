@@ -192,6 +192,13 @@ void GameServer::onDataReceived()
                 m_game->callUno(playerId);
             }
         }
+        else if (message.type() == MessageType::LeaveGame) {
+            if (m_game) {
+                broadcastGameEnded(0);
+                delete m_game;
+                m_game = nullptr;
+            }
+        }
     }
 }
 

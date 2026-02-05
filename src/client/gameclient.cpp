@@ -195,3 +195,9 @@ void GameClient::callUno()
     Message message(MessageType::CallUno);
     sendMessage(message);
 }
+
+void GameClient::leaveGame()
+{
+    Message message(MessageType::LeaveGame);
+    sendMessage(message);
+}
