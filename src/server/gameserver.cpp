@@ -168,6 +168,12 @@ void GameServer::onDataReceived()
                 m_game->drawCard(playerId, 1);
             }
         }
+        else if (message.type() == MessageType::CallUno) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->callUno(playerId);
+            }
+        }
     }
 }
 

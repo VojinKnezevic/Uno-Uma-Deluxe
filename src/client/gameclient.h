@@ -33,6 +33,7 @@ public:
 
     void playCard(unsigned cardIndex, const QString& chosenColor = QString());
     void drawCard();
+    void callUno();
 
     const LobbyState& lobbyState() const;
 

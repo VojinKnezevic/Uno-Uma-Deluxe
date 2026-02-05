@@ -2,6 +2,7 @@
 #define GAMEWINDOW_H
 
 #include"../client/hand.h"
+#include"../client/gameclient.h"
 #include"cardrenderer.h"
 #include"../common/pile.h"
 #include"../common/deck.h"
@@ -23,7 +24,7 @@ class GameWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, QWidget *parent = nullptr);
+    explicit GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, GameClient* client, QWidget *parent = nullptr);
     ~GameWindow();
     void openColorDialog();
     void setSelectedColor(QString &color);
@@ -34,6 +35,7 @@ public:
 private:
     Ui::GameWindow *ui;
 
+    GameClient* m_client;
     Chatbox* chatbox = nullptr;
 
     QString selectedColor;

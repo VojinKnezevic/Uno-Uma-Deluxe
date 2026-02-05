@@ -216,7 +216,7 @@ void MainWindow::startGamePressed()
     testaa.append(1);
     testaa.append(2);
     testaa.append(3);
-    gw = new GameWindow(testa,testaa,1);
+    gw = new GameWindow(testa,testaa,1, client);
     gw->setAttribute(Qt::WA_DeleteOnClose);
     connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
     gw->show();

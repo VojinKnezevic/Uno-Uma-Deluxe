@@ -119,6 +119,15 @@ void Game::playerUno() {
     }
 }
 
+void Game::callUno(quint8 playerId) {
+    for (auto& player : m_players) {
+        if (player.getPlayerId() == playerId) {
+            player.setUnoPressed(true);
+            break;
+        }
+    }
+}
+
 // TO-DO: Broadcast card has been played and deal with errors that may occur
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }

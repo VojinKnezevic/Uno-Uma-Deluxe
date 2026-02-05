@@ -189,3 +189,9 @@ void GameClient::drawCard()
     Message message(MessageType::DrawCard);
     sendMessage(message);
 }
+
+void GameClient::callUno()
+{
+    Message message(MessageType::CallUno);
+    sendMessage(message);
+}

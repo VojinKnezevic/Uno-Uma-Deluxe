@@ -17,6 +17,7 @@ enum class MessageType : quint8 {
     GameStateUpdate,
     PlayCard,
     DrawCard,
+    CallUno,
     GameStarted,
     GameEnded
 };

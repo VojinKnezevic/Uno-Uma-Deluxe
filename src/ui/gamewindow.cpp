@@ -9,9 +9,10 @@
 #include <QDebug>
 #include <QCloseEvent>
 #include <cardrenderer.h>
-GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, QWidget *parent)
+GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, GameClient* client, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
+    , m_client(client)
     , playerNamesVec(playerNames)
     , playerAvatarsVec(playerAvatars)
     , mainPlayerIndex(mainIndex)
@@ -32,6 +33,7 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
+    connect(ui->pbUno, &QPushButton::clicked, this, &GameWindow::onUnoCalled);
 
     delete chatbox;
 
@@ -216,5 +218,7 @@ void GameWindow::setUpUIPointers(){
 }
 
 void GameWindow::onUnoCalled(){
-    //TODO Communicate with server
+    if (m_client) {
+        m_client->callUno();
+    }
 }
