@@ -172,6 +172,7 @@ void GameWindow::mapPlayersToUI(){
         playerViews[j]->setRenderHint(QPainter::Antialiasing);
 
         hand->setViewWidth(playerViews[j]->width());
+        hand->setViewHeight(playerViews[j]->height());
 
         connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
         connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
@@ -338,8 +339,8 @@ void GameWindow::onGameStateChanged(const GameState& state) {
     }
 
     if (!state.topColor.isEmpty()) {
-        QString topColor = state.topColor;
         Card topCardCopy = state.topCard;
+        QString topColor = topCardCopy.colorEnumToString();
         QString topType = topCardCopy.typeEnumToString();
         int topValue = topCardCopy.numberValue();
         pileInitialization(topColor, topType, topValue);

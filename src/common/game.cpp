@@ -101,7 +101,13 @@ void Game::broadcastGameState() {
 }
 
 void Game::specialCardEffects(Card &card) {
-    if (card.type() == Card::SPECIAL_CARD::reverse) { reversePlayerTurnOrder(); }
+    if (card.type() == Card::SPECIAL_CARD::reverse) {
+        if (m_players.size() == 2) {
+            skipPlayer();
+        } else {
+            reversePlayerTurnOrder();
+        }
+    }
     if (card.type() == Card::SPECIAL_CARD::draw_two) {
         quint8 nextId = getNextPlayerId();
         drawCard(nextId, 2);
@@ -191,14 +197,19 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
 
-    // After wild card, use chosen color for validation instead of BLACK
+    // After wild card, only allow matching chosen color or another wild
+    bool isPlayable;
     if (topPileCard.color() == Card::COLOR::black && !m_pile.topColor().isEmpty()) {
         QString effectiveColor = m_pile.topColor();
-        topPileCard = Card(Card::colorStringToEnum(effectiveColor),
-                           Card::SPECIAL_CARD::not_special, -1);
+        Card::COLOR chosenColorEnum = Card::colorStringToEnum(effectiveColor);
+        isPlayable = potentialPlayCard.type() == Card::SPECIAL_CARD::wild
+                  || potentialPlayCard.type() == Card::SPECIAL_CARD::wild_draw_four
+                  || potentialPlayCard.color() == chosenColorEnum;
+    } else {
+        isPlayable = potentialPlayCard.canBePlayed(topPileCard);
     }
 
-    if (potentialPlayCard.canBePlayed(topPileCard)) {
+    if (isPlayable) {
         Card playedCard = player->throwCard(cardIndex);
         m_pile.addCard(playedCard);
         QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
