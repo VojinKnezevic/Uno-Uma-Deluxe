@@ -164,8 +164,6 @@ void GameServer::onDataReceived()
                 m_game = new Game(this, this);
                 m_game->addPlayer(m_lobbyState);
                 m_game->start();
-                broadcastGameStarted();
-                m_game->deal();
             }
         }
         else if (message.type() == MessageType::PlayCard) {
