@@ -30,8 +30,8 @@ void Game::start() {
 
 void Game::deal() {
     for (int i = 0; i < 7; i++) {
-        for (quint8 index = 0; index < m_players.size(); index++) {
-            drawCard(index, 1);
+        for (auto& player : m_players) {
+            drawCard(player.getPlayerId(), 1);
         }
     }
     broadcastGameState();
@@ -135,18 +135,26 @@ void Game::callUno(quint8 playerId) {
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
     if (!checkPlayerId(playerId)) { return; }
 
-    Player player = m_players[playerId];
-    if (cardIndex < 0 || cardIndex > player.getNumOfCards()) { return; }
+    Player* player = nullptr;
+    for (auto& p : m_players) {
+        if (p.getPlayerId() == playerId) {
+            player = &p;
+            break;
+        }
+    }
+    if (!player) return;
 
-    Card potentialPlayCard = player.getCard(cardIndex);
+    if (cardIndex < 0 || cardIndex > player->getNumOfCards()) { return; }
+
+    Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
     if (potentialPlayCard.canBePlayed(topPileCard)) {
-        Card playedCard = player.throwCard(cardIndex);
+        Card playedCard = player->throwCard(cardIndex);
         m_pile.addCard(playedCard);
         QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
         m_pile.setTopColor(topColor);
 
-        if (player.getNumOfCards() == 0) {
+        if (player->getNumOfCards() == 0) {
             m_gameDone = true;
             if (m_server) {
                 m_server->broadcastGameEnded(playerId);
@@ -164,11 +172,18 @@ void Game::drawCard(quint8 playerId, unsigned numOfCards) {
 
     if (m_deck.isEmpty()) { refillDeck(); }
 
-    Player player = m_players[playerId];
+    Player* player = nullptr;
+    for (auto& p : m_players) {
+        if (p.getPlayerId() == playerId) {
+            player = &p;
+            break;
+        }
+    }
+    if (!player) return;
 
     for (; numOfCards > 0; numOfCards--) {
         Card topCard = m_deck.takeTopCard();
-        player.takeCard(topCard);
+        player->takeCard(topCard);
         broadcastGameState();
     }
 }
