@@ -95,6 +95,10 @@ void GameServer::onClientDisconnected()
     socket->deleteLater();
 
     broadcastLobbyState();
+
+    ChatMessage sysMsg("", playerInfo.username + " has left the lobby");
+    Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+    broadcast(sysMsgMessage);
 }
 
 void GameServer::onDataReceived()
@@ -138,6 +142,10 @@ void GameServer::onDataReceived()
                 m_clients[socket].username = username;
                 m_clients[socket].avatar = avatar;
                 broadcastLobbyState();
+
+                ChatMessage sysMsg("", username + " has joined the lobby");
+                Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+                broadcast(sysMsgMessage);
             }
         }
         else if (message.type() == MessageType::ChatMessage) {

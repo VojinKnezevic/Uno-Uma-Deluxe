@@ -33,9 +33,12 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
         if(chatbox){
-            chatbox->addMsg(sender, text);
+            if (sender.isEmpty()) {
+                chatbox->addSysMsg(text);
+            } else {
+                chatbox->addMsg(sender, text);
+            }
         }
-
     });
 
     connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
