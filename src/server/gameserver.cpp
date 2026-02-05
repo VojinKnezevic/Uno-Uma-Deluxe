@@ -213,6 +213,7 @@ void GameServer::onDataReceived()
             if (m_game) {
                 quint8 playerId = m_clients[socket].id;
                 m_game->drawCard(playerId, 1);
+                m_game->endTurn();
             }
         }
         else if (message.type() == MessageType::CallUno) {

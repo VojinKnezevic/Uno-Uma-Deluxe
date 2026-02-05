@@ -26,6 +26,11 @@ void Game::start() {
     }
     m_pile.addCard(topCard);
     m_pile.setTopColor(topCard.colorEnumToString());
+
+    if (!m_players.isEmpty()) {
+        m_currentPlayerId = m_players[0].getPlayerId();
+    }
+
     broadcastGameState();
 }
 
@@ -168,6 +173,8 @@ void Game::callUno(quint8 playerId) {
 }
 
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
+    if (m_gameDone) return;
+    if (playerId != m_currentPlayerId) return;
     if (!checkPlayerId(playerId)) { return; }
 
     Player* player = nullptr;
@@ -179,10 +186,18 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     }
     if (!player) return;
 
-    if (cardIndex < 0 || cardIndex > player->getNumOfCards()) { return; }
+    if (cardIndex >= player->getNumOfCards()) { return; }
 
     Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
+
+    // After wild card, use chosen color for validation instead of BLACK
+    if (topPileCard.color() == Card::COLOR::black && !m_pile.topColor().isEmpty()) {
+        QString effectiveColor = m_pile.topColor();
+        topPileCard = Card(Card::colorStringToEnum(effectiveColor),
+                           Card::SPECIAL_CARD::not_special, -1);
+    }
+
     if (potentialPlayCard.canBePlayed(topPileCard)) {
         Card playedCard = player->throwCard(cardIndex);
         m_pile.addCard(playedCard);
