@@ -25,7 +25,7 @@ public:
 
     void sendMessage(const Message& message);
 
-    void joinLobby(const QString& username, const QString& password = QString());
+    void joinLobby(const QString& username, const quint8& avatar, const QString& password = QString());
     void leaveLobby();
     void setReady(bool ready);
     void sendChatMessage(const QString& text);

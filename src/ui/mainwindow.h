@@ -43,6 +43,7 @@ private:
     Chatbox* chatbox = nullptr;
 
     bool host = false;
+    bool ready = false;
 
     void switchToLobby();
     void switchToMenu();
@@ -57,6 +58,7 @@ private slots:
     void backFromLobbyPressed();
     void chatSendPressed();
     void startGamePressed();
+    void readyPressed();
     // Game
     void gameWindowClosed();
 };

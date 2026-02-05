@@ -1,21 +1,16 @@
 #include "userlist.h"
 #include "uiutils.h"
-#include "../client/config.h"
 #include <Paths.h>
 
 #include <QPixmap>
 #include <QLabel>
 
-Userlist::Userlist(QVBoxLayout* ulayout, QObject *parent)
+Userlist::Userlist(QVBoxLayout* ulayout, GameClient* client, QObject *parent)
     : ulayout(ulayout)
+    , client(client)
     , QObject{parent}
 {
-    clearUsers();
-    addUser(2, "Kul lik", true);
-    addUser(3, "Guy #2", false);
-
-    Config &cf = Config::getConfig();
-    addUser(cf.mAvatar, cf.mUsername, false);
+    connect(client, &GameClient::lobbyStateChanged, this, &Userlist::update);
 }
 
 void Userlist::clearUsers()
@@ -24,7 +19,7 @@ void Userlist::clearUsers()
     ulayout->addStretch();
 }
 
-void Userlist::addUser(int avatar, QString username, bool host)
+void Userlist::addUser(int avatar, QString username, bool ready, bool host)
 {
     auto userLayout = new QHBoxLayout();
 
@@ -39,12 +34,27 @@ void Userlist::addUser(int avatar, QString username, bool host)
     userLayout->addWidget(usernameLabel);
     userLayout->addStretch();
 
+    if (ready){
+        QPixmap readyPixmap(Paths::readyimg);
+        auto readyLabel = new QLabel();
+        readyLabel->setPixmap(readyPixmap.scaledToWidth(32));
+        userLayout->addWidget(readyLabel);
+    }
+
     if (host){
-        QPixmap crownPixmap(Paths::crown);
+        QPixmap crownPixmap(Paths::crownimg);
         auto crownLabel = new QLabel();
         crownLabel->setPixmap(crownPixmap.scaledToWidth(32));
         userLayout->addWidget(crownLabel);
     }
 
     ulayout->insertLayout(ulayout->count() - 1, userLayout);
+}
+
+void Userlist::update()
+{
+    clearUsers();
+    for (const PlayerInfo& player : client->lobbyState().players) {
+        addUser(player.avatar, player.username, player.ready, player.username == client->lobbyState().hostName);
+    }
 }

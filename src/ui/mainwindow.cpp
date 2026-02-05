@@ -81,6 +81,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
     connect(ui->pbStartGame, &QPushButton::clicked, this, &MainWindow::startGamePressed);
+    connect(ui->pbReady, &QPushButton::clicked, this, &MainWindow::readyPressed);
 }
 
 MainWindow::~MainWindow()
@@ -98,11 +99,9 @@ void MainWindow::switchToLobby()
 {
     // Ready / Start buttons
     if (host){
-        ui->pbReady->hide();
         ui->pbStartGame->show();
     }
     else {
-        ui->pbReady->show();
         ui->pbStartGame->hide();
         ui->leCode->clear();
         ui->leIP->clear();
@@ -110,7 +109,7 @@ void MainWindow::switchToLobby()
 
     // Userlist setup
     delete userlist;
-    userlist = new Userlist(ui->vlUsers, this);
+    userlist = new Userlist(ui->vlUsers, client, this);
 
     // Chatbox setup
     delete chatbox;
@@ -148,7 +147,7 @@ void MainWindow::createLobbyPressed() {
 
     connect(client, &GameClient::connected, this, [this, code](){
         Config &conf = Config::getConfig();
-        client->joinLobby(conf.mUsername, code);
+        client->joinLobby(conf.mUsername, conf.mAvatar, code);
     }, Qt::SingleShotConnection);
 
 
@@ -171,14 +170,15 @@ void MainWindow::joinedLobby(){
 
     QString password = jlw->getPassword();
     QString username = conf.mUsername;
+    quint8 avatar = conf.mAvatar;
 
     //TODO Add parsing from IP, for now assume ip is without port and we assume default 7777
     quint16 port = 7777;
 
     client->connectToServer(ip,port);
 
-    connect(client, &GameClient::connected, this, [this, username, password]() {
-        client->joinLobby(username, password);
+    connect(client, &GameClient::connected, this, [this, username, avatar, password]() {
+        client->joinLobby(username, avatar, password);
     }, Qt::SingleShotConnection);
 
     host = false;
@@ -210,11 +210,24 @@ void MainWindow::chatSendPressed()
 
 void MainWindow::startGamePressed()
 {
+    for (const PlayerInfo& player : client->lobbyState().players){
+        if (!player.ready){
+            QMessageBox::warning(this, "Error", "Nisu svi spremni!");
+            return;
+        }
+    }
+
     gw = new GameWindow();
     gw->setAttribute(Qt::WA_DeleteOnClose);
     connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
     gw->show();
     this->hide();
+}
+
+void MainWindow::readyPressed()
+{
+    ready = !ready;
+    client->setReady(ready);
 }
 
 void MainWindow::gameWindowClosed()

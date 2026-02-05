@@ -115,12 +115,12 @@ void GameClient::onReadyRead()
     }
 }
 
-void GameClient::joinLobby(const QString& username, const QString& password)
+void GameClient::joinLobby(const QString& username, const quint8& avatar, const QString& password)
 {
     QByteArray payload;
     QDataStream stream(&payload, QIODevice::WriteOnly);
     stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
-    stream << username << password;
+    stream << username << avatar << password;
 
     Message message(MessageType::Join, payload);
     sendMessage(message);
