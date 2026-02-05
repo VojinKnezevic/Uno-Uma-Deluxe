@@ -8,6 +8,7 @@
 #include "../common/message.h"
 #include "../common/lobbystate.h"
 #include "../common/messagetype.h"
+#include "../common/gamestate.h"
 
 class GameClient : public QObject {
     Q_OBJECT
@@ -30,6 +31,11 @@ public:
     void setReady(bool ready);
     void sendChatMessage(const QString& text);
 
+    void playCard(unsigned cardIndex, const QString& chosenColor = QString());
+    void drawCard();
+    void callUno();
+    void leaveGame();
+
     const LobbyState& lobbyState() const;
 
 signals:
@@ -40,6 +46,9 @@ signals:
     void lobbyStateChanged(const LobbyState& state);
     void chatMessageReceived(const QString& sender, const QString& text);
     void joinResult(JoinResult result);
+    void gameStateChanged(const GameState& state);
+    void gameStarted();
+    void gameEnded(quint8 winnerId);
 
 private slots:
     void onConnected();

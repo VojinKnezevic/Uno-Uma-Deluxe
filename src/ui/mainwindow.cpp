@@ -42,6 +42,30 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Lobby state updated. Player count: " << state.players.size();
     });
 
+    connect(client, &GameClient::gameStarted, this, [this]() {
+        qDebug() << "Game started signal received!";
+        const LobbyState& lobbyState = client->lobbyState();
+
+        QVector<QString> playerNames;
+        QVector<int> playerAvatars;
+        int mainPlayerIndex = 0;
+
+        for (int i = 0; i < lobbyState.players.size(); ++i) {
+            playerNames.append(lobbyState.players[i].username);
+            playerAvatars.append(i % 8);
+
+            if (lobbyState.players[i].username == Config::getConfig().mUsername) {
+                mainPlayerIndex = i;
+            }
+        }
+
+        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client);
+        gw->setAttribute(Qt::WA_DeleteOnClose);
+        connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
+        gw->show();
+        this->hide();
+    });
+
     connect(client, &GameClient::joinResult, this, [this](JoinResult result) {
         qDebug() << "Join result:" << static_cast<int>(result);
         if (result == JoinResult::Success) {
@@ -78,6 +102,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
+    connect(ui->pbReady, &QPushButton::clicked, this, &MainWindow::readyTogglePressed);
     connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
     connect(ui->pbStartGame, &QPushButton::clicked, this, &MainWindow::startGamePressed);
@@ -205,13 +230,22 @@ void MainWindow::chatSendPressed()
     ui->leChatInput->clear();
 }
 
+void MainWindow::readyTogglePressed()
+{
+    m_ready = !m_ready;
+    if (client) {
+        client->setReady(m_ready);
+    }
+
+    ui->pbReady->setText(m_ready ? "Not Ready" : "Ready");
+}
+
 void MainWindow::startGamePressed()
 {
-    gw = new GameWindow();
-    gw->setAttribute(Qt::WA_DeleteOnClose);
-    connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
-    gw->show();
-    this->hide();
+    if (host && client) {
+        Message message(MessageType::StartGame);
+        client->sendMessage(message);
+    }
 }
 
 void MainWindow::gameWindowClosed()

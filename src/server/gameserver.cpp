@@ -1,11 +1,13 @@
 #include "gameserver.h"
 #include "../common/message.h"
 #include "../common/messagetype.h"
+#include "../common/game.h"
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
     , m_server(new QTcpServer(this))
     , m_nextPlayerId(1)
+    , m_game(nullptr)
 {
     connect(m_server, &QTcpServer::newConnection, this, &GameServer::onNewConnection);
 }
@@ -148,6 +150,53 @@ void GameServer::onDataReceived()
 
             emit chatMessageReceived(sender, chatMsg.text);
         }
+        else if (message.type() == MessageType::ReadyToggle) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            bool ready;
+            stream >> ready;
+
+            m_clients[socket].ready = ready;
+            broadcastLobbyState();
+        }
+        else if (message.type() == MessageType::StartGame) {
+            if (!m_game) {
+                m_game = new Game(this, this);
+                m_game->addPlayer(m_lobbyState);
+                m_game->start();
+            }
+        }
+        else if (message.type() == MessageType::PlayCard) {
+            if (m_game) {
+                QDataStream stream(message.payload());
+                stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+                quint32 cardIndex;
+                QString chosenColor;
+                stream >> cardIndex >> chosenColor;
+
+                quint8 playerId = m_clients[socket].id;
+                m_game->playCard(playerId, cardIndex, chosenColor);
+            }
+        }
+        else if (message.type() == MessageType::DrawCard) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->drawCard(playerId, 1);
+            }
+        }
+        else if (message.type() == MessageType::CallUno) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->callUno(playerId);
+            }
+        }
+        else if (message.type() == MessageType::LeaveGame) {
+            if (m_game) {
+                broadcastGameEnded(0);
+                delete m_game;
+                m_game = nullptr;
+            }
+        }
     }
 }
 
@@ -190,5 +239,65 @@ void GameServer::broadcastLobbyState()
 
     QByteArray payload = m_lobbyState.serialize();
     Message message(MessageType::LobbyStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::setGame(Game* game)
+{
+    m_game = game;
+}
+
+void GameServer::broadcastGameState(const GameState& state)
+{
+    QByteArray payload = state.serialize();
+    Message message(MessageType::GameStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::broadcastPersonalizedGameState(const GameState& fullState)
+{
+    for (QTcpSocket* socket : m_clients.keys()) {
+        quint8 recipientId = m_clients[socket].id;
+
+        GameState personalState;
+        personalState.topCard = fullState.topCard;
+        personalState.topColor = fullState.topColor;
+        personalState.currentPlayerId = fullState.currentPlayerId;
+        personalState.gameOver = fullState.gameOver;
+        personalState.winnerId = fullState.winnerId;
+
+        for (const PlayerGameInfo& player : fullState.players) {
+            PlayerGameInfo personalPlayer;
+            personalPlayer.id = player.id;
+            personalPlayer.username = player.username;
+            personalPlayer.numCards = player.numCards;
+
+            if (player.id == recipientId) {
+                personalPlayer.hand = player.hand;
+            }
+
+            personalState.players.append(personalPlayer);
+        }
+
+        QByteArray payload = personalState.serialize();
+        Message message(MessageType::GameStateUpdate, payload);
+        sendTo(socket, message);
+    }
+}
+
+void GameServer::broadcastGameStarted()
+{
+    Message message(MessageType::GameStarted);
+    broadcast(message);
+}
+
+void GameServer::broadcastGameEnded(quint8 winnerId)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << winnerId;
+
+    Message message(MessageType::GameEnded, payload);
     broadcast(message);
 }

@@ -3,13 +3,14 @@
 
 #include <cardrenderer.h>
 #include <QGraphicsScene>
+#include <QGraphicsSceneMouseEvent>
 
 class Hand: public QGraphicsScene
 {
     Q_OBJECT
 
 public:
-    Hand();
+    Hand(QObject *parent = nullptr);
 
     void setCardPosition(CardRenderer *card, int index);
     void newCardPlacement(CardRenderer *card);
@@ -19,8 +20,10 @@ public:
     void setPlayerIndex(quint8 index);
     quint8 getPlayerIndex();
     Card selectedCard();
+    void clearCards();
 
-    // TO-DO: Add mouse click on card event
+protected:
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 
 signals:
     void selectCard(CardRenderer *card);

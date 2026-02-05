@@ -13,7 +13,14 @@ enum class MessageType : quint8 {
     ReadyToggle,
     StartGame,
 
-    GameAction
+    GameAction,
+    GameStateUpdate,
+    PlayCard,
+    DrawCard,
+    CallUno,
+    LeaveGame,
+    GameStarted,
+    GameEnded
 };
 
 enum class JoinResult : quint8 {
