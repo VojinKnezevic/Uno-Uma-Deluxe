@@ -25,6 +25,7 @@ void Game::start() {
         topCard = m_deck.takeTopCard();
     }
     m_pile.addCard(topCard);
+    m_pile.setTopColor(topCard.colorEnumToString());
     broadcastGameState();
 }
 

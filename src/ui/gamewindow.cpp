@@ -282,11 +282,13 @@ void GameWindow::onGameStateChanged(const GameState& state) {
         }
     }
 
-    QString topColor = state.topColor;
-    Card topCardCopy = state.topCard;
-    QString topType = topCardCopy.typeEnumToString();
-    int topValue = topCardCopy.numberValue();
-    pileInitialization(topColor, topType, topValue);
+    if (!state.topColor.isEmpty()) {
+        QString topColor = state.topColor;
+        Card topCardCopy = state.topCard;
+        QString topType = topCardCopy.typeEnumToString();
+        int topValue = topCardCopy.numberValue();
+        pileInitialization(topColor, topType, topValue);
+    }
 
     int currentPlayerIndex = -1;
     for (const PlayerGameInfo& playerInfo : state.players) {
