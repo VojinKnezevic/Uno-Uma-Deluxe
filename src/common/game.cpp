@@ -19,6 +19,11 @@ void Game::start() {
 
     deal();
     Card topCard = m_deck.takeTopCard();
+    while (topCard.type() != Card::SPECIAL_CARD::not_special) {
+        m_deck.addCard(topCard);
+        m_deck.shuffle();
+        topCard = m_deck.takeTopCard();
+    }
     m_pile.addCard(topCard);
     broadcastGameState();
 }
@@ -72,9 +77,11 @@ void Game::specialCardEffects(Card &card) {
     }
     if (card.type() == Card::SPECIAL_CARD::wild_draw_four) {
         quint8 nextId = getNextPlayerId();
+        // TO-DO: Ask player what color does the card represent now
         drawCard(nextId, 4);
     }
     if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
+    // TO-DO: Wild card effect - ask player which color does the card represent now
 }
 
 // TO-DO: Broadcast end of turn
@@ -99,15 +106,15 @@ void Game::skipPlayer() { nextPlayer(); }
 
 bool Game::checkPlayerId(quint8 playerId) {
     bool playerIdExists = false;
-    for (auto players: m_players) {
-        if (players.getPlayerId() == playerId) { playerIdExists = true; }
+    for (auto& player: m_players) {
+        if (player.getPlayerId() == playerId) { playerIdExists = true; }
     }
 
     return playerIdExists;
 }
 
 void Game::playerUno() {
-    for (auto player: m_players) {
+    for (auto& player: m_players) {
         if (!player.unoPressed() && player.getNumOfCards() == 1) { drawCard(player.getPlayerId(), 2); }
     }
 }
