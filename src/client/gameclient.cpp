@@ -1,4 +1,5 @@
 #include "gameclient.h"
+#include "config.h"
 #include <QDataStream>
 #include <QIODevice>
 
@@ -134,10 +135,13 @@ void GameClient::onReadyRead()
 
 void GameClient::joinLobby(const QString& username, const QString& password)
 {
+    Config& config = Config::getConfig();
+    int avatar = config.mAvatar;
+
     QByteArray payload;
     QDataStream stream(&payload, QIODevice::WriteOnly);
     stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
-    stream << username << password;
+    stream << username << password << avatar;
 
     Message message(MessageType::Join, payload);
     sendMessage(message);

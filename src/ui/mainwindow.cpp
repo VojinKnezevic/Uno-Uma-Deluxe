@@ -40,6 +40,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
         qDebug() << "Lobby state updated. Player count: " << state.players.size();
+        if (userlist) {
+            userlist->updateFromLobbyState(state);
+        }
     });
 
     connect(client, &GameClient::gameStarted, this, [this]() {
@@ -52,7 +55,8 @@ MainWindow::MainWindow(QWidget *parent)
 
         for (int i = 0; i < lobbyState.players.size(); ++i) {
             playerNames.append(lobbyState.players[i].username);
-            playerAvatars.append(i % 8);
+            int avatar = lobbyState.players[i].avatar > 0 ? lobbyState.players[i].avatar : (i % 8);
+            playerAvatars.append(avatar);
 
             if (lobbyState.players[i].username == Config::getConfig().mUsername) {
                 mainPlayerIndex = i;

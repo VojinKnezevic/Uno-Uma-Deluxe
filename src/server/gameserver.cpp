@@ -67,7 +67,7 @@ void GameServer::onNewConnection()
     while (m_server->hasPendingConnections()) {
         QTcpSocket* socket = m_server->nextPendingConnection();
 
-        PlayerInfo playerInfo(m_nextPlayerId++, QString("Player%1").arg(m_nextPlayerId - 1));
+        PlayerInfo playerInfo(m_nextPlayerId++, QString("Player%1").arg(m_nextPlayerId - 1), false, 0);
         m_clients.insert(socket, playerInfo);
         m_buffers.insert(socket, QByteArray());
 
@@ -118,7 +118,8 @@ void GameServer::onDataReceived()
             QDataStream stream(message.payload());
             stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
             QString username, password;
-            stream >> username >> password;
+            int avatar = 0;
+            stream >> username >> password >> avatar;
 
             JoinResult result = JoinResult::Success;
             if(!m_password.isEmpty() && password != m_password){
@@ -135,6 +136,7 @@ void GameServer::onDataReceived()
 
             if(result == JoinResult::Success){
                 m_clients[socket].username = username;
+                m_clients[socket].avatar = avatar;
                 broadcastLobbyState();
             }
         }
