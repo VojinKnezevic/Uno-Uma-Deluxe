@@ -34,6 +34,7 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
     connect(ui->pbUno, &QPushButton::clicked, this, &GameWindow::onUnoCalled);
+    connect(ui->pbDeck, &QPushButton::clicked, this, &GameWindow::drawCardPressed);
 
     delete chatbox;
 
@@ -232,5 +233,11 @@ void GameWindow::setUpUIPointers(){
 void GameWindow::onUnoCalled(){
     if (m_client) {
         m_client->callUno();
+    }
+}
+
+void GameWindow::drawCardPressed(){
+    if (m_client) {
+        m_client->drawCard();
     }
 }

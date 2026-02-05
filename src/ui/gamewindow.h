@@ -56,6 +56,7 @@ public slots:
     void colorChanged(QString &color);
     void pileInitialization(QString cardType, QString color, int value);
     void selectedCard(CardRenderer *cardRend);
+    void drawCardPressed();
     void chatSendPressed();
     void addCard(int playerIndex, QString cardType, QString color, int value);
     void cardPlayed(int playerIndex, int cardIndex);
