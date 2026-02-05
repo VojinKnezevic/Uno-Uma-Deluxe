@@ -150,6 +150,15 @@ void GameServer::onDataReceived()
 
             emit chatMessageReceived(sender, chatMsg.text);
         }
+        else if (message.type() == MessageType::ReadyToggle) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            bool ready;
+            stream >> ready;
+
+            m_clients[socket].ready = ready;
+            broadcastLobbyState();
+        }
         else if (message.type() == MessageType::PlayCard) {
             if (m_game) {
                 QDataStream stream(message.payload());

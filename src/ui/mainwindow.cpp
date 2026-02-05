@@ -78,6 +78,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Lobby Screen
     connect(ui->pbBack, &QPushButton::clicked, this, &MainWindow::backFromLobbyPressed);
+    connect(ui->pbReady, &QPushButton::clicked, this, &MainWindow::readyTogglePressed);
     connect(ui->pbChatSend, &QPushButton::clicked, this, &MainWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &MainWindow::chatSendPressed);
     connect(ui->pbStartGame, &QPushButton::clicked, this, &MainWindow::startGamePressed);
@@ -203,6 +204,16 @@ void MainWindow::chatSendPressed()
     client->sendChatMessage(msg);
 
     ui->leChatInput->clear();
+}
+
+void MainWindow::readyTogglePressed()
+{
+    m_ready = !m_ready;
+    if (client) {
+        client->setReady(m_ready);
+    }
+
+    ui->pbReady->setText(m_ready ? "Not Ready" : "Ready");
 }
 
 void MainWindow::startGamePressed()
