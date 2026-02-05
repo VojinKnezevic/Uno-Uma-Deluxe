@@ -173,8 +173,20 @@ void GameWindow::selectedCard(CardRenderer *cardRend){
     Hand *player = qobject_cast<Hand *>(players[mainPlayerIndex]);
     int handCardIdx = player->getCards().indexOf(cardRend);
 
-    //TODO: Add server signaling here
-    return;
+    if (!m_client) {
+        return;
+    }
+
+    Card card = cardRend->getCard();
+    QString cardColor = card.colorEnumToString();
+    QString chosenColor;
+
+    if (cardColor.compare("Black") == 0) {
+        openColorDialog();
+        chosenColor = getSelectedColor();
+    }
+
+    m_client->playCard(handCardIdx, chosenColor);
 }
 
 void GameWindow::cardPlayed(int playerIndex, int cardIndex){
