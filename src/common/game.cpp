@@ -46,6 +46,27 @@ void Game::addPlayer(const LobbyState& lobbyState) {
     }
 }
 
+bool Game::removePlayer(quint8 playerId) {
+    for (int i = 0; i < m_players.size(); ++i) {
+        if (m_players[i].getPlayerId() == playerId) {
+            if (m_currentPlayerId == playerId) {
+                m_currentPlayerId = getNextPlayerId();
+            }
+            m_players.removeAt(i);
+
+            if (m_players.size() == 1) {
+                m_gameDone = true;
+                if (m_server)
+                    m_server->broadcastGameEnded(m_players[0].getPlayerId());
+                return true;
+            }
+            broadcastGameState();
+            return false;
+        }
+    }
+    return false;
+}
+
 void Game::broadcastGameState() {
     if (!m_server) {
         return;
@@ -95,10 +116,19 @@ void Game::endTurn() {
 quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
 
 quint8 Game::getNextPlayerId() {
-    quint8 nextPlayerId = m_currentPlayerId;
-    quint8 turnLeftRight = m_playerTurnOrderClockwise ? 1 : -1;
-    quint8 playerCount = m_players.size();
-    return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
+    int currentIndex = -1;
+    for (int i = 0; i < m_players.size(); ++i) {
+        if (m_players[i].getPlayerId() == m_currentPlayerId) {
+            currentIndex = i;
+            break;
+        }
+    }
+    if (currentIndex == -1)
+        return m_players.isEmpty() ? 0 : m_players[0].getPlayerId();
+
+    int step = m_playerTurnOrderClockwise ? 1 : -1;
+    int nextIndex = (currentIndex + step + m_players.size()) % m_players.size();
+    return m_players[nextIndex].getPlayerId();
 }
 
 void Game::reversePlayerTurnOrder() {

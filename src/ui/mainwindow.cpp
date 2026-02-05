@@ -66,7 +66,7 @@ MainWindow::MainWindow(QWidget *parent)
             }
         }
 
-        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client);
+        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client, host);
         gw->setAttribute(Qt::WA_DeleteOnClose);
         connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
         gw->show();

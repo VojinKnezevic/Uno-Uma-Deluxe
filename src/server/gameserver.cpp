@@ -8,6 +8,7 @@ GameServer::GameServer(QObject* parent)
     , m_server(new QTcpServer(this))
     , m_nextPlayerId(1)
     , m_game(nullptr)
+    , m_hostSocket(nullptr)
 {
     connect(m_server, &QTcpServer::newConnection, this, &GameServer::onNewConnection);
 }
@@ -47,6 +48,7 @@ void GameServer::stop()
     m_clients.clear();
     m_buffers.clear();
     m_nextPlayerId = 1;
+    m_hostSocket = nullptr;
 
     m_server->close();
     emit serverStopped();
@@ -82,23 +84,40 @@ void GameServer::onNewConnection()
 void GameServer::onClientDisconnected()
 {
     QTcpSocket* socket = qobject_cast<QTcpSocket*>(sender());
-    if (!socket || !m_clients.contains(socket)) {
-        return;
-    }
+    if (!socket || !m_clients.contains(socket)) return;
 
     PlayerInfo playerInfo = m_clients.value(socket);
-    emit playerLeft(playerInfo.username);
+    bool isHost = (socket == m_hostSocket);
 
+    emit playerLeft(playerInfo.username);
     m_clients.remove(socket);
     m_buffers.remove(socket);
-
     socket->deleteLater();
 
-    broadcastLobbyState();
+    if (m_game) {
+        if (isHost) {
+            broadcastGameEnded(0);
+            delete m_game;
+            m_game = nullptr;
+        } else {
+            ChatMessage sysMsg("", playerInfo.username + " napustio igru");
+            Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+            broadcast(sysMsgMessage);
 
-    ChatMessage sysMsg("", playerInfo.username + " has left the lobby");
-    Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
-    broadcast(sysMsgMessage);
+            bool gameEnded = m_game->removePlayer(playerInfo.id);
+            if (gameEnded) {
+                delete m_game;
+                m_game = nullptr;
+            }
+        }
+    } else {
+        broadcastLobbyState();
+        ChatMessage sysMsg("", playerInfo.username + " has left the lobby");
+        Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+        broadcast(sysMsgMessage);
+    }
+
+    if (isHost) m_hostSocket = nullptr;
 }
 
 void GameServer::onDataReceived()
@@ -139,6 +158,8 @@ void GameServer::onDataReceived()
             sendTo(socket, response);
 
             if(result == JoinResult::Success){
+                if (!m_hostSocket)
+                    m_hostSocket = socket;
                 m_clients[socket].username = username;
                 m_clients[socket].avatar = avatar;
                 broadcastLobbyState();
@@ -201,11 +222,7 @@ void GameServer::onDataReceived()
             }
         }
         else if (message.type() == MessageType::LeaveGame) {
-            if (m_game) {
-                broadcastGameEnded(0);
-                delete m_game;
-                m_game = nullptr;
-            }
+            socket->disconnectFromHost();
         }
     }
 }

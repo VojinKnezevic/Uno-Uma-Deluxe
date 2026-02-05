@@ -30,6 +30,7 @@ public:
     void callUno(quint8 playerId);
     void playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor = QString());
     void drawCard(quint8 playerId, unsigned numOfCards);
+    bool removePlayer(quint8 playerId);
     void broadcastGameState();
 
 private:
