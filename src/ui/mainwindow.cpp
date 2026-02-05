@@ -207,7 +207,16 @@ void MainWindow::chatSendPressed()
 
 void MainWindow::startGamePressed()
 {
-    gw = new GameWindow();
+    //TO DO: HARDCODED UI TEST, NEED TO SEND DATA FROM LOBBY TO GAMEWINDOW
+    QVector<QString> testa;
+    testa.append("Dragoljub");
+    testa.append("Velimir");
+    testa.append("Stanislav");
+    QVector<int> testaa;
+    testaa.append(1);
+    testaa.append(2);
+    testaa.append(3);
+    gw = new GameWindow(testa,testaa,1);
     gw->setAttribute(Qt::WA_DeleteOnClose);
     connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
     gw->show();

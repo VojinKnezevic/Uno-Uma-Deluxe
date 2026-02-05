@@ -24,10 +24,10 @@ public:
     bool canBePlayed(const Card &currentTopCard) const;
 
     QString colorEnumToString();
-    COLOR colorStringToEnum(QString &colorName);
+    static COLOR colorStringToEnum(QString &colorName);
 
     QString typeEnumToString();
-    SPECIAL_CARD typeStringToEnum(QString &specialCardName);
+    static SPECIAL_CARD typeStringToEnum(QString &specialCardName);
 
 private:
     COLOR m_color;
