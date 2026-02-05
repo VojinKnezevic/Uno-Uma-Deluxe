@@ -2,7 +2,7 @@
 #include <Paths.h>
 
 CardRenderer::CardRenderer(Card *card)
-    : QGraphicsObject(), m_card(card), m_isCardVisibleForPlayer(true) {}
+    : QGraphicsObject(), m_card(card), m_cardWidth(128), m_cardHeight(196), m_isCardVisibleForPlayer(true) {}
 
 CardRenderer::~CardRenderer() { delete m_card; }
 
@@ -37,6 +37,8 @@ int CardRenderer::getCardWidth() const { return m_cardWidth; }
 int CardRenderer::getCardHeight() const { return m_cardHeight; }
 
 Card CardRenderer::getCard() const { return *m_card; }
+
+void CardRenderer::updateGeometry() { prepareGeometryChange(); }
 
 QString CardRenderer::getImage(Card *card) {
     std::string path = Paths::cards.toStdString();

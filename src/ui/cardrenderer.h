@@ -25,6 +25,7 @@ public:
     int getCardHeight()const;
     int getCardWidth()const;
     Card getCard() const;
+    void updateGeometry();
 
     static QString getImage(Card* card);
 

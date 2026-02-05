@@ -21,6 +21,7 @@ public:
     quint8 getPlayerIndex();
     Card selectedCard();
     void clearCards();
+    void setViewWidth(int width);
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
@@ -36,6 +37,7 @@ private:
     QVector<CardRenderer*> m_renderedCards;
     quint8 m_selectedPlayerIndex;
     CardRenderer *m_selectedCard;
+    int m_viewWidth;
 };
 
 #endif // HAND_H

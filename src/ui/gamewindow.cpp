@@ -149,14 +149,17 @@ void GameWindow::mapPlayersToUI(){
     }
     for (int j = 0, i = 0; i < n; i++, j++){
         k = (i + mainPlayerIndex) % n;
-        dynamic_cast<Hand *>(players[k])->setPlayerIndex(k);
+        Hand* hand = dynamic_cast<Hand*>(players[k]);
+        hand->setPlayerIndex(k);
 
         playerViews[j]->setScene(players[k]);
         playerViews[j]->setRenderHint(QPainter::Antialiasing);
 
-        connect(this,&GameWindow::addCardSignal,dynamic_cast<Hand*>(players[k]),&Hand::addCard);
-        connect(this,&GameWindow::removeCardSignal,dynamic_cast<Hand*>(players[k]),&Hand::removeCard);
-        connect(dynamic_cast<Hand*>(players[k]),&Hand::selectCard,this,&GameWindow::selectedCard);
+        hand->setViewWidth(playerViews[j]->width());
+
+        connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
+        connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
+        connect(hand,&Hand::selectCard,this,&GameWindow::selectedCard);
 
         if(n==2){
             j++;

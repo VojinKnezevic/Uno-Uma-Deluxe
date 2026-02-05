@@ -1,7 +1,7 @@
 #include <hand.h>
 #include <QDebug>
 
-Hand::Hand(QObject *parent): QGraphicsScene(parent) {}
+Hand::Hand(QObject *parent): QGraphicsScene(parent), m_viewWidth(550) {}
 
 void Hand::setCardPosition(CardRenderer *card, int index) {
     int x = index * card->getCardWidth();
@@ -10,17 +10,24 @@ void Hand::setCardPosition(CardRenderer *card, int index) {
 }
 
 void Hand::updateCardPlacement() {
-    int cardIndex = 0;
+    if (m_renderedCards.isEmpty()) return;
 
-    for (auto card: m_renderedCards) {
-        cardIndex = m_renderedCards.indexOf(card);
-        setCardPosition(card, cardIndex);
+    int numCards = m_renderedCards.size();
+    int cardWidth = m_viewWidth / numCards;
+    int cardHeight = cardWidth * 196 / 128;
+
+    for (int i = 0; i < numCards; i++) {
+        CardRenderer* card = m_renderedCards[i];
+        card->setCardWidth(cardWidth);
+        card->setCardHeight(cardHeight);
+        card->updateGeometry();
+        setCardPosition(card, i);
     }
 }
 
 void Hand::updateHand() {
     if (!m_renderedCards.isEmpty()) {
-        int handWidth = m_renderedCards.first()->getCardWidth() * m_renderedCards.size();
+        int handWidth = m_viewWidth;
         int handHeight = m_renderedCards.first()->getCardHeight();
         this->setSceneRect(0, 0, handWidth, handHeight);
     }
@@ -45,7 +52,7 @@ void Hand::newCardPlacement(CardRenderer *card) {
 void Hand::addCard(CardRenderer *card, quint8 index) {
     if (m_selectedPlayerIndex == index) {
         m_renderedCards.append(card);
-        newCardPlacement(card);
+        updateCardPlacement();
         updateHand();
     }
 }
@@ -83,4 +90,9 @@ void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     }
     else
         event->ignore();
+}
+
+void Hand::setViewWidth(int width) {
+    m_viewWidth = width;
+    updateCardPlacement();
 }
