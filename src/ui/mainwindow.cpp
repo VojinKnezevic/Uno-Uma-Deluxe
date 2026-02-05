@@ -42,6 +42,30 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Lobby state updated. Player count: " << state.players.size();
     });
 
+    connect(client, &GameClient::gameStarted, this, [this]() {
+        qDebug() << "Game started signal received!";
+        const LobbyState& lobbyState = client->lobbyState();
+
+        QVector<QString> playerNames;
+        QVector<int> playerAvatars;
+        int mainPlayerIndex = 0;
+
+        for (int i = 0; i < lobbyState.players.size(); ++i) {
+            playerNames.append(lobbyState.players[i].username);
+            playerAvatars.append(i % 8);
+
+            if (lobbyState.players[i].username == Config::getConfig().mUsername) {
+                mainPlayerIndex = i;
+            }
+        }
+
+        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client);
+        gw->setAttribute(Qt::WA_DeleteOnClose);
+        connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
+        gw->show();
+        this->hide();
+    });
+
     connect(client, &GameClient::joinResult, this, [this](JoinResult result) {
         qDebug() << "Join result:" << static_cast<int>(result);
         if (result == JoinResult::Success) {
@@ -218,20 +242,10 @@ void MainWindow::readyTogglePressed()
 
 void MainWindow::startGamePressed()
 {
-    //TO DO: HARDCODED UI TEST, NEED TO SEND DATA FROM LOBBY TO GAMEWINDOW
-    QVector<QString> testa;
-    testa.append("Dragoljub");
-    testa.append("Velimir");
-    testa.append("Stanislav");
-    QVector<int> testaa;
-    testaa.append(1);
-    testaa.append(2);
-    testaa.append(3);
-    gw = new GameWindow(testa,testaa,1, client);
-    gw->setAttribute(Qt::WA_DeleteOnClose);
-    connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
-    gw->show();
-    this->hide();
+    if (host && client) {
+        Message message(MessageType::StartGame);
+        client->sendMessage(message);
+    }
 }
 
 void MainWindow::gameWindowClosed()
