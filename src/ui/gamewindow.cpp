@@ -10,11 +10,13 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <QCloseEvent>
+#include <QSet>
 #include <cardrenderer.h>
-GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, GameClient* client, QWidget *parent)
+GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
     , m_client(client)
+    , m_isHost(isHost)
     , playerNamesVec(playerNames)
     , playerAvatarsVec(playerAvatars)
     , mainPlayerIndex(mainIndex)
@@ -22,11 +24,11 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
     ui->setupUi(this);
     setUpUIPointers();
     mapPlayersToUI();
-    QPixmap cardBack(Paths::cardBack);
+    QPixmap cardBack(Paths::cardBack());
     QIcon deckIcon(cardBack);
     ui->pbDeck->setIcon(deckIcon);
     ui->pbDeck->setIconSize(ui->pbDeck->size());
-    QPixmap bkgnd(Paths::gameBackground);
+    QPixmap bkgnd(Paths::gameBackground());
     bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
     QPalette palette;
     palette.setBrush(QPalette::Window, bkgnd);
@@ -41,6 +43,16 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
 
     if (m_client) {
         connect(m_client, &GameClient::gameStateChanged, this, &GameWindow::onGameStateChanged);
+        connect(m_client, &GameClient::gameEnded, this, &GameWindow::onGameEnded);
+        connect(m_client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
+            if (chatbox) {
+                if (sender.isEmpty()) {
+                    chatbox->addSysMsg(text);
+                } else {
+                    chatbox->addMsg(sender, text);
+                }
+            }
+        });
     }
 
     delete chatbox;
@@ -84,8 +96,9 @@ void GameWindow::setSelectedColor(QString &color){
 }
 void GameWindow::closeEvent(QCloseEvent *event)
 {
-    if (m_client) {
-        m_client->leaveGame();
+    if (m_gameEndedByServer) {
+        event->accept();
+        return;
     }
 
     QMessageBox msg;
@@ -95,7 +108,10 @@ void GameWindow::closeEvent(QCloseEvent *event)
     int ret = msg.exec();
 
     if (ret == QMessageBox::Yes){
-        emit(closed());
+        if (m_client) {
+            m_client->leaveGame();
+        }
+        emit closed();
         event->accept();
     }
     else {
@@ -121,8 +137,7 @@ void GameWindow::chatSendPressed()
 {
     QString msg = ui->leChatInput->text();
     if (msg.isEmpty()) return;
-    Config &conf = Config::getConfig();
-    chatbox->addMsg(conf.mUsername, msg);
+    if (m_client) m_client->sendChatMessage(msg);
     ui->leChatInput->clear();
 }
 
@@ -143,6 +158,7 @@ void GameWindow::mapPlayersToUI(){
         playerNameLabels[j]->setText(playerNamesVec[k]);
         UIUtils::setAvatar(playerAvatarLabels[j],playerAvatarsVec[k],128);
         players.append(new Hand());
+        m_usernameToUISlot[playerNamesVec[k]] = j;
         if(n==2){
             j++;
         }
@@ -156,6 +172,7 @@ void GameWindow::mapPlayersToUI(){
         playerViews[j]->setRenderHint(QPainter::Antialiasing);
 
         hand->setViewWidth(playerViews[j]->width());
+        hand->setViewHeight(playerViews[j]->height());
 
         connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
         connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
@@ -164,6 +181,22 @@ void GameWindow::mapPlayersToUI(){
         if(n==2){
             j++;
         }
+    }
+
+    int usedSlots = (n == 2) ? 4 : n;
+    for (int j = usedSlots; j < 4; j++) {
+        playerNameLabels[j]->hide();
+        playerAvatarLabels[j]->hide();
+        playerViews[j]->hide();
+    }
+
+    if (n == 2) {
+        playerNameLabels[1]->hide();
+        playerAvatarLabels[1]->hide();
+        playerViews[1]->hide();
+        playerNameLabels[3]->hide();
+        playerAvatarLabels[3]->hide();
+        playerViews[3]->hide();
     }
 }
 
@@ -186,7 +219,7 @@ void GameWindow::addCard(int playerIndex, QString cardType, QString color, int v
     CardRenderer* cardRend = new CardRenderer(card);
 
     if (playerIndex != mainPlayerIndex){
-        cardRend->setVisible(false);
+        cardRend->setVisibility(false);
     }
 
     players[playerIndex]->addItem(cardRend);
@@ -300,14 +333,14 @@ void GameWindow::onGameStateChanged(const GameState& state) {
             }
         } else {
             for (int i = 0; i < playerInfo.numCards; ++i) {
-                addCard(playerIndex, "not_special", "Black", 0);
+                addCard(playerIndex, "Regular", "Black", 0);
             }
         }
     }
 
     if (!state.topColor.isEmpty()) {
-        QString topColor = state.topColor;
         Card topCardCopy = state.topCard;
+        QString topColor = topCardCopy.colorEnumToString();
         QString topType = topCardCopy.typeEnumToString();
         int topValue = topCardCopy.numberValue();
         pileInitialization(topColor, topType, topValue);
@@ -329,4 +362,24 @@ void GameWindow::onGameStateChanged(const GameState& state) {
     if (currentPlayerIndex != -1) {
         newTurn(currentPlayerIndex);
     }
+
+    QSet<QString> activeUsernames;
+    for (const PlayerGameInfo& playerInfo : state.players)
+        activeUsernames.insert(playerInfo.username);
+
+    for (const QString& username : playerNamesVec) {
+        if (!activeUsernames.contains(username) && m_usernameToUISlot.contains(username)) {
+            int slot = m_usernameToUISlot[username];
+            playerNameLabels[slot]->hide();
+            playerAvatarLabels[slot]->hide();
+            playerViews[slot]->hide();
+        }
+    }
+}
+
+void GameWindow::onGameEnded(quint8 winnerId) {
+    m_gameEndedByServer = true;
+    QMessageBox::information(this, "Igra zavrsena", "Igra zavrsena");
+    emit closed();
+    this->close();
 }

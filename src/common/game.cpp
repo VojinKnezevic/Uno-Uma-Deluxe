@@ -26,6 +26,11 @@ void Game::start() {
     }
     m_pile.addCard(topCard);
     m_pile.setTopColor(topCard.colorEnumToString());
+
+    if (!m_players.isEmpty()) {
+        m_currentPlayerId = m_players[0].getPlayerId();
+    }
+
     broadcastGameState();
 }
 
@@ -44,6 +49,27 @@ void Game::addPlayer(const LobbyState& lobbyState) {
         Player player(playerInfo.id, playerInfo.username, playerInfo.ready);
         m_players.append(player);
     }
+}
+
+bool Game::removePlayer(quint8 playerId) {
+    for (int i = 0; i < m_players.size(); ++i) {
+        if (m_players[i].getPlayerId() == playerId) {
+            if (m_currentPlayerId == playerId) {
+                m_currentPlayerId = getNextPlayerId();
+            }
+            m_players.removeAt(i);
+
+            if (m_players.size() == 1) {
+                m_gameDone = true;
+                if (m_server)
+                    m_server->broadcastGameEnded(m_players[0].getPlayerId());
+                return true;
+            }
+            broadcastGameState();
+            return false;
+        }
+    }
+    return false;
 }
 
 void Game::broadcastGameState() {
@@ -75,7 +101,13 @@ void Game::broadcastGameState() {
 }
 
 void Game::specialCardEffects(Card &card) {
-    if (card.type() == Card::SPECIAL_CARD::reverse) { reversePlayerTurnOrder(); }
+    if (card.type() == Card::SPECIAL_CARD::reverse) {
+        if (m_players.size() == 2) {
+            skipPlayer();
+        } else {
+            reversePlayerTurnOrder();
+        }
+    }
     if (card.type() == Card::SPECIAL_CARD::draw_two) {
         quint8 nextId = getNextPlayerId();
         drawCard(nextId, 2);
@@ -95,10 +127,19 @@ void Game::endTurn() {
 quint8 Game::getCurrentPlayerId() { return m_currentPlayerId; }
 
 quint8 Game::getNextPlayerId() {
-    quint8 nextPlayerId = m_currentPlayerId;
-    quint8 turnLeftRight = m_playerTurnOrderClockwise ? 1 : -1;
-    quint8 playerCount = m_players.size();
-    return (nextPlayerId + turnLeftRight + playerCount) % playerCount;
+    int currentIndex = -1;
+    for (int i = 0; i < m_players.size(); ++i) {
+        if (m_players[i].getPlayerId() == m_currentPlayerId) {
+            currentIndex = i;
+            break;
+        }
+    }
+    if (currentIndex == -1)
+        return m_players.isEmpty() ? 0 : m_players[0].getPlayerId();
+
+    int step = m_playerTurnOrderClockwise ? 1 : -1;
+    int nextIndex = (currentIndex + step + m_players.size()) % m_players.size();
+    return m_players[nextIndex].getPlayerId();
 }
 
 void Game::reversePlayerTurnOrder() {
@@ -138,6 +179,8 @@ void Game::callUno(quint8 playerId) {
 }
 
 void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
+    if (m_gameDone) return;
+    if (playerId != m_currentPlayerId) return;
     if (!checkPlayerId(playerId)) { return; }
 
     Player* player = nullptr;
@@ -149,11 +192,24 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     }
     if (!player) return;
 
-    if (cardIndex < 0 || cardIndex > player->getNumOfCards()) { return; }
+    if (cardIndex >= player->getNumOfCards()) { return; }
 
     Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
-    if (potentialPlayCard.canBePlayed(topPileCard)) {
+
+    // After wild card, only allow matching chosen color or another wild
+    bool isPlayable;
+    if (topPileCard.color() == Card::COLOR::black && !m_pile.topColor().isEmpty()) {
+        QString effectiveColor = m_pile.topColor();
+        Card::COLOR chosenColorEnum = Card::colorStringToEnum(effectiveColor);
+        isPlayable = potentialPlayCard.type() == Card::SPECIAL_CARD::wild
+                  || potentialPlayCard.type() == Card::SPECIAL_CARD::wild_draw_four
+                  || potentialPlayCard.color() == chosenColorEnum;
+    } else {
+        isPlayable = potentialPlayCard.canBePlayed(topPileCard);
+    }
+
+    if (isPlayable) {
         Card playedCard = player->throwCard(cardIndex);
         m_pile.addCard(playedCard);
         QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;

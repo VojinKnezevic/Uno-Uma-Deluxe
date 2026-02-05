@@ -9,9 +9,10 @@ struct PlayerInfo {
     quint8 id;
     QString username;
     bool ready;
+    int avatar;
 
     PlayerInfo();
-    PlayerInfo(quint8 id, const QString& username, bool ready = false);
+    PlayerInfo(quint8 id, const QString& username, bool ready = false, int avatar = 0);
 };
 
 QDataStream& operator<<(QDataStream& stream, const PlayerInfo& player);

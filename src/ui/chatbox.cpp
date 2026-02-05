@@ -9,10 +9,6 @@ Chatbox::Chatbox(QVBoxLayout *ulayout, QObject *parent)
     , QObject{parent}
 {
     clearChatbox();
-
-    // FIXME: hard coded
-    addSysMsg(Config::getConfig().mUsername + " has joined the lobby");
-    addMsg("Kul lik", "Whats up");
 }
 
 void Chatbox::clearChatbox()

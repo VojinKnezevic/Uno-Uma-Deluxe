@@ -1,7 +1,7 @@
 #include <hand.h>
 #include <QDebug>
 
-Hand::Hand(QObject *parent): QGraphicsScene(parent), m_viewWidth(550) {}
+Hand::Hand(QObject *parent): QGraphicsScene(parent), m_viewWidth(550), m_viewHeight(150) {}
 
 void Hand::setCardPosition(CardRenderer *card, int index) {
     int x = index * card->getCardWidth();
@@ -13,7 +13,8 @@ void Hand::updateCardPlacement() {
     if (m_renderedCards.isEmpty()) return;
 
     int numCards = m_renderedCards.size();
-    int cardWidth = m_viewWidth / numCards;
+    int maxCardWidth = m_viewHeight * 128 / 196;
+    int cardWidth = qMin(m_viewWidth / numCards, maxCardWidth);
     int cardHeight = cardWidth * 196 / 128;
 
     for (int i = 0; i < numCards; i++) {
@@ -94,5 +95,10 @@ void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
 void Hand::setViewWidth(int width) {
     m_viewWidth = width;
+    updateCardPlacement();
+}
+
+void Hand::setViewHeight(int height) {
+    m_viewHeight = height;
     updateCardPlacement();
 }

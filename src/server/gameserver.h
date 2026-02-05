@@ -58,6 +58,7 @@ private:
     QString m_password;
     LobbyState m_lobbyState;
     Game* m_game;
+    QTcpSocket* m_hostSocket = nullptr;
 };
 
 #endif

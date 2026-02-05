@@ -14,6 +14,7 @@
 #include <QGraphicsScene>
 #include <QLabel>
 #include <QGraphicsView>
+#include <QMap>
 #include <cardrenderer.h>
 
 namespace Ui {
@@ -25,7 +26,7 @@ class GameWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, GameClient* client, QWidget *parent = nullptr);
+    explicit GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent = nullptr);
     ~GameWindow();
     void openColorDialog();
     void setSelectedColor(QString &color);
@@ -38,6 +39,9 @@ private:
 
     GameClient* m_client;
     Chatbox* chatbox = nullptr;
+    bool m_isHost;
+    bool m_gameEndedByServer = false;
+    QMap<QString, int> m_usernameToUISlot;
 
     QString selectedColor;
     int currentPlayer=-1;
@@ -64,6 +68,7 @@ public slots:
     void cardPlayed(int playerIndex, int cardIndex);
     void newTurn(int currIndex);
     void onGameStateChanged(const GameState& state);
+    void onGameEnded(quint8 winnerId);
 
 signals:
     void closed();

@@ -5,25 +5,27 @@
 PlayerInfo::PlayerInfo()
     : id(0)
     , ready(false)
+    , avatar(0)
 {
 }
 
-PlayerInfo::PlayerInfo(quint8 id, const QString& username, bool ready)
+PlayerInfo::PlayerInfo(quint8 id, const QString& username, bool ready, int avatar)
     : id(id)
     , username(username)
     , ready(ready)
+    , avatar(avatar)
 {
 }
 
 QDataStream& operator<<(QDataStream& stream, const PlayerInfo& player)
 {
-    stream << player.id << player.username << player.ready;
+    stream << player.id << player.username << player.ready << player.avatar;
     return stream;
 }
 
 QDataStream& operator>>(QDataStream& stream, PlayerInfo& player)
 {
-    stream >> player.id >> player.username >> player.ready;
+    stream >> player.id >> player.username >> player.ready >> player.avatar;
     return stream;
 }
 

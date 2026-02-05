@@ -33,13 +33,19 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
         if(chatbox){
-            chatbox->addMsg(sender, text);
+            if (sender.isEmpty()) {
+                chatbox->addSysMsg(text);
+            } else {
+                chatbox->addMsg(sender, text);
+            }
         }
-
     });
 
     connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
         qDebug() << "Lobby state updated. Player count: " << state.players.size();
+        if (userlist) {
+            userlist->updateFromLobbyState(state);
+        }
     });
 
     connect(client, &GameClient::gameStarted, this, [this]() {
@@ -52,14 +58,15 @@ MainWindow::MainWindow(QWidget *parent)
 
         for (int i = 0; i < lobbyState.players.size(); ++i) {
             playerNames.append(lobbyState.players[i].username);
-            playerAvatars.append(i % 8);
+            int avatar = lobbyState.players[i].avatar > 0 ? lobbyState.players[i].avatar : (i % 8);
+            playerAvatars.append(avatar);
 
             if (lobbyState.players[i].username == Config::getConfig().mUsername) {
                 mainPlayerIndex = i;
             }
         }
 
-        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client);
+        gw = new GameWindow(playerNames, playerAvatars, mainPlayerIndex, client, host);
         gw->setAttribute(Qt::WA_DeleteOnClose);
         connect(gw, &GameWindow::closed, this, &MainWindow::gameWindowClosed);
         gw->show();
@@ -216,7 +223,13 @@ void MainWindow::backFromLobbyPressed() {
     client->leaveLobby();
     client->disconnectFromServer();
 
+    if (server) {
+        server->stop();
+        delete server;
+        server = nullptr;
+    }
 
+    host = false;
     switchToMenu();
 }
 
@@ -250,6 +263,16 @@ void MainWindow::startGamePressed()
 
 void MainWindow::gameWindowClosed()
 {
+    client->disconnectFromServer();
+
+    if (server) {
+        server->stop();
+        delete server;
+        server = nullptr;
+    }
+
+    host = false;
+
     this->show();
     switchToMenu();
 }
