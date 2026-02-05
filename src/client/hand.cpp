@@ -69,8 +69,11 @@ void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsItem *cardGraphicsItem = itemAt(event->scenePos(), QTransform());
     CardRenderer *card = dynamic_cast<CardRenderer*>(cardGraphicsItem);
 
-    if (card->getVisibility() == true) {
+    if (card != nullptr && card->getVisibility() == true) {
+        qDebug() << "emit";
         event->accept();
         emit selectCard(card);
     }
+    else
+        event->ignore();
 }
