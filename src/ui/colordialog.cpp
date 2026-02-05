@@ -12,7 +12,7 @@ ColorDialog::ColorDialog(QWidget* parent) : QDialog(parent)
     GameWindow *gw = dynamic_cast<GameWindow *>(parent);
 
     connect(ui->pbChoose,&QPushButton::clicked,this,[=](){
-        QString color = ui->cbColor->currentText().toLower();
+        QString color = ui->cbColor->currentText();
         gw->setSelectedColor(color);
         accept();
     });

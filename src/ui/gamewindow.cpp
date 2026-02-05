@@ -1,31 +1,34 @@
 #include "gamewindow.h"
 #include "ui_gamewindow.h"
 #include "colordialog.h"
+#include <hand.h>
+#include <game.h>
 #include <Paths.h>
 #include <uiutils.h>
 #include <config.h>
-
+#include <QDebug>
 #include <QCloseEvent>
-
-GameWindow::GameWindow(QWidget *parent)
+#include <cardrenderer.h>
+GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, int mainIndex, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
+    , playerNamesVec(playerNames)
+    , playerAvatarsVec(playerAvatars)
+    , mainPlayerIndex(mainIndex)
 {
     ui->setupUi(this);
-
+    setUpUIPointers();
+    mapPlayersToUI();
+    QPixmap cardBack(Paths::cardBack);
+    QIcon deckIcon(cardBack);
+    ui->pbDeck->setIcon(deckIcon);
+    ui->pbDeck->setIconSize(ui->pbDeck->size());
     QPixmap bkgnd(Paths::gameBackground);
     bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
     QPalette palette;
     palette.setBrush(QPalette::Window, bkgnd);
     this->setPalette(palette);
 
-    initPlayerArrays();
-
-    // FIXME: hard coded
-    setupPlayer(0, Config::getConfig().mUsername, Config::getConfig().mAvatar);
-    setupPlayer(1, "Kul lik", 2);
-    setupPlayer(2);
-    setupPlayer(3, "Guy #2", 3);
 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
@@ -37,6 +40,15 @@ GameWindow::GameWindow(QWidget *parent)
         throw;
     }
     chatbox = new Chatbox(saLayout, this);
+    if(mainPlayerIndex!=0){
+        ui->pbDeck->setDisabled(true);
+    }
+    //TODO THIS IS A HARDCODED TEST
+    Card card = Card(Card::COLOR::blue,Card::not_special,5);
+    CardRenderer* cardRend = new CardRenderer(&card);
+    changePileIcon(cardRend);
+    //TODO: CONNECT ALL SLOTS WITH SERVER SIGNALS ETC.
+
 }
 
 GameWindow::~GameWindow()
@@ -53,49 +65,13 @@ void GameWindow::openColorDialog()
     dlg->exec();
 }
 
-QString GameWindow::selectedColor(){
-    return this->m_selectedColor;
+QString GameWindow::getSelectedColor(){
+    return this->selectedColor;
 }
 
 void GameWindow::setSelectedColor(QString &color){
-    this->m_selectedColor=color;
+    this->selectedColor=color;
 }
-
-void GameWindow::initPlayerArrays()
-{
-    playerAvatars[0] = ui->lbP1Avatar;
-    playerAvatars[1] = ui->lbP2Avatar;
-    playerAvatars[2] = ui->lbP3Avatar;
-    playerAvatars[3] = ui->lbP4Avatar;
-
-    playerNames[0] = ui->lbP1Name;
-    playerNames[1] = ui->lbP2Name;
-    playerNames[2] = ui->lbP3Name;
-    playerNames[3] = ui->lbP4Name;
-
-    playerGraphicsViews[0] = ui->gvPlayer1;
-    playerGraphicsViews[1] = ui->gvPlayer2;
-    playerGraphicsViews[2] = ui->gvPlayer3;
-    playerGraphicsViews[3] = ui->gvPlayer4;
-}
-
-void GameWindow::setupPlayer(int playerIndex, QString username, int avatar)
-{
-    playerAvatars[playerIndex]->show();
-    playerNames[playerIndex]->show();
-    playerGraphicsViews[playerIndex]->show();
-
-    UIUtils::setAvatar(playerAvatars[playerIndex], avatar, 128);
-    playerNames[playerIndex]->setText(username);
-}
-
-void GameWindow::setupPlayer(int playerIndex)
-{
-    playerAvatars[playerIndex]->hide();
-    playerNames[playerIndex]->hide();
-    playerGraphicsViews[playerIndex]->hide();
-}
-
 void GameWindow::closeEvent(QCloseEvent *event)
 {
     // TODO : tell server we left, etc.
@@ -104,9 +80,19 @@ void GameWindow::closeEvent(QCloseEvent *event)
     event->accept();
 }
 
-void GameWindow::colorChanged(QString &color){}
+void GameWindow::colorChanged(QString &color){
+    setSelectedColor(color);
+}
 
-void GameWindow::pileIntialization(QString cardType, QString color, int value){}
+void GameWindow::pileInitialization(QString color, QString cardType, int value){
+    Card* card = nullptr;
+    //TODO: CHECK IF THIS WORKS ^^
+    Card* newCard = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType), value);
+    CardRenderer* cardRend = new CardRenderer(newCard);
+    changePileIcon(cardRend);
+
+    delete cardRend;
+}
 
 void GameWindow::chatSendPressed()
 {
@@ -115,4 +101,120 @@ void GameWindow::chatSendPressed()
     Config &conf = Config::getConfig();
     chatbox->addMsg(conf.mUsername, msg);
     ui->leChatInput->clear();
+}
+void GameWindow::setMainPlayerIndex(int index){
+    mainPlayerIndex = index;
+}
+void GameWindow::mapPlayersToUI(){
+    //TO DO: MAP AVATARS ASWELL
+    int n = playerNamesVec.size();
+    int k = 0;
+    for (int j = 0, i = 0; i < n; i++, j++){
+        k = (i + mainPlayerIndex) % n;
+        playerNameLabels[j]->setText(playerNamesVec[k]);
+        UIUtils::setAvatar(playerAvatarLabels[j],playerAvatarsVec[k],128);
+        players.append(new Hand());
+        if(n==2){
+            j++;
+        }
+    }
+    for (int j = 0, i = 0; i < n; i++, j++){
+        k = (i + mainPlayerIndex) % n;
+        dynamic_cast<Hand *>(players[k])->setPlayerIndex(k);
+
+        playerViews[j]->setScene(players[k]);
+        playerViews[j]->setRenderHint(QPainter::Antialiasing);
+
+        connect(this,&GameWindow::addCardSignal,dynamic_cast<Hand*>(players[k]),&Hand::addCard);
+        connect(this,&GameWindow::removeCardSignal,dynamic_cast<Hand*>(players[k]),&Hand::removeCard);
+        connect(dynamic_cast<Hand*>(players[k]),&Hand::selectCard,this,&GameWindow::selectedCard);
+
+        if(n==2){
+            j++;
+        }
+    }
+}
+
+void GameWindow::newTurn(int currIndex){
+    currentPlayer = currIndex;
+    if(currentPlayer==mainPlayerIndex){
+        ui->pbDeck->setDisabled(false);
+    }
+    else{
+        ui->pbDeck->setDisabled(true);
+    }
+}
+
+void GameWindow::addCard(int playerIndex, QString cardType, QString color, int value){
+    Card* card = nullptr;
+
+    //TODO Check if this works
+    card = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType),value);
+
+    CardRenderer* cardRend = new CardRenderer(card);
+
+    if (playerIndex != mainPlayerIndex){
+        cardRend->setVisible(false);
+    }
+
+    players[playerIndex]->addItem(cardRend);
+
+    emit addCardSignal(cardRend, playerIndex);
+
+}
+
+void GameWindow::selectedCard(CardRenderer *cardRend){
+
+    if (currentPlayer != mainPlayerIndex){
+        return;
+    }
+    Hand *player = qobject_cast<Hand *>(players[mainPlayerIndex]);
+    int handCardIdx = player->getCards().indexOf(cardRend);
+
+    //TODO: Add server signaling here
+    return;
+}
+
+void GameWindow::cardPlayed(int playerIndex, int cardIndex){
+
+        Hand *player = qobject_cast<Hand *>(players[playerIndex]);
+        CardRenderer* cardRend = player->getCards().at(cardIndex);
+        Card card = cardRend->getCard();
+        QString cardColor = card.colorEnumToString();
+        if(playerIndex == mainPlayerIndex && cardColor.compare("Black") == 0){
+            openColorDialog();
+        }
+
+        changePileIcon(cardRend);
+
+        emit removeCardSignal(cardRend);
+}
+
+void GameWindow::changePileIcon(CardRenderer* cardRend){
+    Card* card = new Card(cardRend->getCard());
+    QString cardImage = cardRend->getImage(card);
+
+    QPixmap pixmapPile(cardImage);
+    QIcon pbPileIcon(pixmapPile);
+    ui->pbPile->setIcon(pbPileIcon);
+    ui->pbPile->setIconSize(ui->pbPile->size());
+}
+
+void GameWindow::setUpUIPointers(){
+    playerNameLabels.append(ui->lbP1Name);
+    playerNameLabels.append(ui->lbP2Name);
+    playerNameLabels.append(ui->lbP3Name);
+    playerNameLabels.append(ui->lbP4Name);
+    playerAvatarLabels.append(ui->lbP1Avatar);
+    playerAvatarLabels.append(ui->lbP2Avatar);
+    playerAvatarLabels.append(ui->lbP3Avatar);
+    playerAvatarLabels.append(ui->lbP4Avatar);
+    playerViews.append(ui->gvPlayer1);
+    playerViews.append(ui->gvPlayer2);
+    playerViews.append(ui->gvPlayer3);
+    playerViews.append(ui->gvPlayer4);
+}
+
+void GameWindow::onUnoCalled(){
+    //TODO Communicate with server
 }

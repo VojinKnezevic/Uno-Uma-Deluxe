@@ -44,6 +44,8 @@
       <height>400</height>
      </size>
     </property>
+    <property name="styleSheet">
+        </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer3">
     <property name="geometry">
@@ -60,6 +62,8 @@
       <height>1000</height>
      </size>
     </property>
+    <property name="styleSheet">
+        </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer4">
     <property name="geometry">
@@ -73,6 +77,8 @@
     <property name="styleSheet">
      <string notr="true"/>
     </property>
+    <property name="styleSheet">
+        </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer2">
     <property name="geometry">
@@ -83,6 +89,8 @@
       <height>125</height>
      </rect>
     </property>
+    <property name="styleSheet">
+        </property>
    </widget>
    <widget class="QLabel" name="lbP1Name">
     <property name="geometry">
@@ -197,8 +205,12 @@
       <height>125</height>
      </rect>
     </property>
+    <property name="styleSheet">
+         <string notr="true">background-color: transparent;
+    border: none;</string>
+        </property>
     <property name="text">
-     <string>PushButton</string>
+     <string/>
     </property>
    </widget>
    <widget class="QPushButton" name="pbPile">
@@ -210,8 +222,12 @@
       <height>125</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: transparent;
+     border: none;</string>
+    </property>
     <property name="text">
-     <string>PushButton</string>
+     <string/>
     </property>
    </widget>
    <widget class="QPushButton" name="pbUno">
@@ -301,7 +317,7 @@
      <x>0</x>
      <y>0</y>
      <width>1400</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
