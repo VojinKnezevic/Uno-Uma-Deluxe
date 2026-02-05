@@ -87,6 +87,9 @@ MainWindow::~MainWindow()
 {
     delete ui;
 
+    delete client;
+    delete server;
+
     delete userlist;
     delete chatbox;
 }
