@@ -36,6 +36,10 @@ GameWindow::GameWindow(QVector<QString> playerNames,QVector<int> playerAvatars, 
     connect(ui->pbUno, &QPushButton::clicked, this, &GameWindow::onUnoCalled);
     connect(ui->pbDeck, &QPushButton::clicked, this, &GameWindow::drawCardPressed);
 
+    if (m_client) {
+        connect(m_client, &GameClient::gameStateChanged, this, &GameWindow::onGameStateChanged);
+    }
+
     delete chatbox;
 
     auto saLayout = dynamic_cast<QVBoxLayout*>(ui->saChat->layout());
@@ -241,5 +245,63 @@ void GameWindow::onUnoCalled(){
 void GameWindow::drawCardPressed(){
     if (m_client) {
         m_client->drawCard();
+    }
+}
+
+void GameWindow::onGameStateChanged(const GameState& state) {
+    for (int i = 0; i < players.size(); ++i) {
+        Hand* hand = qobject_cast<Hand*>(players[i]);
+        if (hand) {
+            hand->clearCards();
+        }
+    }
+
+    for (const PlayerGameInfo& playerInfo : state.players) {
+        int playerIndex = -1;
+        for (int i = 0; i < playerNamesVec.size(); ++i) {
+            if (playerNamesVec[i] == playerInfo.username) {
+                playerIndex = i;
+                break;
+            }
+        }
+
+        if (playerIndex == -1) continue;
+
+        if (playerIndex == mainPlayerIndex && !playerInfo.hand.isEmpty()) {
+            for (const Card& card : playerInfo.hand) {
+                Card cardCopy = card;
+                QString color = cardCopy.colorEnumToString();
+                QString type = cardCopy.typeEnumToString();
+                int value = cardCopy.numberValue();
+                addCard(playerIndex, type, color, value);
+            }
+        } else {
+            for (int i = 0; i < playerInfo.numCards; ++i) {
+                addCard(playerIndex, "not_special", "Black", 0);
+            }
+        }
+    }
+
+    QString topColor = state.topColor;
+    Card topCardCopy = state.topCard;
+    QString topType = topCardCopy.typeEnumToString();
+    int topValue = topCardCopy.numberValue();
+    pileInitialization(topColor, topType, topValue);
+
+    int currentPlayerIndex = -1;
+    for (const PlayerGameInfo& playerInfo : state.players) {
+        if (playerInfo.id == state.currentPlayerId) {
+            for (int i = 0; i < playerNamesVec.size(); ++i) {
+                if (playerNamesVec[i] == playerInfo.username) {
+                    currentPlayerIndex = i;
+                    break;
+                }
+            }
+            break;
+        }
+    }
+
+    if (currentPlayerIndex != -1) {
+        newTurn(currentPlayerIndex);
     }
 }

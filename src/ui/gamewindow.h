@@ -7,6 +7,7 @@
 #include"../common/pile.h"
 #include"../common/deck.h"
 #include"../common/card.h"
+#include"../common/gamestate.h"
 #include <chatbox.h>
 #include <QDialog>
 #include <QMainWindow>
@@ -61,6 +62,7 @@ public slots:
     void addCard(int playerIndex, QString cardType, QString color, int value);
     void cardPlayed(int playerIndex, int cardIndex);
     void newTurn(int currIndex);
+    void onGameStateChanged(const GameState& state);
 
 signals:
     void closed();

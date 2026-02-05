@@ -61,6 +61,13 @@ void Hand::removeCard(CardRenderer *card) {
     }
 }
 
+void Hand::clearCards() {
+    QVector<CardRenderer*> cardsCopy = m_renderedCards;
+    for (CardRenderer* card : cardsCopy) {
+        removeCard(card);
+    }
+}
+
 void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     qDebug() << "Card click coordinates: " << event->scenePos();
 

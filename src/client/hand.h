@@ -20,6 +20,7 @@ public:
     void setPlayerIndex(quint8 index);
     quint8 getPlayerIndex();
     Card selectedCard();
+    void clearCards();
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
