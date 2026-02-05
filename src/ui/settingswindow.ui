@@ -73,6 +73,31 @@
          <string>mandelbrot</string>
         </property>
        </item>
+       <item>
+        <property name="text">
+         <string>jelka</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>šargarepa</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>trozubac</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>gospodin</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>cvet2</string>
+        </property>
+       </item>
       </widget>
      </item>
      <item row="2" column="1">
