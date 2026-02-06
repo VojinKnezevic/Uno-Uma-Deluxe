@@ -107,6 +107,7 @@ target_include_directories(test_message PRIVATE
 target_link_libraries(test_message PRIVATE
     Qt${QT_VERSION_MAJOR}::Test
     Qt${QT_VERSION_MAJOR}::Core
+    Catch2::Catch2WithMain
 )
 
 # LobbyState tests
@@ -123,6 +124,7 @@ target_include_directories(test_lobbystate PRIVATE
 target_link_libraries(test_lobbystate PRIVATE
     Qt${QT_VERSION_MAJOR}::Test
     Qt${QT_VERSION_MAJOR}::Core
+    Catch2::Catch2WithMain
 )
 
 # GameState tests
@@ -141,6 +143,7 @@ target_include_directories(test_gamestate PRIVATE
 target_link_libraries(test_gamestate PRIVATE
     Qt${QT_VERSION_MAJOR}::Test
     Qt${QT_VERSION_MAJOR}::Core
+    Catch2::Catch2WithMain
 )
 
 enable_testing()
