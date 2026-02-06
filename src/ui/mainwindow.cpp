@@ -128,6 +128,9 @@ MainWindow::~MainWindow()
 
 void MainWindow::switchToLobby()
 {
+    m_ready = false;
+    ui->pbReady->setText("Spreman sam");
+
     // Ready / Start buttons
     if (host){
         ui->pbStartGame->show();
