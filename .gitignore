@@ -32,7 +32,6 @@ qrc_*.cpp
 Thumbs.db
 *.res
 *.rc
-!resources/misc/app_icon.rc
 /.qmake.cache
 /.qmake.stash
 
