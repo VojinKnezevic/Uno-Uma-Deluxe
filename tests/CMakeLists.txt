@@ -1,5 +1,15 @@
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test Network Widgets)
 
+include(FetchContent)
+
+FetchContent_Declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG        v3.8.1
+)
+
+FetchContent_MakeAvailable(Catch2)
+
 # GameClient tests
 add_executable(test_gameclient
     test_gameclient.cpp
@@ -32,6 +42,7 @@ target_link_libraries(test_gameclient PRIVATE
     Qt${QT_VERSION_MAJOR}::Test
     Qt${QT_VERSION_MAJOR}::Network
     Qt${QT_VERSION_MAJOR}::Core
+    Catch2::Catch2WithMain
 )
 
 # GameServer tests
@@ -79,6 +90,7 @@ target_link_libraries(test_gameserver PRIVATE
     Qt${QT_VERSION_MAJOR}::Network
     Qt${QT_VERSION_MAJOR}::Core
     Qt${QT_VERSION_MAJOR}::Widgets
+    Catch2::Catch2WithMain
 )
 
 enable_testing()
