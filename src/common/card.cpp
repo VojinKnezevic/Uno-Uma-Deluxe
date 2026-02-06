@@ -33,7 +33,8 @@ bool Card::canBePlayed(const Card &currentTopCard) const {
     if (this->numberValue() != -1) {
         if (this->numberValue() == currentTopCard.numberValue()) { return true; }
     }
-    return this->type() == currentTopCard.type();
+    else return this->type() == currentTopCard.type();
+    return false;
 }
 
 QString Card::colorEnumToString() {
