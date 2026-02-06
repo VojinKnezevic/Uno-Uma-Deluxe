@@ -31,7 +31,8 @@ public:
     void setReady(bool ready);
     void sendChatMessage(const QString& text);
 
-    void playCard(unsigned cardIndex, const QString& chosenColor = QString());
+    void playCard(unsigned cardIndex);
+    void selectColor(const QString& color);
     void drawCard();
     void callUno();
     void leaveGame();

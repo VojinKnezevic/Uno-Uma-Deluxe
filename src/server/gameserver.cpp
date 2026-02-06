@@ -202,11 +202,27 @@ void GameServer::onDataReceived()
                 QDataStream stream(message.payload());
                 stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
                 quint32 cardIndex;
-                QString chosenColor;
-                stream >> cardIndex >> chosenColor;
+                stream >> cardIndex;
 
                 quint8 playerId = m_clients[socket].id;
-                m_game->playCard(playerId, cardIndex, chosenColor);
+                m_game->playCard(playerId, cardIndex);
+            }
+        }
+        else if (message.type() == MessageType::SelectColor) {
+            if (m_game) {
+                QDataStream stream(message.payload());
+                stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+                QString color;
+                stream >> color;
+
+                quint8 playerId = m_clients[socket].id;
+                m_game->selectColor(playerId, color);
+
+                const Player& p = m_game->getPlayer(playerId);
+
+                ChatMessage sysMsg("", p.getUsername() + " has changed the color to " + color);
+                Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+                broadcast(sysMsgMessage);
             }
         }
         else if (message.type() == MessageType::DrawCard) {

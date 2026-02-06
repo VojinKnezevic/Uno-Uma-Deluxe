@@ -28,10 +28,12 @@ public:
     bool checkPlayerId(quint8 playerId);
     void playerUno();
     void callUno(quint8 playerId);
-    void playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor = QString());
+    void playCard(quint8 playerId, unsigned cardIndex);
+    void selectColor(quint8 playerId, const QString& color);
     void drawCard(quint8 playerId, unsigned numOfCards);
     bool removePlayer(quint8 playerId);
     void broadcastGameState();
+    const Player& getPlayer(quint8 playerId);
 
 private:
     void initializeDeck();
@@ -44,6 +46,7 @@ private:
     Pile m_pile;
     bool m_playerTurnOrderClockwise;
     bool m_gameDone;
+    bool m_waitingOnColor = false;
 };
 
 #endif // GAME_H

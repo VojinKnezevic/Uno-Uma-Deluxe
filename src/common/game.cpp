@@ -100,6 +100,15 @@ void Game::broadcastGameState() {
     m_server->broadcastPersonalizedGameState(state);
 }
 
+const Player &Game::getPlayer(quint8 playerId)
+{
+    for (const Player& player : m_players) {
+        if (playerId == player.getPlayerId())
+            return player;
+    }
+    throw std::invalid_argument("getPlayer::No player with id");
+}
+
 void Game::specialCardEffects(Card &card) {
     if (card.type() == Card::SPECIAL_CARD::reverse) {
         if (m_players.size() == 2) {
@@ -116,6 +125,7 @@ void Game::specialCardEffects(Card &card) {
         quint8 nextId = getNextPlayerId();
         drawCard(nextId, 4);
     }
+    // FIXME PRETTY SURE THIS DOES NOT WORK AS INTENDED:
     if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
 }
 
@@ -147,7 +157,10 @@ void Game::reversePlayerTurnOrder() {
     broadcastGameState();
 }
 
-void Game::nextPlayer() { m_currentPlayerId = getNextPlayerId(); }
+void Game::nextPlayer() {
+    m_waitingOnColor = false;
+    m_currentPlayerId = getNextPlayerId();
+}
 
 void Game::skipPlayer() {
     nextPlayer();
@@ -178,10 +191,12 @@ void Game::callUno(quint8 playerId) {
     }
 }
 
-void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenColor) {
+void Game::playCard(quint8 playerId, unsigned cardIndex) {
     if (m_gameDone) return;
     if (playerId != m_currentPlayerId) return;
     if (!checkPlayerId(playerId)) { return; }
+
+    if (m_waitingOnColor) return;
 
     Player* player = nullptr;
     for (auto& p : m_players) {
@@ -212,7 +227,7 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
     if (isPlayable) {
         Card playedCard = player->throwCard(cardIndex);
         m_pile.addCard(playedCard);
-        QString topColor = chosenColor.isEmpty() ? playedCard.colorEnumToString() : chosenColor;
+        QString topColor = playedCard.colorEnumToString();
         m_pile.setTopColor(topColor);
 
         if (player->getNumOfCards() == 0) {
@@ -224,8 +239,34 @@ void Game::playCard(quint8 playerId, unsigned cardIndex, const QString& chosenCo
         }
 
         specialCardEffects(playedCard);
-        endTurn();
+        if (topColor != "Black")
+            endTurn();
+        else {
+            m_waitingOnColor = true;
+            broadcastGameState();
+        }
     }
+}
+
+void Game::selectColor(quint8 playerId, const QString &color)
+{
+    if (m_gameDone) return;
+    if (playerId != m_currentPlayerId) return;
+    if (!checkPlayerId(playerId)) { return; }
+
+    Player* player = nullptr;
+    for (auto& p : m_players) {
+        if (p.getPlayerId() == playerId) {
+            player = &p;
+            break;
+        }
+    }
+    if (!player) return;
+
+    if (m_pile.topCard().colorEnumToString() != "Black") return;
+
+    m_pile.setTopColor(color);
+    endTurn();
 }
 
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {

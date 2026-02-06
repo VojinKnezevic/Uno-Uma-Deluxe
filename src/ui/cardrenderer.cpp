@@ -49,19 +49,15 @@ QString CardRenderer::getImage(Card *card) {
     std::string specialTypeName = card->typeEnumToString().toLower().toStdString();
 
     if (card->color() == Card::COLOR::black) {
-        if (card->type() == Card::SPECIAL_CARD::wild) { path += specialTypeName + ".png"; }
-        else { path += specialTypeName + ".png"; }
+        path += specialTypeName + ".png";
     }
     else {
         path += colorName;
 
         if (card->type() == Card::SPECIAL_CARD::not_special) {
             path += std::to_string(card->numberValue()) + ".png";
-        } else if (card->type() == Card::SPECIAL_CARD::reverse) {
-            path += specialTypeName + ".png";
-        } else if (card->type() == Card::SPECIAL_CARD::skip) {
-            path += specialTypeName + ".png";
-        } else if (card->type() == Card::SPECIAL_CARD::draw_two) {
+        }
+        else {
             path += specialTypeName + ".png";
         }
     }
