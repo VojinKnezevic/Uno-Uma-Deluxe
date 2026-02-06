@@ -26,7 +26,9 @@
    <string>GameWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true"/>
+   <string notr="true">QMainWindow .QLabel  {
+	color:white
+}</string>
   </property>
   <widget class="QWidget" name="centralWidget">
    <widget class="QGraphicsView" name="gvPlayer1">
@@ -98,9 +100,15 @@
      <rect>
       <x>550</x>
       <y>520</y>
-      <width>100</width>
+      <width>131</width>
       <height>40</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <bold>true</bold>
+     </font>
     </property>
     <property name="text">
      <string>TextLabel</string>
@@ -124,9 +132,15 @@
      <rect>
       <x>150</x>
       <y>190</y>
-      <width>100</width>
+      <width>131</width>
       <height>40</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <bold>true</bold>
+     </font>
     </property>
     <property name="text">
      <string>TextLabel</string>
@@ -150,9 +164,15 @@
      <rect>
       <x>630</x>
       <y>160</y>
-      <width>100</width>
+      <width>131</width>
       <height>40</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <bold>true</bold>
+     </font>
     </property>
     <property name="text">
      <string>TextLabel</string>
@@ -176,9 +196,15 @@
      <rect>
       <x>1100</x>
       <y>190</y>
-      <width>100</width>
+      <width>131</width>
       <height>40</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <bold>true</bold>
+     </font>
     </property>
     <property name="text">
      <string>TextLabel</string>
