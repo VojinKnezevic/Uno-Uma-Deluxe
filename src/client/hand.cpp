@@ -11,18 +11,17 @@ void Hand::updateCardPlacement() {
     int cardHeight = maxCardHeight;
     int cardWidth = cardHeight * 128/196;
 
-    float offset;
-    float rate = 0.1;
-    float baseoffset = 1.1;
-    int mincards = 5;
-    float minoffset = 0.3;
-    if (numCards <= mincards){
-        offset = baseoffset;
+//  m_viewWidth = cardWidth*(numCards-1)*offset+cardWidth
+//  m_viewWidth - cardWidth = cardWidth*(numCards - 1) * offset
+//  (m_viewWidth - cardWidth) / (cardWidth*(numCards - 1) = offset
+
+    float offset = 2;
+    if (numCards - 1 != 0){
+        offset = (m_viewWidth - 20 - cardWidth) / (float)(cardWidth*(numCards - 1));
     }
-    else {
-        offset = -(rate*(numCards-mincards)-baseoffset);
-    }
-    if (offset < minoffset) offset = minoffset;
+    qDebug() << offset;
+    if (offset > 1.1) offset = 1.1;
+    if (offset < 0.3) offset = 0.3;
 
     for (int i = 0; i < numCards; i++) {
         CardRenderer* card = m_renderedCards[i];
@@ -30,7 +29,7 @@ void Hand::updateCardPlacement() {
         card->setCardWidth(cardWidth);
         card->setCardHeight(cardHeight);
         int x = i * card->getCardWidth() * offset;
-        int y = -10;
+        int y = -5;
         card->setPos(x, y);
     }
     setSceneRect(0, 0, cardWidth*(numCards-1)*offset+cardWidth, cardHeight);
