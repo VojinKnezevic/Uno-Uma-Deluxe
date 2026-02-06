@@ -1,8 +1,8 @@
 #define CATCH_CONFIG_MAIN
 #include <catch2/catch_all.hpp>
 
-#include "../src/common/gamestate.h"
-#include "../src/common/card.h"
+#include <gamestate.h>
+#include <card.h>
 
 TEST_CASE("GameState serialize/deserialize with players and cards", "[gamestate][serialization]") {
     // Arrange
