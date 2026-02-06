@@ -35,6 +35,7 @@ set(COMMON_SOURCES
     src/common/game.h
     src/common/gamestate.cpp
     src/common/gamestate.h
+    src/common/Paths.h
 )
 
 set(SERVER_SOURCES
@@ -93,7 +94,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
-        src/common/Paths.h
         ${CLIENT_SOURCES}
     )
 else()
