@@ -14,7 +14,7 @@
    <string>MainWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">.MainWindow, .SettingsWindow, .JoinLobbyWindow {
+   <string notr="true">.MainWindow, .SettingsWindow, .JoinLobbyWindow, .QMessageBox {
 	background-color:rgb(36, 36, 36)
 }
 .QLabel {

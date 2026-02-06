@@ -255,7 +255,7 @@ void MainWindow::readyTogglePressed()
         client->setReady(m_ready);
     }
 
-    ui->pbReady->setText(m_ready ? "Not Ready" : "Ready");
+    ui->pbReady->setText(m_ready ? "Nisam spreman" : "Spreman sam");
 }
 
 void MainWindow::startGamePressed()
