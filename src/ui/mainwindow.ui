@@ -13,12 +13,20 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">.MainWindow, .SettingsWindow, .JoinLobbyWindow {
+	background-color:rgb(36, 36, 36)
+}
+.QLabel {
+	color:white
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>0</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="pageMainMenu">
        <layout class="QHBoxLayout" name="horizontalLayout_4">
@@ -168,6 +176,9 @@
         </item>
         <item row="1" column="5" rowspan="6" colspan="2">
          <widget class="QScrollArea" name="scrollArea">
+          <property name="styleSheet">
+           <string notr="true">background-color:rgb(40, 40, 40);</string>
+          </property>
           <property name="verticalScrollBarPolicy">
            <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
           </property>
@@ -182,8 +193,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>42</width>
-             <height>62</height>
+             <width>231</width>
+             <height>440</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_7">
