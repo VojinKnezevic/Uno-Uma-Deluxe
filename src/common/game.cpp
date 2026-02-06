@@ -177,18 +177,27 @@ bool Game::checkPlayerId(quint8 playerId) {
 }
 
 void Game::playerUno() {
-    for (auto& player: m_players) {
-        if (!player.unoPressed() && player.getNumOfCards() == 1) { drawCard(player.getPlayerId(), 2); }
+    for (auto& player : m_players) {
+        if (player.getNumOfCards() == 1
+            && !player.unoPressed()
+            && player.oneCardTimer().isValid()
+            && player.oneCardTimer().elapsed() <= UNO_TIMEOUT_MS) {
+            if (m_server) {
+                m_server->broadcastSystemChat(player.getUsername() + " nije rekao UNO! +2 karte");
+            }
+            drawCard(player.getPlayerId(), 2);
+        }
     }
 }
 
 void Game::callUno(quint8 playerId) {
     for (auto& player : m_players) {
-        if (player.getPlayerId() == playerId) {
+        if (player.getPlayerId() == playerId && player.getNumOfCards() == 1) {
             player.setUnoPressed(true);
             break;
         }
     }
+    playerUno();
 }
 
 void Game::playCard(quint8 playerId, unsigned cardIndex) {

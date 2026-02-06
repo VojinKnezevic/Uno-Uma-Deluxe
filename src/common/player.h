@@ -1,6 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include <QElapsedTimer>
 #include <hand.h>
 #include <lobbystate.h>
 
@@ -19,11 +20,13 @@ public:
     quint8 getPlayerId() const;
     bool unoPressed() const;
     void setUnoPressed(bool uno);
+    const QElapsedTimer& oneCardTimer() const;
 
 private:
     PlayerInfo m_playerInfo;
     QVector<Card> m_hand;
     bool m_unoButtonPressed;
+    QElapsedTimer m_oneCardTimer;
 };
 
 #endif // PLAYER_H

@@ -33,6 +33,7 @@ public:
     void broadcastPersonalizedGameState(const GameState& state);
     void broadcastGameStarted();
     void broadcastGameEnded(quint8 winnerId);
+    void broadcastSystemChat(const QString& text);
 
 signals:
     void playerJoined(const QString& username);

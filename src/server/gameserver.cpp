@@ -335,6 +335,13 @@ void GameServer::broadcastGameStarted()
     broadcast(message);
 }
 
+void GameServer::broadcastSystemChat(const QString& text)
+{
+    ChatMessage sysMsg("", text);
+    Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+    broadcast(sysMsgMessage);
+}
+
 void GameServer::broadcastGameEnded(quint8 winnerId)
 {
     QByteArray payload;

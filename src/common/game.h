@@ -39,6 +39,8 @@ private:
     void initializeDeck();
     void refillDeck();
 
+    static constexpr qint64 UNO_TIMEOUT_MS = 11000;
+
     GameServer* m_server;
     QVector<Player> m_players;
     quint8 m_currentPlayerId;
