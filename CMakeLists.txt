@@ -140,7 +140,12 @@ target_link_libraries(uno-uma-deluxe PRIVATE
 
 if(WIN32)
     add_library(app_icon_rc OBJECT ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc/app_icon.rc)
-    target_include_directories(app_icon_rc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc)
+    set_target_properties(app_icon_rc PROPERTIES
+        AUTOMOC OFF
+        AUTOUIC OFF
+        AUTORCC OFF
+        INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/resources/misc"
+    )
     target_link_libraries(uno-uma-deluxe PRIVATE app_icon_rc)
 endif()
 
