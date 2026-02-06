@@ -1,5 +1,5 @@
-#include "gameclient.h"
-#include "config.h"
+#include <gameclient.h>
+#include <config.h>
 #include <QDataStream>
 #include <QIODevice>
 
