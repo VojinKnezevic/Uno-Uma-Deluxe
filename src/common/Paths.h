@@ -12,6 +12,7 @@ inline QString crown() { return resourceBase() + "avatars/crown.png"; }
 inline QString cardBack() { return resourceBase() + "cards/CardBack.png"; }
 inline QString cards() { return resourceBase() + "cards/"; }
 inline QString gameBackground() { return resourceBase() + "nhnn9whdahz71.png"; }
+inline QString title() { return resourceBase() + "misc/title.png"; }
 const QString config = "config.json";
 
 }

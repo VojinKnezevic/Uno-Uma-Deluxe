@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "Paths.h"
 #include "gameserver.h"
 #include "ui_mainwindow.h"
 #include "chatinput.h"
@@ -103,6 +104,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->stackedWidget->setCurrentIndex(MainWindow::MainMenuIndex);
 
     // Main Menu
+    ui->lbNaslov->setPixmap(QPixmap(Paths::title()));
     connect(ui->pbCreateLobby, &QPushButton::clicked, this, &MainWindow::createLobbyPressed);
     connect(ui->pbJoinLobby, &QPushButton::clicked, this, &MainWindow::joinLobbyPressed);
     connect(ui->pbSettings, &QPushButton::clicked, this, &MainWindow::settingsPressed);
