@@ -3,35 +3,37 @@
 
 Hand::Hand(QObject *parent): QGraphicsScene(parent), m_viewWidth(550), m_viewHeight(150) {}
 
-void Hand::setCardPosition(CardRenderer *card, int index) {
-    int x = index * card->getCardWidth();
-    int y = 0;
-    card->setPos(x, y);
-}
-
 void Hand::updateCardPlacement() {
     if (m_renderedCards.isEmpty()) return;
 
     int numCards = m_renderedCards.size();
-    int maxCardWidth = m_viewHeight * 128 / 196;
-    int cardWidth = qMin(m_viewWidth / numCards, maxCardWidth);
-    int cardHeight = cardWidth * 196 / 128;
+    int maxCardHeight = m_viewHeight - 20;
+    int cardHeight = maxCardHeight;
+    int cardWidth = cardHeight * 128/196;
+
+    float offset;
+    float rate = 0.1;
+    float baseoffset = 1.1;
+    int mincards = 5;
+    float minoffset = 0.3;
+    if (numCards <= mincards){
+        offset = baseoffset;
+    }
+    else {
+        offset = -(rate*(numCards-mincards)-baseoffset);
+    }
+    if (offset < minoffset) offset = minoffset;
 
     for (int i = 0; i < numCards; i++) {
         CardRenderer* card = m_renderedCards[i];
+        card->updateGeometry();
         card->setCardWidth(cardWidth);
         card->setCardHeight(cardHeight);
-        card->updateGeometry();
-        setCardPosition(card, i);
+        int x = i * card->getCardWidth() * offset;
+        int y = -10;
+        card->setPos(x, y);
     }
-}
-
-void Hand::updateHand() {
-    if (!m_renderedCards.isEmpty()) {
-        int handWidth = m_viewWidth;
-        int handHeight = m_renderedCards.first()->getCardHeight();
-        this->setSceneRect(0, 0, handWidth, handHeight);
-    }
+    setSceneRect(0, 0, cardWidth*(numCards-1)*offset+cardWidth, cardHeight);
 }
 
 QVector<CardRenderer*> Hand::getCards() { return m_renderedCards; }
@@ -42,19 +44,10 @@ quint8 Hand::getPlayerIndex() { return m_selectedPlayerIndex; }
 
 Card Hand::selectedCard() { return m_selectedCard->getCard(); }
 
-void Hand::newCardPlacement(CardRenderer *card) {
-    int cardIndex;
-    if (m_renderedCards.isEmpty()) { cardIndex = 0; }
-    else cardIndex = m_renderedCards.size() - 1;
-
-    setCardPosition(card, cardIndex);
-}
-
 void Hand::addCard(CardRenderer *card, quint8 index) {
     if (m_selectedPlayerIndex == index) {
         m_renderedCards.append(card);
         updateCardPlacement();
-        updateHand();
     }
 }
 
@@ -64,7 +57,6 @@ void Hand::removeCard(CardRenderer *card) {
         m_renderedCards.removeOne(card);
         delete card;
 
-        updateHand();
         updateCardPlacement();
     }
 }

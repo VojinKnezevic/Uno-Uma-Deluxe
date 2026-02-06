@@ -12,17 +12,16 @@ class Hand: public QGraphicsScene
 public:
     Hand(QObject *parent = nullptr);
 
-    void setCardPosition(CardRenderer *card, int index);
-    void newCardPlacement(CardRenderer *card);
-    void updateCardPlacement();
-    void updateHand();
     QVector<CardRenderer*> getCards();
+    void clearCards();
     void setPlayerIndex(quint8 index);
     quint8 getPlayerIndex();
-    Card selectedCard();
-    void clearCards();
     void setViewWidth(int width);
     void setViewHeight(int height);
+
+private:
+    void updateCardPlacement();
+    Card selectedCard();
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
