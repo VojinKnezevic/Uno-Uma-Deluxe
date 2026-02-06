@@ -1,20 +1,30 @@
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test Network)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test Network Widgets)
 
 # GameClient tests
 add_executable(test_gameclient
     test_gameclient.cpp
     ../src/client/gameclient.cpp
     ../src/client/gameclient.h
+    ../src/client/config.cpp
+    ../src/client/config.h
     ../src/common/chatmessage.cpp
     ../src/common/chatmessage.h
     ../src/common/message.cpp
     ../src/common/message.h
     ../src/common/lobbystate.cpp
     ../src/common/lobbystate.h
+    ../src/common/gamestate.cpp
+    ../src/common/gamestate.h
+    ../src/common/card.cpp
+    ../src/common/card.h
 )
 
 target_include_directories(test_gameclient PRIVATE
     ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/client
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_SOURCE_DIR}/src/server
+    ${CMAKE_SOURCE_DIR}/src/ui
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
@@ -35,10 +45,32 @@ add_executable(test_gameserver
     ../src/common/message.h
     ../src/common/lobbystate.cpp
     ../src/common/lobbystate.h
+    ../src/common/game.cpp
+    ../src/common/game.h
+    ../src/common/player.cpp
+    ../src/common/player.h
+    ../src/common/card.cpp
+    ../src/common/card.h
+    ../src/common/deck.cpp
+    ../src/common/deck.h
+    ../src/common/pile.cpp
+    ../src/common/pile.h
+    ../src/common/setofcards.cpp
+    ../src/common/setofcards.h
+    ../src/common/gamestate.cpp
+    ../src/common/gamestate.h
+    ../src/client/hand.cpp
+    ../src/client/hand.h
+    ../src/ui/cardrenderer.cpp
+    ../src/ui/cardrenderer.h
 )
 
 target_include_directories(test_gameserver PRIVATE
     ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/client
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_SOURCE_DIR}/src/server
+    ${CMAKE_SOURCE_DIR}/src/ui
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
@@ -46,6 +78,7 @@ target_link_libraries(test_gameserver PRIVATE
     Qt${QT_VERSION_MAJOR}::Test
     Qt${QT_VERSION_MAJOR}::Network
     Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Widgets
 )
 
 enable_testing()
