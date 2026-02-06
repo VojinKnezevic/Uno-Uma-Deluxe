@@ -93,6 +93,59 @@ target_link_libraries(test_gameserver PRIVATE
     Catch2::Catch2WithMain
 )
 
+# Message tests
+add_executable(test_message
+    test_message.cpp
+    ../src/common/message.cpp
+    ../src/common/message.h
+)
+target_include_directories(test_message PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(test_message PRIVATE
+    Qt${QT_VERSION_MAJOR}::Test
+    Qt${QT_VERSION_MAJOR}::Core
+)
+
+# LobbyState tests
+add_executable(test_lobbystate
+    test_lobbystate.cpp
+    ../src/common/lobbystate.cpp
+    ../src/common/lobbystate.h
+)
+target_include_directories(test_lobbystate PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(test_lobbystate PRIVATE
+    Qt${QT_VERSION_MAJOR}::Test
+    Qt${QT_VERSION_MAJOR}::Core
+)
+
+# GameState tests
+add_executable(test_gamestate
+    test_gamestate.cpp
+    ../src/common/gamestate.cpp
+    ../src/common/gamestate.h
+    ../src/common/card.cpp
+    ../src/common/card.h
+)
+target_include_directories(test_gamestate PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(test_gamestate PRIVATE
+    Qt${QT_VERSION_MAJOR}::Test
+    Qt${QT_VERSION_MAJOR}::Core
+)
+
 enable_testing()
 add_test(NAME test_gameclient COMMAND test_gameclient)
 add_test(NAME test_gameserver COMMAND test_gameserver)
+add_test(NAME test_message COMMAND test_message)
+add_test(NAME test_lobbystate COMMAND test_lobbystate)
+add_test(NAME test_gamestate COMMAND test_gamestate)
