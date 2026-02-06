@@ -28,7 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(client, &GameClient::disconnected, this, [this]() {
-        qDebug() << "Disconnected to server!";
+        qDebug() << "Disconnected from server!";
     });
 
     connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
