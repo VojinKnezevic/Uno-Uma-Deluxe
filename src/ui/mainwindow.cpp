@@ -130,11 +130,9 @@ void MainWindow::switchToLobby()
 {
     // Ready / Start buttons
     if (host){
-        ui->pbReady->hide();
         ui->pbStartGame->show();
     }
     else {
-        ui->pbReady->show();
         ui->pbStartGame->hide();
         ui->leCode->clear();
         ui->leIP->clear();
@@ -258,6 +256,13 @@ void MainWindow::readyTogglePressed()
 
 void MainWindow::startGamePressed()
 {
+    for (const PlayerInfo& player : client->lobbyState().players){
+        if (!player.ready){
+            QMessageBox::warning(this, "Error", "Nisu svi spremni!");
+            return;
+        }
+    }
+
     if (host && client) {
         Message message(MessageType::StartGame);
         client->sendMessage(message);
