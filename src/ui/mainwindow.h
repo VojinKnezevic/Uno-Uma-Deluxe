@@ -1,10 +1,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "joinlobbywindow.h"
-#include "settingswindow.h"
-#include "userlist.h"
-#include "chatbox.h"
+#include <joinlobbywindow.h>
+#include <settingswindow.h>
+#include <userlist.h>
+#include <chatbox.h>
 #include <gamewindow.h>
 #include <gameclient.h>
 #include <gameserver.h>
