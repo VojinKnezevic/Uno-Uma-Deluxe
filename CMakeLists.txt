@@ -101,6 +101,12 @@ include_directories(
     src/ui
 )
 
+set(APP_RESOURCES resources/resources.qrc)
+
+if(WIN32)
+    set(APP_ICON_RC resources/app_icon.rc)
+endif()
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
@@ -109,6 +115,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${SERVER_SOURCES}
         src/common/Paths.h
         ${CLIENT_SOURCES}
+        ${APP_RESOURCES}
+        ${APP_ICON_RC}
     )
 else()
     if(ANDROID)
@@ -117,6 +125,7 @@ else()
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
             ${CLIENT_SOURCES}
+            ${APP_RESOURCES}
         )
     else()
         add_executable(uno-uma-deluxe
@@ -124,6 +133,8 @@ else()
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
             ${CLIENT_SOURCES}
+            ${APP_RESOURCES}
+            ${APP_ICON_RC}
         )
     endif()
 endif()
