@@ -33,6 +33,7 @@ public:
     void drawCard(quint8 playerId, unsigned numOfCards);
     bool removePlayer(quint8 playerId);
     void broadcastGameState();
+    const Player& getPlayer(quint8 playerId);
 
 private:
     void initializeDeck();

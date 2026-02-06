@@ -217,6 +217,12 @@ void GameServer::onDataReceived()
 
                 quint8 playerId = m_clients[socket].id;
                 m_game->selectColor(playerId, color);
+
+                const Player& p = m_game->getPlayer(playerId);
+
+                ChatMessage sysMsg("", p.getUsername() + " has changed the color to " + color);
+                Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+                broadcast(sysMsgMessage);
             }
         }
         else if (message.type() == MessageType::DrawCard) {

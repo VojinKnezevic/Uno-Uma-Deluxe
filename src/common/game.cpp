@@ -100,6 +100,15 @@ void Game::broadcastGameState() {
     m_server->broadcastPersonalizedGameState(state);
 }
 
+const Player &Game::getPlayer(quint8 playerId)
+{
+    for (const Player& player : m_players) {
+        if (playerId == player.getPlayerId())
+            return player;
+    }
+    throw std::invalid_argument("getPlayer::No player with id");
+}
+
 void Game::specialCardEffects(Card &card) {
     if (card.type() == Card::SPECIAL_CARD::reverse) {
         if (m_players.size() == 2) {
