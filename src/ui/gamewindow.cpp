@@ -1,6 +1,6 @@
-#include "gamewindow.h"
-#include "ui_gamewindow.h"
-#include "colordialog.h"
+#include <gamewindow.h>
+#include <ui_gamewindow.h>
+#include <colordialog.h>
 #include <hand.h>
 #include <game.h>
 #include <Paths.h>

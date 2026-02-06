@@ -1,5 +1,5 @@
-#include "joinlobbywindow.h"
-#include "ui_joinlobbywindow.h"
+#include <joinlobbywindow.h>
+#include <ui_joinlobbywindow.h>
 
 JoinLobbyWindow::JoinLobbyWindow(QWidget *parent, Qt::WindowFlags f)
     : QDialog(parent, f)

@@ -1,10 +1,10 @@
-#include "mainwindow.h"
-#include "Paths.h"
-#include "gameserver.h"
-#include "ui_mainwindow.h"
-#include "chatinput.h"
-#include "../client/config.h"
-#include "../common/messagetype.h"
+#include <mainwindow.h>
+#include <Paths.h>
+#include <gameserver.h>
+#include <ui_mainwindow.h>
+#include <chatinput.h>
+#include <config.h>
+#include <messagetype.h>
 #include <gamewindow.h>
 
 #include <QHBoxLayout>

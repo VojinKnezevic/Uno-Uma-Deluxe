@@ -1,6 +1,6 @@
-#include "userlist.h"
-#include "uiutils.h"
-#include "../client/config.h"
+#include <userlist.h>
+#include <uiutils.h>
+#include <config.h>
 #include <Paths.h>
 
 #include <QPixmap>

@@ -1,4 +1,4 @@
-#include "chatinput.h"
+#include <chatinput.h>
 #include <QKeyEvent>
 
 void ChatInput::keyPressEvent(QKeyEvent *event)
