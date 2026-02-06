@@ -19,7 +19,6 @@ void Hand::updateCardPlacement() {
     if (numCards - 1 != 0){
         offset = (m_viewWidth - 20 - cardWidth) / (float)(cardWidth*(numCards - 1));
     }
-    qDebug() << offset;
     if (offset > 1.1) offset = 1.1;
     if (offset < 0.3) offset = 0.3;
 
