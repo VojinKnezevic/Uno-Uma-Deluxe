@@ -45,12 +45,13 @@
      </size>
     </property>
     <property name="styleSheet">
-        </property>
+     <string/>
+    </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer3">
     <property name="geometry">
      <rect>
-      <x>485</x>
+      <x>490</x>
       <y>30</y>
       <width>400</width>
       <height>125</height>
@@ -63,7 +64,8 @@
      </size>
     </property>
     <property name="styleSheet">
-        </property>
+     <string/>
+    </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer4">
     <property name="geometry">
@@ -75,10 +77,8 @@
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true"/>
+     <string/>
     </property>
-    <property name="styleSheet">
-        </property>
    </widget>
    <widget class="QGraphicsView" name="gvPlayer2">
     <property name="geometry">
@@ -90,13 +90,14 @@
      </rect>
     </property>
     <property name="styleSheet">
-        </property>
+     <string/>
+    </property>
    </widget>
    <widget class="QLabel" name="lbP1Name">
     <property name="geometry">
      <rect>
       <x>550</x>
-      <y>530</y>
+      <y>520</y>
       <width>100</width>
       <height>40</height>
      </rect>
@@ -109,7 +110,7 @@
     <property name="geometry">
      <rect>
       <x>410</x>
-      <y>440</y>
+      <y>430</y>
       <width>128</width>
       <height>128</height>
      </rect>
@@ -147,7 +148,7 @@
    <widget class="QLabel" name="lbP3Name">
     <property name="geometry">
      <rect>
-      <x>620</x>
+      <x>630</x>
       <y>160</y>
       <width>100</width>
       <height>40</height>
@@ -173,7 +174,7 @@
    <widget class="QLabel" name="lbP2Name">
     <property name="geometry">
      <rect>
-      <x>1090</x>
+      <x>1100</x>
       <y>190</y>
       <width>100</width>
       <height>40</height>
@@ -187,7 +188,7 @@
     <property name="geometry">
      <rect>
       <x>960</x>
-      <y>110</y>
+      <y>100</y>
       <width>128</width>
       <height>128</height>
      </rect>
@@ -206,9 +207,9 @@
      </rect>
     </property>
     <property name="styleSheet">
-         <string notr="true">background-color: transparent;
+     <string notr="true">background-color: transparent;
     border: none;</string>
-        </property>
+    </property>
     <property name="text">
      <string/>
     </property>
@@ -330,17 +331,9 @@
      <x>0</x>
      <y>0</y>
      <width>1400</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
-  </widget>
-  <widget class="QToolBar" name="mainToolBar">
-   <attribute name="toolBarArea">
-    <enum>TopToolBarArea</enum>
-   </attribute>
-   <attribute name="toolBarBreak">
-    <bool>false</bool>
-   </attribute>
   </widget>
   <widget class="QStatusBar" name="statusBar"/>
  </widget>
