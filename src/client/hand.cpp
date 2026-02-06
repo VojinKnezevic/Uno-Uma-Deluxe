@@ -1,37 +1,47 @@
 #include <hand.h>
 #include <QDebug>
 
-Hand::Hand(QObject *parent): QGraphicsScene(parent), m_viewWidth(550), m_viewHeight(150) {}
-
-void Hand::setCardPosition(CardRenderer *card, int index) {
-    int x = index * card->getCardWidth();
-    int y = 0;
-    card->setPos(x, y);
-}
+Hand::Hand(QObject *parent)
+    : QGraphicsScene(parent)
+    , m_viewWidth(550)
+    , m_viewHeight(150)
+    , m_hoveredCardIndex(-1)
+{}
 
 void Hand::updateCardPlacement() {
     if (m_renderedCards.isEmpty()) return;
 
+    int margins = 20;
     int numCards = m_renderedCards.size();
-    int maxCardWidth = m_viewHeight * 128 / 196;
-    int cardWidth = qMin(m_viewWidth / numCards, maxCardWidth);
-    int cardHeight = cardWidth * 196 / 128;
+    int maxCardHeight = m_viewHeight - margins;
+    int cardHeight = maxCardHeight;
+    int cardWidth = cardHeight * 128/196;
+    float hoveroffset = 0.7;
+
+//  m_viewWidth = cardWidth*(numCards-1)*offset+cardWidth
+//  m_viewWidth - cardWidth = cardWidth*(numCards - 1) * offset
+//  (m_viewWidth - cardWidth) / (cardWidth*(numCards - 1) = offset
+
+    float offset = 2;
+    if (numCards - 1 != 0){
+        offset = (m_viewWidth - 2*margins - cardWidth) / (float)(cardWidth*(numCards - 1));
+    }
+    if (offset > 1.1) offset = 1.1;
+    if (offset < 0.3) offset = 0.3;
+    float offsetdiff = (offset < hoveroffset) ? hoveroffset-offset : 0;
 
     for (int i = 0; i < numCards; i++) {
         CardRenderer* card = m_renderedCards[i];
+        card->updateGeometry();
         card->setCardWidth(cardWidth);
         card->setCardHeight(cardHeight);
-        card->updateGeometry();
-        setCardPosition(card, i);
+        int x = i * card->getCardWidth() * offset+margins;
+        if (m_hoveredCardIndex != -1 && i > m_hoveredCardIndex && offset < hoveroffset)
+            x += card->getCardWidth()*offsetdiff;
+        int y = -5;
+        card->setPos(x, y);
     }
-}
-
-void Hand::updateHand() {
-    if (!m_renderedCards.isEmpty()) {
-        int handWidth = m_viewWidth;
-        int handHeight = m_renderedCards.first()->getCardHeight();
-        this->setSceneRect(0, 0, handWidth, handHeight);
-    }
+    setSceneRect(0, 0, cardWidth*(numCards-1)*offset+cardWidth+offsetdiff*cardWidth+2*margins, cardHeight);
 }
 
 QVector<CardRenderer*> Hand::getCards() { return m_renderedCards; }
@@ -42,19 +52,16 @@ quint8 Hand::getPlayerIndex() { return m_selectedPlayerIndex; }
 
 Card Hand::selectedCard() { return m_selectedCard->getCard(); }
 
-void Hand::newCardPlacement(CardRenderer *card) {
-    int cardIndex;
-    if (m_renderedCards.isEmpty()) { cardIndex = 0; }
-    else cardIndex = m_renderedCards.size() - 1;
-
-    setCardPosition(card, cardIndex);
+void Hand::setHoveredCardIndex(int index)
+{
+    m_hoveredCardIndex = index;
+    updateCardPlacement();
 }
 
 void Hand::addCard(CardRenderer *card, quint8 index) {
     if (m_selectedPlayerIndex == index) {
         m_renderedCards.append(card);
         updateCardPlacement();
-        updateHand();
     }
 }
 
@@ -64,7 +71,6 @@ void Hand::removeCard(CardRenderer *card) {
         m_renderedCards.removeOne(card);
         delete card;
 
-        updateHand();
         updateCardPlacement();
     }
 }
@@ -91,6 +97,25 @@ void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     }
     else
         event->ignore();
+}
+
+void Hand::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
+{
+    QGraphicsItem *cardGraphicsItem = itemAt(event->scenePos(), QTransform());
+    CardRenderer *card = dynamic_cast<CardRenderer*>(cardGraphicsItem);
+
+    if (card != nullptr && card->getVisibility() == true) {
+        int i;
+        for (i = 0; i < m_renderedCards.size(); i++){
+            if (card == m_renderedCards[i]) break;
+        }
+        setHoveredCardIndex(i);
+        event->accept();
+    }
+    else {
+        setHoveredCardIndex(-1);
+        event->ignore();
+    }
 }
 
 void Hand::setViewWidth(int width) {

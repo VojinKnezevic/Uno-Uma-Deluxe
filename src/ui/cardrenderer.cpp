@@ -2,7 +2,10 @@
 #include <Paths.h>
 
 CardRenderer::CardRenderer(Card *card)
-    : QGraphicsObject(), m_card(card), m_cardWidth(128), m_cardHeight(196), m_isCardVisibleForPlayer(true) {}
+    : QGraphicsObject(), m_card(card), m_cardWidth(128), m_cardHeight(196), m_isCardVisibleForPlayer(true)
+{
+    setAcceptHoverEvents(true);
+}
 
 CardRenderer::~CardRenderer() { delete m_card; }
 
