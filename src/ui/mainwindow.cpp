@@ -29,7 +29,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(client, &GameClient::disconnected, this, [this]() {
-        qDebug() << "Disconnected to server!";
+        qDebug() << "Disconnected from server!";
     });
 
     connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
@@ -121,6 +121,9 @@ MainWindow::~MainWindow()
 {
     delete ui;
 
+    delete client;
+    delete server;
+
     delete userlist;
     delete chatbox;
 }
@@ -128,15 +131,12 @@ MainWindow::~MainWindow()
 void MainWindow::switchToLobby()
 {
     m_ready = false;
-    ui->pbReady->setText("Spreman sam");
 
     // Ready / Start buttons
     if (host){
-        ui->pbReady->hide();
         ui->pbStartGame->show();
     }
     else {
-        ui->pbReady->show();
         ui->pbStartGame->hide();
         ui->leCode->clear();
         ui->leIP->clear();
@@ -260,6 +260,13 @@ void MainWindow::readyTogglePressed()
 
 void MainWindow::startGamePressed()
 {
+    for (const PlayerInfo& player : client->lobbyState().players){
+        if (!player.ready){
+            QMessageBox::warning(this, "Error", "Nisu svi spremni!");
+            return;
+        }
+    }
+
     if (host && client) {
         Message message(MessageType::StartGame);
         client->sendMessage(message);

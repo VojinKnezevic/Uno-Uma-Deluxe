@@ -65,12 +65,6 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     if(mainPlayerIndex!=0){
         ui->pbDeck->setDisabled(true);
     }
-    //TODO THIS IS A HARDCODED TEST
-    Card card = Card(Card::COLOR::blue,Card::not_special,5);
-    CardRenderer* cardRend = new CardRenderer(&card);
-    changePileIcon(cardRend);
-    //TODO: CONNECT ALL SLOTS WITH SERVER SIGNALS ETC.
-
 }
 
 GameWindow::~GameWindow()
