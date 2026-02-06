@@ -103,10 +103,6 @@ include_directories(
 
 set(APP_RESOURCES resources/resources.qrc)
 
-if(WIN32)
-    set(APP_ICON_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc/app_icon.rc)
-endif()
-
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
@@ -116,7 +112,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/common/Paths.h
         ${CLIENT_SOURCES}
         ${APP_RESOURCES}
-        ${APP_ICON_RC}
     )
 else()
     if(ANDROID)
@@ -134,7 +129,6 @@ else()
             ${SERVER_SOURCES}
             ${CLIENT_SOURCES}
             ${APP_RESOURCES}
-            ${APP_ICON_RC}
         )
     endif()
 endif()
@@ -143,6 +137,12 @@ target_link_libraries(uno-uma-deluxe PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Network
 )
+
+if(WIN32)
+    add_library(app_icon_rc OBJECT ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc/app_icon.rc)
+    target_include_directories(app_icon_rc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc)
+    target_link_libraries(uno-uma-deluxe PRIVATE app_icon_rc)
+endif()
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.uno-uma-deluxe)
