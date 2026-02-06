@@ -189,6 +189,13 @@ void GameServer::onDataReceived()
 
             m_clients[socket].ready = ready;
             broadcastLobbyState();
+
+            QString username = m_clients[socket].username;
+            if (ready) {
+                broadcastSystemChat(username + " je spreman");
+            } else {
+                broadcastSystemChat(username + " nije spreman");
+            }
         }
         else if (message.type() == MessageType::StartGame) {
             if (!m_game) {
