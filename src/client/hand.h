@@ -22,9 +22,11 @@ public:
 private:
     void updateCardPlacement();
     Card selectedCard();
+    void setHoveredCardIndex(int index);
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+    void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override;
 
 signals:
     void selectCard(CardRenderer *card);
@@ -39,6 +41,7 @@ private:
     CardRenderer *m_selectedCard;
     int m_viewWidth;
     int m_viewHeight;
+    int m_hoveredCardIndex;
 };
 
 #endif // HAND_H
