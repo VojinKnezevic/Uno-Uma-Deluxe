@@ -39,7 +39,7 @@
      <item row="0" column="0">
       <widget class="QPushButton" name="pbRed">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -48,6 +48,12 @@
         <size>
          <width>128</width>
          <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
         </size>
        </property>
        <property name="toolTip">
@@ -67,7 +73,7 @@
      <item row="1" column="1">
       <widget class="QPushButton" name="pbGreen">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -76,6 +82,12 @@
         <size>
          <width>128</width>
          <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
         </size>
        </property>
        <property name="toolTip">
@@ -89,7 +101,7 @@
      <item row="1" column="0">
       <widget class="QPushButton" name="pbYellow">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -98,6 +110,12 @@
         <size>
          <width>128</width>
          <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
         </size>
        </property>
        <property name="toolTip">
@@ -111,7 +129,7 @@
      <item row="0" column="1">
       <widget class="QPushButton" name="pbBlue">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -120,6 +138,12 @@
         <size>
          <width>128</width>
          <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
         </size>
        </property>
        <property name="toolTip">
