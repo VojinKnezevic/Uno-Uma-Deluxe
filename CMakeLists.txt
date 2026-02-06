@@ -104,7 +104,12 @@ include_directories(
 set(APP_RESOURCES resources/resources.qrc)
 
 if(WIN32)
-    set(APP_ICON_RC resources/app_icon.rc)
+    configure_file(
+        ${CMAKE_SOURCE_DIR}/resources/app_icon.rc.in
+        ${CMAKE_BINARY_DIR}/app_icon.rc
+        @ONLY
+    )
+    set(APP_ICON_RC ${CMAKE_BINARY_DIR}/app_icon.rc)
 endif()
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
