@@ -177,14 +177,25 @@ void GameClient::sendChatMessage(const QString& text)
     sendMessage(message);
 }
 
-void GameClient::playCard(unsigned cardIndex, const QString& chosenColor)
+void GameClient::playCard(unsigned cardIndex)
 {
     QByteArray payload;
     QDataStream stream(&payload, QIODevice::WriteOnly);
     stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
-    stream << static_cast<quint32>(cardIndex) << chosenColor;
+    stream << static_cast<quint32>(cardIndex);
 
     Message message(MessageType::PlayCard, payload);
+    sendMessage(message);
+}
+
+void GameClient::selectColor(const QString &color)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << color;
+
+    Message message(MessageType::SelectColor, payload);
     sendMessage(message);
 }
 

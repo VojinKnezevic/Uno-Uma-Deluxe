@@ -84,14 +84,16 @@ void GameWindow::openColorDialog()
 {
     ColorDialog* dlg = new ColorDialog(this);
     dlg->setAttribute(Qt::WA_DeleteOnClose);
-    dlg->exec();
+    dlg->open();
+
+    connect(dlg, &ColorDialog::select, this, &GameWindow::colorSelected);
 }
 
 QString GameWindow::getSelectedColor(){
     return this->selectedColor;
 }
 
-void GameWindow::setSelectedColor(QString &color){
+void GameWindow::setSelectedColor(const QString &color){
     this->selectedColor=color;
 }
 void GameWindow::closeEvent(QCloseEvent *event)
@@ -119,8 +121,9 @@ void GameWindow::closeEvent(QCloseEvent *event)
     }
 }
 
-void GameWindow::colorChanged(QString &color){
+void GameWindow::colorSelected(const QString &color){
     setSelectedColor(color);
+    m_client->selectColor(color);
 }
 
 void GameWindow::pileInitialization(QString color, QString cardType, int value){
@@ -176,6 +179,7 @@ void GameWindow::mapPlayersToUI(){
 
         connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
         connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
+        // FIXME: connectovati samo za mainPlayera
         connect(hand,&Hand::selectCard,this,&GameWindow::selectedCard);
 
         if(n==2){
@@ -246,10 +250,9 @@ void GameWindow::selectedCard(CardRenderer *cardRend){
 
     if (cardColor.compare("Black") == 0) {
         openColorDialog();
-        chosenColor = getSelectedColor();
     }
 
-    m_client->playCard(handCardIdx, chosenColor);
+    m_client->playCard(handCardIdx);
 }
 
 void GameWindow::cardPlayed(int playerIndex, int cardIndex){
@@ -340,7 +343,7 @@ void GameWindow::onGameStateChanged(const GameState& state) {
 
     if (!state.topColor.isEmpty()) {
         Card topCardCopy = state.topCard;
-        QString topColor = topCardCopy.colorEnumToString();
+        QString topColor = state.topColor;
         QString topType = topCardCopy.typeEnumToString();
         int topValue = topCardCopy.numberValue();
         pileInitialization(topColor, topType, topValue);

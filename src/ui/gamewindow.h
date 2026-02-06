@@ -29,7 +29,7 @@ public:
     explicit GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent = nullptr);
     ~GameWindow();
     void openColorDialog();
-    void setSelectedColor(QString &color);
+    void setSelectedColor(const QString &color);
     QString getSelectedColor();
     void setMainPlayerIndex(int index);
     void changePileIcon(CardRenderer* cardRend);
@@ -58,7 +58,7 @@ protected:
     void closeEvent(QCloseEvent *event) override;
 
 public slots:
-    void colorChanged(QString &color);
+    void colorSelected(const QString &color);
     void pileInitialization(QString cardType, QString color, int value);
     void selectedCard(CardRenderer *cardRend);
     void drawCardPressed();

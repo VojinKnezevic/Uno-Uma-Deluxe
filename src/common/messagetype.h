@@ -16,6 +16,7 @@ enum class MessageType : quint8 {
     GameAction,
     GameStateUpdate,
     PlayCard,
+    SelectColor,
     DrawCard,
     CallUno,
     LeaveGame,

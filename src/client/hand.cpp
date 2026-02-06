@@ -77,7 +77,7 @@ void Hand::clearCards() {
 }
 
 void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    qDebug() << "Card click coordinates: " << event->scenePos();
+    //qDebug() << "Card click coordinates: " << event->scenePos();
 
     if (event->isAccepted()) { return; }
 
@@ -85,7 +85,7 @@ void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     CardRenderer *card = dynamic_cast<CardRenderer*>(cardGraphicsItem);
 
     if (card != nullptr && card->getVisibility() == true) {
-        qDebug() << "emit";
+        //qDebug() << "emit";
         event->accept();
         emit selectCard(card);
     }
