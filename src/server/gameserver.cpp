@@ -1,7 +1,7 @@
-#include "gameserver.h"
-#include "../common/message.h"
-#include "../common/messagetype.h"
-#include "../common/game.h"
+#include <gameserver.h>
+#include <message.h>
+#include <messagetype.h>
+#include <game.h>
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
