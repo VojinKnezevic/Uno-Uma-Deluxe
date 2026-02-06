@@ -87,20 +87,6 @@ include_directories(
     src/ui
 )
 
-include_directories(
-    src/client
-    src/common
-    src/server
-    src/ui
-)
-
-include_directories(
-    src/client
-    src/common
-    src/server
-    src/ui
-)
-
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
