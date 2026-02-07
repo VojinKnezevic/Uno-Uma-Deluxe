@@ -268,7 +268,7 @@
      <string notr="true"/>
     </property>
     <property name="text">
-     <string>Uno</string>
+     <string>Uno!</string>
     </property>
    </widget>
    <widget class="ChatInput" name="leChatInput">
@@ -343,8 +343,8 @@
      <rect>
       <x>10</x>
       <y>10</y>
-      <width>93</width>
-      <height>29</height>
+      <width>181</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
