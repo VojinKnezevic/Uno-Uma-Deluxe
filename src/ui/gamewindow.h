@@ -39,6 +39,7 @@ private:
 
     GameClient* m_client;
     Chatbox* chatbox = nullptr;
+    QWidget* m_contentWidget = nullptr;
     bool m_isHost;
     bool m_gameEndedByServer = false;
     QMap<QString, int> m_usernameToUISlot;
@@ -54,8 +55,10 @@ private:
     QVector<QGraphicsView*> playerViews;
     QVector<QGraphicsScene*> players;
     void setUpUIPointers();
+    void updateBackground();
 protected:
     void closeEvent(QCloseEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
 public slots:
     void colorSelected(const QString &color);

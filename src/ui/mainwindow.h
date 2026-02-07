@@ -30,7 +30,6 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
     GameWindow *gw = nullptr;
 
@@ -44,6 +43,7 @@ private:
 
     bool host = false;
     bool m_ready = false;
+    QMetaObject::Connection m_pendingConnectedHandler;
 
     void switchToLobby();
     void switchToMenu();
@@ -52,7 +52,6 @@ private slots:
     // Main Menu
     void createLobbyPressed();
     void joinLobbyPressed();
-    void joinedLobby();
     void settingsPressed();
     // Lobby
     void backFromLobbyPressed();

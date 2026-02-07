@@ -34,6 +34,7 @@ public:
     void broadcastGameStarted();
     void broadcastGameEnded(quint8 winnerId);
     void broadcastSystemChat(const QString& text);
+    void sendSystemChatTo(quint8 playerId, const QString& text);
 
 signals:
     void playerJoined(const QString& username);

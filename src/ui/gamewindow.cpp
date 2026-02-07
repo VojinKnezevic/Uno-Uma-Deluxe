@@ -10,6 +10,8 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <QCloseEvent>
+#include <QResizeEvent>
+#include <QGridLayout>
 #include <QSet>
 #include <cardrenderer.h>
 GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent)
@@ -24,10 +26,19 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     ui->setupUi(this);
     setWindowTitle("Uno Uma Deluxe");
 
-    Qt::WindowFlags flags = windowFlags();
-    Qt::WindowFlags maximizeFlag = Qt::WindowMaximizeButtonHint;
-    flags = flags & (~maximizeFlag);
-    setWindowFlags(flags);
+    m_contentWidget = new QWidget();
+    m_contentWidget->setFixedSize(1400, 800);
+
+    const auto children = ui->centralWidget->children();
+    for (QObject* child : children) {
+        if (QWidget* w = qobject_cast<QWidget*>(child)) {
+            w->setParent(m_contentWidget);
+        }
+    }
+
+    QGridLayout* centerLayout = new QGridLayout(ui->centralWidget);
+    centerLayout->setContentsMargins(0, 0, 0, 0);
+    centerLayout->addWidget(m_contentWidget, 0, 0, Qt::AlignCenter);
 
     setUpUIPointers();
     mapPlayersToUI();
@@ -35,11 +46,7 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     QIcon deckIcon(cardBack);
     ui->pbDeck->setIcon(deckIcon);
     ui->pbDeck->setIconSize(ui->pbDeck->size());
-    QPixmap bkgnd(Paths::gameBackground());
-    bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
-    QPalette palette;
-    palette.setBrush(QPalette::Window, bkgnd);
-    this->setPalette(palette);
+    updateBackground();
 
     ui->lbP1Name->setStyleSheet("color:white");
     ui->lbP2Name->setStyleSheet("color:white");
@@ -77,6 +84,19 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
         ui->pbDeck->setDisabled(true);
         ui->lbHighlight->hide();
     }
+}
+
+void GameWindow::updateBackground() {
+    QPixmap bkgnd(Paths::gameBackground());
+    bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
+    QPalette palette;
+    palette.setBrush(QPalette::Window, bkgnd);
+    this->setPalette(palette);
+}
+
+void GameWindow::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    updateBackground();
 }
 
 GameWindow::~GameWindow()
