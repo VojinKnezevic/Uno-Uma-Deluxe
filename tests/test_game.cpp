@@ -107,7 +107,6 @@ TEST_CASE("Game special card effects work", "[game][specialCardEffects]") {
     quint8 next_skip = game.getNextPlayerId();
 
     // Assert
-
     SECTION("Next player before any cards are played") {
         REQUIRE(next_normal == 4);
     }
@@ -120,4 +119,47 @@ TEST_CASE("Game special card effects work", "[game][specialCardEffects]") {
     SECTION("Next player after a skip card is played") {
         REQUIRE(next_skip == 3);
     }
+}
+
+TEST_CASE("Game removePlayer removes player", "[game][removePlayer]") {
+    // Arrange
+    GameServer server;
+    Game game(&server, &server);
+
+    LobbyState lobbystate;
+    lobbystate.players.append(PlayerInfo(1, "Pera"));
+    lobbystate.players.append(PlayerInfo(2, "Dusan"));
+    lobbystate.players.append(PlayerInfo(3, "Zarko"));
+    lobbystate.players.append(PlayerInfo(4, "Veljko"));
+    game.addPlayer(lobbystate);
+    game.start();
+
+    // Act
+    bool existedBefore = game.checkPlayerId(2);
+    game.removePlayer(2);
+
+    // Assert
+    REQUIRE(existedBefore);
+    REQUIRE(!game.checkPlayerId(2));
+}
+
+TEST_CASE("Game removePlayer return value is correct", "[game][removePlayer-return]") {
+    // Arrange
+    GameServer server;
+    Game game(&server, &server);
+
+    LobbyState lobbystate;
+    lobbystate.players.append(PlayerInfo(1, "Pera"));
+    lobbystate.players.append(PlayerInfo(2, "Dusan"));
+    lobbystate.players.append(PlayerInfo(3, "Zarko"));
+    game.addPlayer(lobbystate);
+    game.start();
+
+    // Act
+    bool returnWhen2Left = game.removePlayer(3);
+    bool returnWhen1Left = game.removePlayer(2);
+
+    // Assert
+    REQUIRE(!returnWhen2Left);
+    REQUIRE(returnWhen1Left);
 }
