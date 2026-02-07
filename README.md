@@ -56,6 +56,28 @@ Cilj igre je isti kao i u tradicionalnom UNO-u: prvi igrač koji se otarasi svih
 - Optimizovan za glatko iskustvo igranja
 
 
+## Instrukcije pokretanja (Linux okruženje)
+
+### Build
+
+1. Pozicionirati se u glavni folder repozitorijuma
+2. Pokrenuti `bash deploy.sh`
+3. Igra će biti instalirana u `deploy` direktorijumu
+
+### Pokretanje
+
+1. `cd deploy/uno-uma-deluxe/`
+2. `./run.sh`
+
+### Dodatna instalacija
+
+Nakon pokretanja `deploy.sh` u `deploy/uno-uma-deluxe` pojaviće se `install.sh`
+Pokretanjem `bash install.sh` na kompatibilnim Linux okruženjima dodaje se Desktop entry
+čime se omogućava pokretanje igre iz bilo kog dela sistema
+
+
+
+
 Članovi:
  - <a href="https://gitlab.com/lazarnikolic">Lazar Nikolić 164/2022</a>
  - <a href="https://gitlab.com/VojinKnezevic">Vojin Knežević 104/2022</a>
