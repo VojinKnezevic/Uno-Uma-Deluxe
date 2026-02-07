@@ -22,6 +22,7 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     , mainPlayerIndex(mainIndex)
 {
     ui->setupUi(this);
+    setWindowTitle("Uno Uma Deluxe");
 
     Qt::WindowFlags flags = windowFlags();
     Qt::WindowFlags maximizeFlag = Qt::WindowMaximizeButtonHint;
