@@ -262,3 +262,62 @@ TEST_CASE("Return string translated to serbian of the card color name", "[card][
     REQUIRE(redT.toStdString() == "crvenu");
     REQUIRE(blackT.toStdString() == "crnu");
 }
+
+TEST_CASE("Return string of the card type name", "[card][typeEnumToString]") {
+    // Arrange
+    Card cardBlueDrawTwo(Card::COLOR::blue, Card::SPECIAL_CARD::draw_two);
+    Card cardYellowReverse(Card::COLOR::yellow, Card::SPECIAL_CARD::reverse);
+    Card cardGreenSkip(Card::COLOR::green, Card::SPECIAL_CARD::skip);
+    Card cardRed7(Card::COLOR::red, Card::SPECIAL_CARD::not_special, 7);
+    Card wildCard(Card::COLOR::black, Card::SPECIAL_CARD::wild);
+    Card wildCardDrawFour(Card::COLOR::black, Card::SPECIAL_CARD::wild_draw_four);
+
+    // Act
+    QString drawTwo = cardBlueDrawTwo.typeEnumToString();
+    QString reverse = cardYellowReverse.typeEnumToString();
+    QString skip = cardGreenSkip.typeEnumToString();
+    QString regular = cardRed7.typeEnumToString();
+    QString wild = wildCard.typeEnumToString();
+    QString wildDrawFour = wildCardDrawFour.typeEnumToString();
+
+    // Assert
+    REQUIRE(drawTwo.toStdString() == "Draw_Two");
+    REQUIRE(reverse.toStdString() == "Reverse");
+    REQUIRE(skip.toStdString() == "Skip");
+    REQUIRE(regular.toStdString() == "Regular");
+    REQUIRE(wild.toStdString() == "Wild");
+    REQUIRE(wildDrawFour.toStdString() == "Wild_Draw_Four");
+}
+
+TEST_CASE("Return enum of color for the string passed down through method paramater", "[card][typeStringToEnum]") {
+    // Arrange
+    Card::SPECIAL_CARD regular = Card::SPECIAL_CARD::not_special;
+    Card::SPECIAL_CARD wildDrawFour = Card::SPECIAL_CARD::wild_draw_four;
+    Card::SPECIAL_CARD wild = Card::SPECIAL_CARD::wild;
+    Card::SPECIAL_CARD drawTwo = Card::SPECIAL_CARD::draw_two;
+    Card::SPECIAL_CARD skip = Card::SPECIAL_CARD::skip;
+    Card::SPECIAL_CARD reverse = Card::SPECIAL_CARD::reverse;
+
+    QString regularQ = "Regular";
+    QString wildDrawFourQ = "Wild_Draw_Four";
+    QString wildQ = "Wild";
+    QString drawTwoQ = "Draw_Two";
+    QString skipQ = "Skip";
+    QString reverseQ = "Reverse";
+
+    // Act
+    bool regularTrue = (regular == Card::typeStringToEnum(regularQ));
+    bool wildDrawFourTrue = (wildDrawFour == Card::typeStringToEnum(wildDrawFourQ));
+    bool wildTrue = (wild == Card::typeStringToEnum(wildQ));
+    bool drawTwoTrue = (drawTwo == Card::typeStringToEnum(drawTwoQ));
+    bool skipTrue = (skip == Card::typeStringToEnum(skipQ));
+    bool reverseTrue = (reverse == Card::typeStringToEnum(reverseQ));
+
+    // Assert
+    REQUIRE(regularTrue == true);
+    REQUIRE(wildDrawFourTrue == true);
+    REQUIRE(wildTrue == true);
+    REQUIRE(drawTwoTrue == true);
+    REQUIRE(skipTrue == true);
+    REQUIRE(reverseTrue == true);
+}
