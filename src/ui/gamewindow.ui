@@ -350,6 +350,46 @@
      <string>Napusti igru</string>
     </property>
    </widget>
+   <widget class="QLabel" name="lbHighlight">
+    <property name="geometry">
+     <rect>
+      <x>400</x>
+      <y>559</y>
+      <width>571</width>
+      <height>171</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background: rgba(0, 166, 166, 0.7);
+border-radius: 15px;</string>
+    </property>
+    <property name="text">
+     <string>highlight</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+   </widget>
+   <zorder>lbHighlight</zorder>
+   <zorder>gvPlayer1</zorder>
+   <zorder>gvPlayer3</zorder>
+   <zorder>gvPlayer4</zorder>
+   <zorder>gvPlayer2</zorder>
+   <zorder>lbP1Name</zorder>
+   <zorder>lbP1Avatar</zorder>
+   <zorder>lbP4Name</zorder>
+   <zorder>lbP4Avatar</zorder>
+   <zorder>lbP3Name</zorder>
+   <zorder>lbP3Avatar</zorder>
+   <zorder>lbP2Name</zorder>
+   <zorder>lbP2Avatar</zorder>
+   <zorder>pbDeck</zorder>
+   <zorder>pbPile</zorder>
+   <zorder>pbUno</zorder>
+   <zorder>leChatInput</zorder>
+   <zorder>pbChatSend</zorder>
+   <zorder>scrollArea</zorder>
+   <zorder>pbLeave</zorder>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">

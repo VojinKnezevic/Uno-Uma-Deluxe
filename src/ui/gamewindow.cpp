@@ -64,6 +64,7 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     chatbox = new Chatbox(saLayout, this);
     if(mainPlayerIndex!=0){
         ui->pbDeck->setDisabled(true);
+        ui->lbHighlight->hide();
     }
 }
 
@@ -202,9 +203,11 @@ void GameWindow::newTurn(int currIndex){
     currentPlayer = currIndex;
     if(currentPlayer==mainPlayerIndex){
         ui->pbDeck->setDisabled(false);
+        ui->lbHighlight->show();
     }
     else{
         ui->pbDeck->setDisabled(true);
+        ui->lbHighlight->hide();
     }
 }
 
