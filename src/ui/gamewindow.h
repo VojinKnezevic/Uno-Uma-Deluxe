@@ -16,7 +16,8 @@
 #include <QGraphicsView>
 #include <QMap>
 #include <cardrenderer.h>
-
+#include <QAudioOutput>
+#include <QMediaPlayer>
 namespace Ui {
 class GameWindow;
 }
@@ -56,6 +57,8 @@ private:
     QVector<QGraphicsScene*> players;
     void setUpUIPointers();
     void updateBackground();
+    QMediaPlayer *musicPlayer;
+    QAudioOutput *musicOutput;
 protected:
     void closeEvent(QCloseEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
@@ -72,7 +75,7 @@ public slots:
     void newTurn(int currIndex);
     void onGameStateChanged(const GameState& state);
     void onGameEnded(quint8 winnerId);
-
+    void onVolumeChanged(int value);
 signals:
     void closed();
     void addCardSignal(CardRenderer *cardRend, quint8 index);

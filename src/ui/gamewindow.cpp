@@ -6,7 +6,6 @@
 #include <Paths.h>
 #include <uiutils.h>
 #include <config.h>
-
 #include <QMessageBox>
 #include <QDebug>
 #include <QCloseEvent>
@@ -14,6 +13,8 @@
 #include <QGridLayout>
 #include <QSet>
 #include <cardrenderer.h>
+#include <QAudioOutput>
+#include <QMediaPlayer>
 GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::GameWindow)
@@ -39,6 +40,15 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     QGridLayout* centerLayout = new QGridLayout(ui->centralWidget);
     centerLayout->setContentsMargins(0, 0, 0, 0);
     centerLayout->addWidget(m_contentWidget, 0, 0, Qt::AlignCenter);
+    ui->hsMusic->setValue(15);
+    musicPlayer = new QMediaPlayer(this);
+    musicOutput = new QAudioOutput(this);
+    musicPlayer->setAudioOutput(musicOutput);
+    musicPlayer->setSource(Paths::gameBackgroundMusic());
+    qreal volume = static_cast<qreal>(ui->hsMusic->value()) / 100.0;
+    musicOutput->setVolume(volume);
+    musicPlayer->play();
+
 
     setUpUIPointers();
     mapPlayersToUI();
@@ -58,7 +68,7 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     connect(ui->pbLeave, &QPushButton::clicked, this, &GameWindow::leavePressed);
     connect(ui->pbUno, &QPushButton::clicked, this, &GameWindow::onUnoCalled);
     connect(ui->pbDeck, &QPushButton::clicked, this, &GameWindow::drawCardPressed);
-
+    connect(ui->hsMusic, &QSlider::valueChanged, this, &GameWindow::onVolumeChanged);
     if (m_client) {
         connect(m_client, &GameClient::gameStateChanged, this, &GameWindow::onGameStateChanged);
         connect(m_client, &GameClient::gameEnded, this, &GameWindow::onGameEnded);
@@ -401,6 +411,14 @@ void GameWindow::onGameStateChanged(const GameState& state) {
             playerAvatarLabels[slot]->hide();
             playerViews[slot]->hide();
         }
+    }
+}
+
+void GameWindow::onVolumeChanged(int value){
+    if (musicOutput)
+    {
+        qreal volume = static_cast<qreal>(value) / 100.0;
+        musicOutput->setVolume(volume);
     }
 }
 

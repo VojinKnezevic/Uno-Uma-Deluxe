@@ -264,6 +264,9 @@
       <height>91</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
     <property name="text">
      <string>Uno</string>
     </property>
@@ -368,6 +371,19 @@ border-radius: 15px;</string>
      <set>Qt::AlignmentFlag::AlignCenter</set>
     </property>
    </widget>
+   <widget class="QSlider" name="hsMusic">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>680</y>
+      <width>281</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="orientation">
+     <enum>Qt::Orientation::Horizontal</enum>
+    </property>
+   </widget>
    <zorder>lbHighlight</zorder>
    <zorder>gvPlayer1</zorder>
    <zorder>gvPlayer3</zorder>
@@ -388,6 +404,7 @@ border-radius: 15px;</string>
    <zorder>pbChatSend</zorder>
    <zorder>scrollArea</zorder>
    <zorder>pbLeave</zorder>
+   <zorder>hsMusic</zorder>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">
@@ -395,7 +412,7 @@ border-radius: 15px;</string>
      <x>0</x>
      <y>0</y>
      <width>1400</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>

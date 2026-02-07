@@ -13,6 +13,7 @@ inline QString cardBack() { return resourceBase() + "cards/CardBack.png"; }
 inline QString cards() { return resourceBase() + "cards/"; }
 inline QString gameBackground() { return resourceBase() + "misc/background.png"; }
 inline QString title() { return resourceBase() + "misc/title.png"; }
+inline QString gameBackgroundMusic() {return resourceBase() + "misc/backgroundmusic.mp3";}
 const QString config = "config.json";
 
 }
