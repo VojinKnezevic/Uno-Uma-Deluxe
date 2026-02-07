@@ -22,6 +22,12 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     , mainPlayerIndex(mainIndex)
 {
     ui->setupUi(this);
+
+    Qt::WindowFlags flags = windowFlags();
+    Qt::WindowFlags maximizeFlag = Qt::WindowMaximizeButtonHint;
+    flags = flags & (~maximizeFlag);
+    setWindowFlags(flags);
+
     setUpUIPointers();
     mapPlayersToUI();
     QPixmap cardBack(Paths::cardBack());
