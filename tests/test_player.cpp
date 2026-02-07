@@ -10,7 +10,7 @@ TEST_CASE("Player::getNumOfCards()", "[method] [getter]")
         // Arrange
         QString username = "testUser";
         Player player(1,username,true);
-        Card card(Card::COLOR::red, Card::not_special, 5);
+        Card card(Card::COLOR::red, Card::SPECIAL_CARD::not_special, 5);
         player.takeCard(card);
 
                // Act
@@ -27,7 +27,7 @@ TEST_CASE("Player::takeCard()", "[method]")
         // Arrange
         QString username = "testUser";
         Player player(1,username,true);
-        Card card(Card::COLOR::red, Card::not_special, 5);
+        Card card(Card::COLOR::red, Card::SPECIAL_CARD::not_special, 5);
         qsizetype initialSize = player.getNumOfCards();
 
                // Act
@@ -45,8 +45,8 @@ TEST_CASE("Player::throwCard()","[method]")
         // Arrange
         QString username = "testUser";
         Player player(1,username,true);
-        Card card(Card::COLOR::red, Card::not_special, 5);
-        Card card2(Card::COLOR::blue, Card::not_special, 7);
+        Card card(Card::COLOR::red, Card::SPECIAL_CARD::not_special, 5);
+        Card card2(Card::COLOR::blue, Card::SPECIAL_CARD::not_special, 7);
         player.takeCard(card);
         player.takeCard(card2);
         qsizetype initialSize = player.getNumOfCards();
@@ -57,5 +57,6 @@ TEST_CASE("Player::throwCard()","[method]")
 
                // Assert
         REQUIRE(finalSize == initialSize - 1);
+
     }
 }
