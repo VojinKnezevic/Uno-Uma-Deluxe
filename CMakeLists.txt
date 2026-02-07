@@ -13,72 +13,43 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
 
 set(COMMON_SOURCES
-    src/common/chatmessage.cpp
-    src/common/chatmessage.h
-    src/common/lobbystate.cpp
-    src/common/lobbystate.h
-    src/common/message.cpp
-    src/common/message.h
+    src/common/chatmessage.cpp src/common/chatmessage.h
+    src/common/lobbystate.cpp src/common/lobbystate.h
+    src/common/message.cpp src/common/message.h
     src/common/messagetype.h
     src/common/networkconfig.h
-    src/common/card.cpp
-    src/common/card.h
-    src/common/deck.cpp
-    src/common/deck.h
-    src/common/pile.cpp
-    src/common/pile.h
-    src/common/player.cpp
-    src/common/player.h
-    src/common/setofcards.cpp
-    src/common/setofcards.h
-    src/common/game.cpp
-    src/common/game.h
-    src/common/gamestate.cpp
-    src/common/gamestate.h
+    src/common/card.cpp src/common/card.h
+    src/common/deck.cpp src/common/deck.h
+    src/common/pile.cpp src/common/pile.h
+    src/common/player.cpp src/common/player.h
+    src/common/setofcards.cpp src/common/setofcards.h
+    src/common/game.cpp src/common/game.h
+    src/common/gamestate.cpp src/common/gamestate.h
     src/common/Paths.h
 )
 
 set(SERVER_SOURCES
-    src/server/gameserver.cpp
-    src/server/gameserver.h
+    src/server/gameserver.cpp src/server/gameserver.h
 )
 
 set(CLIENT_SOURCES
-    src/client/gameclient.cpp
-    src/client/gameclient.h
+    src/client/gameclient.cpp src/client/gameclient.h
+    src/client/main.cpp
+    src/client/config.cpp src/client/config.h
+    src/ui/mainwindow.cpp src/ui/mainwindow.h src/ui/mainwindow.ui
+    src/ui/joinlobbywindow.cpp src/ui/joinlobbywindow.h src/ui/joinlobbywindow.ui
+    src/ui/settingswindow.cpp src/ui/settingswindow.h src/ui/settingswindow.ui
+    src/ui/userlist.h src/ui/userlist.cpp
+    src/ui/uiutils.h src/ui/uiutils.cpp
+    src/ui/chatbox.h src/ui/chatbox.cpp
+    src/ui/chatinput.h src/ui/chatinput.cpp
+    src/ui/gamewindow.h src/ui/gamewindow.cpp src/ui/gamewindow.ui
+    src/ui/cardrenderer.cpp src/ui/cardrenderer.h
+    src/client/hand.cpp src/client/hand.h
+    src/ui/colordialog.ui src/ui/colordialog.cpp src/ui/colordialog.h
 )
 
 set(PROJECT_SOURCES
-    src/client/main.cpp
-    src/client/config.cpp
-    src/client/config.h
-    src/ui/mainwindow.cpp
-    src/ui/mainwindow.h
-    src/ui/mainwindow.ui
-    src/ui/joinlobbywindow.cpp
-    src/ui/joinlobbywindow.h
-    src/ui/joinlobbywindow.ui
-    src/ui/settingswindow.cpp
-    src/ui/settingswindow.h
-    src/ui/settingswindow.ui
-    src/ui/userlist.h
-    src/ui/userlist.cpp
-    src/ui/uiutils.h
-    src/ui/uiutils.cpp
-    src/ui/chatbox.h
-    src/ui/chatbox.cpp
-    src/ui/chatinput.h
-    src/ui/chatinput.cpp
-    src/ui/gamewindow.h
-    src/ui/gamewindow.cpp
-    src/ui/gamewindow.ui
-    src/ui/cardrenderer.cpp
-    src/ui/cardrenderer.h
-    src/client/hand.cpp
-    src/client/hand.h
-    src/ui/colordialog.ui
-    src/ui/colordialog.cpp
-    src/ui/colordialog.h
 )
 
 include_directories(
