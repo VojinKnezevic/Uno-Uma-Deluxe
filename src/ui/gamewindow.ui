@@ -288,7 +288,7 @@
      </rect>
     </property>
     <property name="text">
-     <string>Send</string>
+     <string>Pošalji</string>
     </property>
    </widget>
    <widget class="QScrollArea" name="scrollArea">
