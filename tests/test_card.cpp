@@ -184,3 +184,81 @@ TEST_CASE("Check if a card can be played on top of another card", "[card][canBeP
         REQUIRE(playCard == false);
     }
 }
+
+TEST_CASE("Return string of the card color name", "[card][colorEnumToString]") {
+    // Arrange
+    Card cardBlueDrawTwo(Card::COLOR::blue, Card::SPECIAL_CARD::draw_two);
+    Card cardYellowReverse(Card::COLOR::yellow, Card::SPECIAL_CARD::reverse);
+    Card cardGreenSkip(Card::COLOR::green, Card::SPECIAL_CARD::skip);
+    Card cardRed7(Card::COLOR::red, Card::SPECIAL_CARD::not_special, 7);
+    Card wildCard(Card::COLOR::black, Card::SPECIAL_CARD::wild);
+    Card wildCardDrawFour(Card::COLOR::black, Card::SPECIAL_CARD::wild_draw_four);
+
+    // Act
+    QString blue = cardBlueDrawTwo.colorEnumToString();
+    QString yellow = cardYellowReverse.colorEnumToString();
+    QString green = cardGreenSkip.colorEnumToString();
+    QString red = cardRed7.colorEnumToString();
+    QString black1 = wildCard.colorEnumToString();
+    QString black2 = wildCardDrawFour.colorEnumToString();
+
+    // Assert
+    REQUIRE(blue.toStdString() == "Blue");
+    REQUIRE(yellow.toStdString() == "Yellow");
+    REQUIRE(green.toStdString() == "Green");
+    REQUIRE(red.toStdString() == "Red");
+    REQUIRE(black1.toStdString() == "Black");
+    REQUIRE(black2.toStdString() == "Black");
+}
+
+TEST_CASE("Return enum of color for the string passed down through method paramater", "[card][colorStringToEnum]") {
+    // Arrange
+    Card::COLOR blue = Card::COLOR::blue;
+    Card::COLOR red = Card::COLOR::red;
+    Card::COLOR yellow = Card::COLOR::yellow;
+    Card::COLOR green = Card::COLOR::green;
+    Card::COLOR black = Card::COLOR::black;
+
+    QString blueQ = "Blue";
+    QString redQ = "Red";
+    QString yellowQ = "Yellow";
+    QString greenQ = "Green";
+    QString blackQ = "Black";
+
+    // Act
+    bool blueTrue = (blue == Card::colorStringToEnum(blueQ));
+    bool redTrue = (red == Card::colorStringToEnum(redQ));
+    bool yellowTrue = (yellow == Card::colorStringToEnum(yellowQ));
+    bool greenTrue = (green == Card::colorStringToEnum(greenQ));
+    bool blackTrue = (black == Card::colorStringToEnum(blackQ));
+
+    // Assert
+    REQUIRE(blueTrue == true);
+    REQUIRE(redTrue == true);
+    REQUIRE(yellowTrue == true);
+    REQUIRE(greenTrue == true);
+    REQUIRE(blackTrue == true);
+}
+
+TEST_CASE("Return string translated to serbian of the card color name", "[card][colorEnumToStringTranslated]") {
+    // Arrange
+    Card::COLOR blue = Card::COLOR::blue;
+    Card::COLOR red = Card::COLOR::red;
+    Card::COLOR yellow = Card::COLOR::yellow;
+    Card::COLOR green = Card::COLOR::green;
+    Card::COLOR black = Card::COLOR::black;
+
+           // Act
+    QString blueT = Card::colorEnumToStringTranslated(blue);
+    QString yellowT = Card::colorEnumToStringTranslated(yellow);
+    QString greenT = Card::colorEnumToStringTranslated(green);
+    QString redT = Card::colorEnumToStringTranslated(red);
+    QString blackT = Card::colorEnumToStringTranslated(black);
+
+           // Assert
+    REQUIRE(blueT.toStdString() == "plavu");
+    REQUIRE(yellowT.toStdString() == "žutu");
+    REQUIRE(greenT.toStdString() == "zelenu");
+    REQUIRE(redT.toStdString() == "crvenu");
+    REQUIRE(blackT.toStdString() == "crnu");
+}
