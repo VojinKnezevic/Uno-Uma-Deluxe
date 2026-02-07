@@ -2,11 +2,16 @@
 #define PATHS_H
 
 #include <QString>
+#include <QDir>
 #include <QCoreApplication>
 
 namespace Paths{
 
-inline QString resourceBase() { return QCoreApplication::applicationDirPath() + "/../../resources/"; }
+inline QString resourceBase() {
+    QString deployPath = QCoreApplication::applicationDirPath() + "/../resources/";
+    if (QDir(deployPath).exists()) return deployPath;
+    return QCoreApplication::applicationDirPath() + "/../../resources/";
+}
 inline QString avatars() { return resourceBase() + "avatars/avatar%0.png"; }
 inline QString crown() { return resourceBase() + "avatars/crown.png"; }
 inline QString cardBack() { return resourceBase() + "cards/CardBack.png"; }
