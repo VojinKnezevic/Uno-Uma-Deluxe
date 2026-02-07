@@ -57,8 +57,6 @@ Cilj igre je isti kao i u tradicionalnom UNO-u: prvi igrač koji se otarasi svih
 
 ## Demonstracioni video
 
-![](http://img.youtube.com/vi/Rf6LBPNFMyM/0.jpg)
-
 [![](http://img.youtube.com/vi/Rf6LBPNFMyM/0.jpg)](https://www.youtube.com/watch?v=Rf6LBPNFMyM "Uno Uma Deluxe demonstracioni video")
 
 
