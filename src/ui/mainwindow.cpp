@@ -181,7 +181,8 @@ void MainWindow::createLobbyPressed() {
 
     client->connectToServer("127.0.0.1", PORT);
 
-    connect(client, &GameClient::connected, this, [this, code](){
+    QObject::disconnect(m_pendingConnectedHandler);
+    m_pendingConnectedHandler = connect(client, &GameClient::connected, this, [this, code](){
         Config &conf = Config::getConfig();
         client->joinLobby(conf.mUsername, code);
     }, Qt::SingleShotConnection);
@@ -204,9 +205,15 @@ void MainWindow::joinLobbyPressed() {
         QString username = conf.mUsername;
         quint16 port = 7777;
 
+        if (ip.trimmed().isEmpty() || password.trimmed().isEmpty()) {
+            QMessageBox::warning(this, "Error", "Unesite IP adresu i šifru!");
+            return;
+        }
+
         client->connectToServer(ip, port);
 
-        connect(client, &GameClient::connected, this, [this, username, password]() {
+        QObject::disconnect(m_pendingConnectedHandler);
+        m_pendingConnectedHandler = connect(client, &GameClient::connected, this, [this, username, password]() {
             client->joinLobby(username, password);
         }, Qt::SingleShotConnection);
 

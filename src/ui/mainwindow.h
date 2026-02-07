@@ -43,6 +43,7 @@ private:
 
     bool host = false;
     bool m_ready = false;
+    QMetaObject::Connection m_pendingConnectedHandler;
 
     void switchToLobby();
     void switchToMenu();
