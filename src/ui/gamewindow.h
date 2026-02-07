@@ -1,13 +1,13 @@
 #ifndef GAMEWINDOW_H
 #define GAMEWINDOW_H
 
-#include"../client/hand.h"
-#include"../client/gameclient.h"
-#include"cardrenderer.h"
-#include"../common/pile.h"
-#include"../common/deck.h"
-#include"../common/card.h"
-#include"../common/gamestate.h"
+#include <hand.h>
+#include <gameclient.h>
+#include <cardrenderer.h>
+#include <pile.h>
+#include <deck.h>
+#include <card.h>
+#include <gamestate.h>
 #include <chatbox.h>
 #include <QDialog>
 #include <QMainWindow>

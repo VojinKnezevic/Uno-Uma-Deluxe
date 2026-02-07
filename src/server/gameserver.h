@@ -5,10 +5,10 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QMap>
-#include "../common/chatmessage.h"
-#include "../common/lobbystate.h"
-#include "../common/message.h"
-#include "../common/gamestate.h"
+#include <chatmessage.h>
+#include <lobbystate.h>
+#include <message.h>
+#include <gamestate.h>
 
 class Game;
 

@@ -1,7 +1,7 @@
 #define CATCH_CONFIG_MAIN
 #include <catch2/catch_all.hpp>
 
-#include "../src/common/lobbystate.h"
+#include <lobbystate.h>
 
 TEST_CASE("LobbyState serialize/deserialize with players", "[lobbystate][serialization]") {
     // Arrange

@@ -3,7 +3,7 @@
 
 #include <QObject>
 #include <QVBoxLayout>
-#include "../common/lobbystate.h"
+#include <lobbystate.h>
 
 class Userlist : public QObject
 {

@@ -4,11 +4,11 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QHostAddress>
-#include "../common/chatmessage.h"
-#include "../common/message.h"
-#include "../common/lobbystate.h"
-#include "../common/messagetype.h"
-#include "../common/gamestate.h"
+#include <chatmessage.h>
+#include <message.h>
+#include <lobbystate.h>
+#include <messagetype.h>
+#include <gamestate.h>
 
 class GameClient : public QObject {
     Q_OBJECT

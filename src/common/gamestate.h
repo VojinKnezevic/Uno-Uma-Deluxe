@@ -4,7 +4,7 @@
 #include <QVector>
 #include <QString>
 #include <QByteArray>
-#include "card.h"
+#include <card.h>
 
 struct PlayerGameInfo {
     quint8 id;

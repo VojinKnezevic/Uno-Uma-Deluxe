@@ -1,4 +1,4 @@
-#include "gamestate.h"
+#include <gamestate.h>
 #include <QDataStream>
 #include <QIODevice>
 
