@@ -25,6 +25,7 @@ public:
 
     QString colorEnumToString();
     static COLOR colorStringToEnum(QString &colorName);
+    static QString colorEnumToStringTranslated(COLOR color);
 
     QString typeEnumToString();
     static SPECIAL_CARD typeStringToEnum(QString &specialCardName);

@@ -193,8 +193,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>231</width>
-             <height>440</height>
+             <width>226</width>
+             <height>441</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_7">
@@ -221,7 +221,7 @@
         <item row="8" column="6">
          <widget class="QPushButton" name="pbChatSend">
           <property name="text">
-           <string>Send</string>
+           <string>Pošalji</string>
           </property>
          </widget>
         </item>
@@ -344,7 +344,7 @@
      <x>0</x>
      <y>0</y>
      <width>714</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>

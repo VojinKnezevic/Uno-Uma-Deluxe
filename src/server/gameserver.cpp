@@ -100,7 +100,7 @@ void GameServer::onClientDisconnected()
             delete m_game;
             m_game = nullptr;
         } else {
-            ChatMessage sysMsg("", playerInfo.username + " napustio igru");
+            ChatMessage sysMsg("", playerInfo.username + " je napustio/napustila igru");
             Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
             broadcast(sysMsgMessage);
 
@@ -112,7 +112,7 @@ void GameServer::onClientDisconnected()
         }
     } else {
         broadcastLobbyState();
-        ChatMessage sysMsg("", playerInfo.username + " has left the lobby");
+        ChatMessage sysMsg("", playerInfo.username + " je napustio/napustila igru");
         Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
         broadcast(sysMsgMessage);
     }
@@ -164,7 +164,7 @@ void GameServer::onDataReceived()
                 m_clients[socket].avatar = avatar;
                 broadcastLobbyState();
 
-                ChatMessage sysMsg("", username + " has joined the lobby");
+                ChatMessage sysMsg("", username + " je u lobiju sada");
                 Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
                 broadcast(sysMsgMessage);
             }
@@ -227,7 +227,10 @@ void GameServer::onDataReceived()
 
                 const Player& p = m_game->getPlayer(playerId);
 
-                ChatMessage sysMsg("", p.getUsername() + " has changed the color to " + color);
+                Card::COLOR colorEnum = Card::colorStringToEnum(color);
+                QString colorTranslated = Card::colorEnumToStringTranslated(colorEnum);
+
+                ChatMessage sysMsg("", p.getUsername() + " je promenio/promenila boju u " + colorTranslated);
                 Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
                 broadcast(sysMsgMessage);
             }

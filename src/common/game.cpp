@@ -6,7 +6,6 @@ Game::Game(QObject* parent, GameServer* server)
       m_pile(Pile()), m_playerTurnOrderClockwise(false), m_gameDone(false)
 {
     initializeDeck();
-    // TO-DO? Maybe need to broadcast to server deck initialization here?
 }
 
 Game::~Game() {}
@@ -125,7 +124,6 @@ void Game::specialCardEffects(Card &card) {
         quint8 nextId = getNextPlayerId();
         drawCard(nextId, 4);
     }
-    // FIXME PRETTY SURE THIS DOES NOT WORK AS INTENDED:
     if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
 }
 
@@ -244,7 +242,6 @@ void Game::playCard(quint8 playerId, unsigned cardIndex) {
     Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
 
-    // After wild card, only allow matching chosen color or another wild
     bool isPlayable;
     if (topPileCard.color() == Card::COLOR::black && !m_pile.topColor().isEmpty()) {
         QString effectiveColor = m_pile.topColor();
