@@ -85,16 +85,16 @@ MainWindow::MainWindow(QWidget *parent)
 
             if (result == JoinResult::WrongPassword) {
                 qDebug() << "Wrong password!";
-                QMessageBox::warning(this, "Error", "Wrong password!");
+                QMessageBox::warning(this, "Greška", "Pogrešni kod!");
             } else if (result == JoinResult::LobbyFull) {
                 qDebug() << "Lobby is full!";
-                QMessageBox::warning(this, "Error", "Lobby is full!");
+                QMessageBox::warning(this, "Greška", "Lobi je pun!");
             } else if (result == JoinResult::UsernameTaken) {
                 qDebug() << "Username already taken!";
-                QMessageBox::warning(this, "Error", "Username already taken!");
+                QMessageBox::warning(this, "Greška", "Korisničko ime je već uzeto!");
             } else {
                 qDebug() << "Join failed!";
-                QMessageBox::warning(this, "Error", "Failed to join lobby!");
+                QMessageBox::warning(this, "Greška", "Greška pri ulaženju u lobi!");
             }
         }
     });
@@ -172,7 +172,7 @@ void MainWindow::createLobbyPressed() {
 
     bool started = server->start(PORT, code);
     if(!started){
-        QMessageBox::warning(this, "Error", "Failed to bind port!");
+        QMessageBox::warning(this, "Greška", "Nije uspelo povezivanje porta!");
         return;
     }
 
@@ -206,7 +206,7 @@ void MainWindow::joinLobbyPressed() {
         quint16 port = 7777;
 
         if (ip.trimmed().isEmpty() || password.trimmed().isEmpty()) {
-            QMessageBox::warning(this, "Error", "Unesite IP adresu i šifru!");
+            QMessageBox::warning(this, "Greška", "Unesite IP adresu i šifru!");
             return;
         }
 
@@ -265,7 +265,7 @@ void MainWindow::startGamePressed()
 {
     for (const PlayerInfo& player : client->lobbyState().players){
         if (!player.ready){
-            QMessageBox::warning(this, "Error", "Nisu svi spremni!");
+            QMessageBox::warning(this, "Greška", "Nisu svi spremni!");
             return;
         }
     }
