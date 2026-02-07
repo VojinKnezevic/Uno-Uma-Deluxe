@@ -55,6 +55,11 @@ Cilj igre je isti kao i u tradicionalnom UNO-u: prvi igrač koji se otarasi svih
 - Real-time sinhronizacija stanja igre
 - Optimizovan za glatko iskustvo igranja
 
+## Demonstracioni video
+
+<iframe width="560" height="315" src="https://www.youtube.com/watch?v=Rf6LBPNFMyM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+
 
 ## Instrukcije pokretanja (Linux okruženje)
 
