@@ -40,6 +40,10 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     palette.setBrush(QPalette::Window, bkgnd);
     this->setPalette(palette);
 
+    ui->lbP1Name->setStyleSheet("color:white");
+    ui->lbP2Name->setStyleSheet("color:white");
+    ui->lbP3Name->setStyleSheet("color:white");
+    ui->lbP4Name->setStyleSheet("color:white");
 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
