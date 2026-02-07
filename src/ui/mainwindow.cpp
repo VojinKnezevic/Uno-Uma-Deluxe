@@ -192,30 +192,25 @@ void MainWindow::createLobbyPressed() {
 }
 
 void MainWindow::joinLobbyPressed() {
-    jlw = new JoinLobbyWindow(this);
+    JoinLobbyWindow *jlw = new JoinLobbyWindow(this);
     jlw->setAttribute(Qt::WA_DeleteOnClose);
     jlw->open();
 
-    connect(jlw, &QDialog::accepted, this, &MainWindow::joinedLobby);
-}
+    connect(jlw, &QDialog::accepted, this, [this, jlw]() {
+        Config &conf = Config::getConfig();
+        QString ip = jlw->getIP();
+        QString password = jlw->getPassword();
+        QString username = conf.mUsername;
+        quint16 port = 7777;
 
-void MainWindow::joinedLobby(){
-    Config &conf = Config::getConfig();
-    QString ip = jlw->getIP();
+        client->connectToServer(ip, port);
 
-    QString password = jlw->getPassword();
-    QString username = conf.mUsername;
+        connect(client, &GameClient::connected, this, [this, username, password]() {
+            client->joinLobby(username, password);
+        }, Qt::SingleShotConnection);
 
-    //TODO Add parsing from IP, for now assume ip is without port and we assume default 7777
-    quint16 port = 7777;
-
-    client->connectToServer(ip,port);
-
-    connect(client, &GameClient::connected, this, [this, username, password]() {
-        client->joinLobby(username, password);
-    }, Qt::SingleShotConnection);
-
-    host = false;
+        host = false;
+    });
 }
 
 void MainWindow::settingsPressed() {

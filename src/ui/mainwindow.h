@@ -30,7 +30,6 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
     GameWindow *gw = nullptr;
 
@@ -52,7 +51,6 @@ private slots:
     // Main Menu
     void createLobbyPressed();
     void joinLobbyPressed();
-    void joinedLobby();
     void settingsPressed();
     // Lobby
     void backFromLobbyPressed();

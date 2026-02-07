@@ -349,6 +349,18 @@ void GameServer::broadcastSystemChat(const QString& text)
     broadcast(sysMsgMessage);
 }
 
+void GameServer::sendSystemChatTo(quint8 playerId, const QString& text)
+{
+    ChatMessage sysMsg("", text);
+    Message msg(MessageType::ChatMessage, sysMsg.serialize());
+    for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
+        if (it.value().id == playerId) {
+            sendTo(it.key(), msg);
+            return;
+        }
+    }
+}
+
 void GameServer::broadcastGameEnded(quint8 winnerId)
 {
     QByteArray payload;

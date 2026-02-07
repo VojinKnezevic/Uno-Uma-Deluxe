@@ -21,8 +21,8 @@ GameClient::~GameClient()
 
 void GameClient::connectToServer(const QString& host, quint16 port)
 {
-    if (isConnected()) {
-        return;
+    if (m_socket->state() != QAbstractSocket::UnconnectedState) {
+        m_socket->abort();
     }
 
     m_host = host;
