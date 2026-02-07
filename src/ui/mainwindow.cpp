@@ -24,14 +24,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     client = new GameClient(this);
 
-    connect(client, &GameClient::connected, this, [this]() {
-        qDebug() << "Connected to server!";
-    });
-
-    connect(client, &GameClient::disconnected, this, [this]() {
-        qDebug() << "Disconnected from server!";
-    });
-
     connect(client, &GameClient::chatMessageReceived, this, [this](const QString& sender, const QString& text) {
         if(chatbox){
             if (sender.isEmpty()) {
@@ -43,14 +35,12 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(client, &GameClient::lobbyStateChanged, this, [this](const LobbyState& state){
-        qDebug() << "Lobby state updated. Player count: " << state.players.size();
         if (userlist) {
             userlist->updateFromLobbyState(state);
         }
     });
 
     connect(client, &GameClient::gameStarted, this, [this]() {
-        qDebug() << "Game started signal received!";
         const LobbyState& lobbyState = client->lobbyState();
 
         QVector<QString> playerNames;
@@ -75,25 +65,19 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(client, &GameClient::joinResult, this, [this](JoinResult result) {
-        qDebug() << "Join result:" << static_cast<int>(result);
         if (result == JoinResult::Success) {
-            qDebug() << "Join successful!";
             switchToLobby();
         } else {
             // Disconnect on any failure
             client->disconnectFromServer();
 
             if (result == JoinResult::WrongPassword) {
-                qDebug() << "Wrong password!";
                 QMessageBox::warning(this, "Greška", "Pogrešni kod!");
             } else if (result == JoinResult::LobbyFull) {
-                qDebug() << "Lobby is full!";
                 QMessageBox::warning(this, "Greška", "Lobi je pun!");
             } else if (result == JoinResult::UsernameTaken) {
-                qDebug() << "Username already taken!";
                 QMessageBox::warning(this, "Greška", "Korisničko ime je već uzeto!");
             } else {
-                qDebug() << "Join failed!";
                 QMessageBox::warning(this, "Greška", "Greška pri ulaženju u lobi!");
             }
         }

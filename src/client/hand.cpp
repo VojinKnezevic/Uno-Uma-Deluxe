@@ -1,5 +1,4 @@
 #include <hand.h>
-#include <QDebug>
 
 Hand::Hand(QObject *parent)
     : QGraphicsScene(parent)
@@ -83,15 +82,12 @@ void Hand::clearCards() {
 }
 
 void Hand::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    //qDebug() << "Card click coordinates: " << event->scenePos();
-
     if (event->isAccepted()) { return; }
 
     QGraphicsItem *cardGraphicsItem = itemAt(event->scenePos(), QTransform());
     CardRenderer *card = dynamic_cast<CardRenderer*>(cardGraphicsItem);
 
     if (card != nullptr && card->getVisibility() == true) {
-        //qDebug() << "emit";
         event->accept();
         emit selectCard(card);
     }

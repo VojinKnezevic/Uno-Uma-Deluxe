@@ -7,7 +7,6 @@
 #include <uiutils.h>
 #include <config.h>
 #include <QMessageBox>
-#include <QDebug>
 #include <QCloseEvent>
 #include <QResizeEvent>
 #include <QGridLayout>
