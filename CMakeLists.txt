@@ -59,6 +59,8 @@ include_directories(
     src/ui
 )
 
+set(APP_RESOURCES resources/resources.qrc)
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(uno-uma-deluxe
         MANUAL_FINALIZATION
@@ -66,6 +68,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${COMMON_SOURCES}
         ${SERVER_SOURCES}
         ${CLIENT_SOURCES}
+        ${APP_RESOURCES}
     )
 else()
     if(ANDROID)
@@ -74,6 +77,7 @@ else()
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
             ${CLIENT_SOURCES}
+            ${APP_RESOURCES}
         )
     else()
         add_executable(uno-uma-deluxe
@@ -81,6 +85,7 @@ else()
             ${COMMON_SOURCES}
             ${SERVER_SOURCES}
             ${CLIENT_SOURCES}
+            ${APP_RESOURCES}
         )
     endif()
 endif()
@@ -89,6 +94,23 @@ target_link_libraries(uno-uma-deluxe PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Network
 )
+
+if(WIN32)
+    set(ICON_PATH "${CMAKE_CURRENT_SOURCE_DIR}/resources/misc/icon.ico")
+    configure_file(
+        ${CMAKE_CURRENT_SOURCE_DIR}/resources/misc/app_icon.rc.in
+        ${CMAKE_CURRENT_BINARY_DIR}/app_icon.rc
+        @ONLY
+    )
+    add_library(app_icon_rc OBJECT ${CMAKE_CURRENT_BINARY_DIR}/app_icon.rc)
+    set_target_properties(app_icon_rc PROPERTIES
+        AUTOMOC OFF
+        AUTOUIC OFF
+        AUTORCC OFF
+        INCLUDE_DIRECTORIES ""
+    )
+    target_link_libraries(uno-uma-deluxe PRIVATE app_icon_rc)
+endif()
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.uno-uma-deluxe)
