@@ -154,7 +154,6 @@ void GameWindow::colorSelected(const QString &color){
 
 void GameWindow::pileInitialization(QString color, QString cardType, int value){
     Card* card = nullptr;
-    //TODO: CHECK IF THIS WORKS ^^
     Card* newCard = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType), value);
     CardRenderer* cardRend = new CardRenderer(newCard);
     changePileIcon(cardRend);
@@ -179,7 +178,6 @@ void GameWindow::setMainPlayerIndex(int index){
     mainPlayerIndex = index;
 }
 void GameWindow::mapPlayersToUI(){
-    //TO DO: MAP AVATARS ASWELL
     int n = playerNamesVec.size();
     int k = 0;
     for (int j = 0, i = 0; i < n; i++, j++){
@@ -205,7 +203,6 @@ void GameWindow::mapPlayersToUI(){
 
         connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
         connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
-        // FIXME: connectovati samo za mainPlayera
         connect(hand,&Hand::selectCard,this,&GameWindow::selectedCard);
 
         if(n==2){
@@ -245,7 +242,6 @@ void GameWindow::newTurn(int currIndex){
 void GameWindow::addCard(int playerIndex, QString cardType, QString color, int value){
     Card* card = nullptr;
 
-    //TODO Check if this works
     card = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType),value);
 
     CardRenderer* cardRend = new CardRenderer(card);
