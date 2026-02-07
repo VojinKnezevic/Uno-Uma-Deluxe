@@ -304,8 +304,6 @@ void Game::selectColor(quint8 playerId, const QString &color)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!checkPlayerId(playerId)) { return; }
 
-    if (m_deck.isEmpty()) { refillDeck(); }
-
     Player* player = nullptr;
     for (auto& p : m_players) {
         if (p.getPlayerId() == playerId) {
@@ -316,6 +314,8 @@ void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!player) return;
 
     for (; numOfCards > 0; numOfCards--) {
+        if (m_deck.isEmpty()) { refillDeck(); }
+        if (m_deck.isEmpty()) { break; }
         Card topCard = m_deck.takeTopCard();
         player->takeCard(topCard);
     }
@@ -331,6 +331,7 @@ void Game::refillDeck() {
     }
     m_pile.addCard(topCard);
     m_deck.shuffle();
+    m_server->broadcastSystemChat("Špil je promešan.");
 }
 
 void Game::initializeDeck() {
