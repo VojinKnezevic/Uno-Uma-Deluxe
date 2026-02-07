@@ -211,6 +211,23 @@ target_link_libraries(test_game PRIVATE
     Catch2::Catch2WithMain
 )
 
+# Card tests
+add_executable(test_card
+    test_card.cpp
+    ../src/common/card.cpp
+    ../src/common/card.h
+)
+target_include_directories(test_card PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/common
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(test_card PRIVATE
+    Qt${QT_VERSION_MAJOR}::Test
+    Qt${QT_VERSION_MAJOR}::Core
+    Catch2::Catch2WithMain
+)
+
 
 enable_testing()
 add_test(NAME test_gameclient COMMAND test_gameclient)
@@ -220,3 +237,4 @@ add_test(NAME test_lobbystate COMMAND test_lobbystate)
 add_test(NAME test_gamestate COMMAND test_gamestate)
 add_test(NAME test_setofcards COMMAND test_setofcards)
 add_test(NAME test_game COMMAND test_game)
+add_test(NAME test_card COMMAND test_card)
