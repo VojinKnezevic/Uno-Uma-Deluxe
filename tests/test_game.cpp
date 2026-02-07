@@ -15,11 +15,12 @@ TEST_CASE("Game checks for existing player IDs", "[game][checkPlayerId]") {
     lobbystate.players.append(PlayerInfo(2, "Dusan"));
     lobbystate.players.append(PlayerInfo(3, "Zarko"));
     lobbystate.players.append(PlayerInfo(4, "Veljko"));
+    game.addPlayer(lobbystate);
+    game.start();
 
     // Assert
 
     SECTION("Game finds existing player IDs") {
-        game.addPlayer(lobbystate);
         for (int i = 1; i <= 4; i++)
             REQUIRE(game.checkPlayerId(i));
     }
@@ -41,6 +42,7 @@ TEST_CASE("Game cycles through players in correct order", "[game][getNextPlayerI
     lobbystate.players.append(PlayerInfo(3, "Zarko"));
     lobbystate.players.append(PlayerInfo(4, "Veljko"));
     game.addPlayer(lobbystate);
+    game.start();
 
     // Act
     QVector<quint8> ids;
@@ -60,16 +62,62 @@ TEST_CASE("Game cycles through players in correct order", "[game][getNextPlayerI
 
     // Assert
     SECTION("Game cycles counter clockwise through players") {
-        REQUIRE(ids[0] == 1);
-        REQUIRE(ids[1] == 4);
-        REQUIRE(ids[2] == 3);
-        REQUIRE(ids[3] == 2);
+        REQUIRE(ids[0] == 4);
+        REQUIRE(ids[1] == 3);
+        REQUIRE(ids[2] == 2);
+        REQUIRE(ids[3] == 1);
     }
 
     SECTION("Game cycles clockwise through players") {
-        REQUIRE(ids_reverse[0] == 3);
-        REQUIRE(ids_reverse[1] == 4);
-        REQUIRE(ids_reverse[2] == 1);
-        REQUIRE(ids_reverse[3] == 2);
+        REQUIRE(ids_reverse[0] == 2);
+        REQUIRE(ids_reverse[1] == 3);
+        REQUIRE(ids_reverse[2] == 4);
+        REQUIRE(ids_reverse[3] == 1);
+    }
+}
+
+TEST_CASE("Game special card effects work", "[game][specialCardEffects]") {
+    // Arrange
+    GameServer server;
+    Game game(&server, &server);
+
+    LobbyState lobbystate;
+    lobbystate.players.append(PlayerInfo(1, "Pera"));
+    lobbystate.players.append(PlayerInfo(2, "Dusan"));
+    lobbystate.players.append(PlayerInfo(3, "Zarko"));
+    lobbystate.players.append(PlayerInfo(4, "Veljko"));
+    game.addPlayer(lobbystate);
+    game.start();
+
+    Card not_special(Card::COLOR::black, Card::SPECIAL_CARD::not_special);
+    Card reverse(Card::COLOR::black, Card::SPECIAL_CARD::reverse);
+    Card skip(Card::COLOR::black, Card::SPECIAL_CARD::skip);
+
+
+    // Act
+    quint8 next_normal = game.getNextPlayerId();
+
+    game.specialCardEffects(not_special);
+    quint8 next_not_special = game.getNextPlayerId();
+
+    game.specialCardEffects(reverse);
+    quint8 next_reverse = game.getNextPlayerId();
+
+    game.specialCardEffects(skip);
+    quint8 next_skip = game.getNextPlayerId();
+
+    // Assert
+
+    SECTION("Next player before any cards are played") {
+        REQUIRE(next_normal == 4);
+    }
+    SECTION("Next player after a regular card is played") {
+        REQUIRE(next_not_special == 4);
+    }
+    SECTION("Next player after a reverse card is played") {
+        REQUIRE(next_reverse == 2);
+    }
+    SECTION("Next player after a skip card is played") {
+        REQUIRE(next_skip == 3);
     }
 }
