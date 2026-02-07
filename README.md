@@ -60,6 +60,13 @@ Cilj igre je isti kao i u tradicionalnom UNO-u: prvi igrač koji se otarasi svih
 [![](http://img.youtube.com/vi/Rf6LBPNFMyM/0.jpg)](https://www.youtube.com/watch?v=Rf6LBPNFMyM "Uno Uma Deluxe demonstracioni video")
 
 
+## Instrukcije pokretanja (QtCreator okruženje)
+
+1. Klonirati projekat sa gitlab stranice
+2. Otvoriti QtCreator
+3. U gornjem padajućem meniju odabrati File > Open File or Project ili kliknuti na isto dugme na početnoj strani
+4. Naći CMakeLists.txt u direktorijumu gde je kloniran projekat
+5. Odabrati u gornjem padajućem meniju Build > Build Project "uno-uma-deluxe" ili pritisnuti Ctrl+B na tastaturi
 
 ## Instrukcije pokretanja (Linux okruženje)
 
