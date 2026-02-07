@@ -1,13 +1,13 @@
 #ifndef GAMEWINDOW_H
 #define GAMEWINDOW_H
 
-#include"../client/hand.h"
-#include"../client/gameclient.h"
-#include"cardrenderer.h"
-#include"../common/pile.h"
-#include"../common/deck.h"
-#include"../common/card.h"
-#include"../common/gamestate.h"
+#include <hand.h>
+#include <gameclient.h>
+#include <cardrenderer.h>
+#include <pile.h>
+#include <deck.h>
+#include <card.h>
+#include <gamestate.h>
 #include <chatbox.h>
 #include <QDialog>
 #include <QMainWindow>
@@ -39,6 +39,7 @@ private:
 
     GameClient* m_client;
     Chatbox* chatbox = nullptr;
+    QWidget* m_contentWidget = nullptr;
     bool m_isHost;
     bool m_gameEndedByServer = false;
     QMap<QString, int> m_usernameToUISlot;
@@ -54,8 +55,10 @@ private:
     QVector<QGraphicsView*> playerViews;
     QVector<QGraphicsScene*> players;
     void setUpUIPointers();
+    void updateBackground();
 protected:
     void closeEvent(QCloseEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
 public slots:
     void colorSelected(const QString &color);

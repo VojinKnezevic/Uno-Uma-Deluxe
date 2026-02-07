@@ -1,7 +1,7 @@
-#include "colordialog.h"
-#include "ui_colordialog.h"
-#include "../common/card.h"
-#include "gamewindow.h"
+#include <colordialog.h>
+#include <ui_colordialog.h>
+#include <card.h>
+#include <gamewindow.h>
 #include <QLabel>
 #include <QComboBox>
 #include <QPushButton>

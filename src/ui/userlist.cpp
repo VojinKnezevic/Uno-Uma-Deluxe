@@ -1,6 +1,6 @@
-#include "userlist.h"
-#include "uiutils.h"
-#include "../client/config.h"
+#include <userlist.h>
+#include <uiutils.h>
+#include <config.h>
 #include <Paths.h>
 
 #include <QPixmap>
@@ -34,7 +34,7 @@ void Userlist::addUser(int avatar, QString username, bool host, bool ready)
     userLayout->addWidget(usernameLabel);
 
     if (ready) {
-        auto readyLabel = new QLabel(" [Ready]");
+        auto readyLabel = new QLabel(" [Spreman]");
         readyLabel->setStyleSheet("QLabel { color: green; font-weight: bold; }");
         userLayout->addWidget(readyLabel);
     }

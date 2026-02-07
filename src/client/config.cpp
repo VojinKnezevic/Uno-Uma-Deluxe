@@ -1,4 +1,4 @@
-#include "config.h"
+#include <config.h>
 #include <Paths.h>
 
 #include <QFile>

@@ -5,10 +5,10 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QMap>
-#include "../common/chatmessage.h"
-#include "../common/lobbystate.h"
-#include "../common/message.h"
-#include "../common/gamestate.h"
+#include <chatmessage.h>
+#include <lobbystate.h>
+#include <message.h>
+#include <gamestate.h>
 
 class Game;
 
@@ -34,6 +34,7 @@ public:
     void broadcastGameStarted();
     void broadcastGameEnded(quint8 winnerId);
     void broadcastSystemChat(const QString& text);
+    void sendSystemChatTo(quint8 playerId, const QString& text);
 
 signals:
     void playerJoined(const QString& username);

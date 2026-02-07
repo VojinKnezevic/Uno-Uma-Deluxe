@@ -54,6 +54,23 @@ QString Card::colorEnumToString() {
     }
 }
 
+QString Card::colorEnumToStringTranslated(COLOR color) {
+    switch(color) {
+    case COLOR::blue:
+        return "plavu";
+    case COLOR::red:
+        return "crvenu";
+    case COLOR::green:
+        return "zelenu";
+    case COLOR::yellow:
+        return "žutu";
+    case COLOR::black:
+        return "crnu";
+    default:
+        throw std::invalid_argument("Unknown color");
+    }
+}
+
 Card::COLOR Card::colorStringToEnum(QString &colorName) {
     if (colorName == "Blue") { return Card::COLOR::blue; }
     if (colorName == "Red") { return Card::COLOR::red; }

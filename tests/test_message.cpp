@@ -1,8 +1,8 @@
 #define CATCH_CONFIG_MAIN
 #include <catch2/catch_all.hpp>
 
-#include "../src/common/message.h"
-#include "../src/common/messagetype.h"
+#include <message.h>
+#include <messagetype.h>
 
 TEST_CASE("Message serialize/deserialize round-trip", "[message][serialization]") {
     // Arrange

@@ -5,7 +5,7 @@
 #include <QDataStream>
 #include <QMetaType>
 
-#include "messagetype.h"
+#include <messagetype.h>
 
 class Message {
 public:

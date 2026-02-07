@@ -6,7 +6,6 @@ Game::Game(QObject* parent, GameServer* server)
       m_pile(Pile()), m_playerTurnOrderClockwise(false), m_gameDone(false)
 {
     initializeDeck();
-    // TO-DO? Maybe need to broadcast to server deck initialization here?
 }
 
 Game::~Game() {}
@@ -125,7 +124,6 @@ void Game::specialCardEffects(Card &card) {
         quint8 nextId = getNextPlayerId();
         drawCard(nextId, 4);
     }
-    // FIXME PRETTY SURE THIS DOES NOT WORK AS INTENDED:
     if (card.type() == Card::SPECIAL_CARD::skip) { skipPlayer(); }
 }
 
@@ -193,10 +191,33 @@ void Game::playerUno() {
 void Game::callUno(quint8 playerId) {
     for (auto& player : m_players) {
         if (player.getPlayerId() == playerId && player.getNumOfCards() == 1) {
+            if (player.unoPressed()) {
+                if (m_server) m_server->sendSystemChatTo(playerId, "Već si kliknuo UNO!");
+                return;
+            }
+            if (!player.oneCardTimer().isValid() || player.oneCardTimer().elapsed() > UNO_TIMEOUT_MS) {
+                if (m_server) m_server->sendSystemChatTo(playerId, "Vreme je isteklo!");
+                return;
+            }
             player.setUnoPressed(true);
-            break;
+            if (m_server) {
+                m_server->broadcastSystemChat(player.getUsername() + " je rekao UNO!");
+            }
+            playerUno();
+            return;
         }
     }
+
+    for (const auto& player : m_players) {
+        if (player.getNumOfCards() == 1) {
+            if (player.unoPressed()) {
+                if (m_server) m_server->sendSystemChatTo(playerId, player.getUsername() + " je već rekao UNO!");
+            }
+            playerUno();
+            return;
+        }
+    }
+    if (m_server) m_server->sendSystemChatTo(playerId, "Niko nema jednu kartu.");
     playerUno();
 }
 
@@ -221,7 +242,6 @@ void Game::playCard(quint8 playerId, unsigned cardIndex) {
     Card potentialPlayCard = player->getCard(cardIndex);
     Card topPileCard = m_pile.topCard();
 
-    // After wild card, only allow matching chosen color or another wild
     bool isPlayable;
     if (topPileCard.color() == Card::COLOR::black && !m_pile.topColor().isEmpty()) {
         QString effectiveColor = m_pile.topColor();
@@ -281,8 +301,6 @@ void Game::selectColor(quint8 playerId, const QString &color)
 void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!checkPlayerId(playerId)) { return; }
 
-    if (m_deck.isEmpty()) { refillDeck(); }
-
     Player* player = nullptr;
     for (auto& p : m_players) {
         if (p.getPlayerId() == playerId) {
@@ -293,6 +311,8 @@ void Game::drawCard(quint8 playerId, unsigned numOfCards) {
     if (!player) return;
 
     for (; numOfCards > 0; numOfCards--) {
+        if (m_deck.isEmpty()) { refillDeck(); }
+        if (m_deck.isEmpty()) { break; }
         Card topCard = m_deck.takeTopCard();
         player->takeCard(topCard);
     }
@@ -308,6 +328,7 @@ void Game::refillDeck() {
     }
     m_pile.addCard(topCard);
     m_deck.shuffle();
+    m_server->broadcastSystemChat("Špil je promešan.");
 }
 
 void Game::initializeDeck() {

@@ -1,4 +1,4 @@
-#include "uiutils.h"
+#include <uiutils.h>
 #include <Paths.h>
 
 #include <QWidget>

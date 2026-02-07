@@ -1,5 +1,5 @@
-#include "chatbox.h"
-#include "uiutils.h"
+#include <chatbox.h>
+#include <uiutils.h>
 #include <config.h>
 
 #include <QLabel>

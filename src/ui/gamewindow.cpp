@@ -1,6 +1,6 @@
-#include "gamewindow.h"
-#include "ui_gamewindow.h"
-#include "colordialog.h"
+#include <gamewindow.h>
+#include <ui_gamewindow.h>
+#include <colordialog.h>
 #include <hand.h>
 #include <game.h>
 #include <Paths.h>
@@ -10,6 +10,8 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <QCloseEvent>
+#include <QResizeEvent>
+#include <QGridLayout>
 #include <QSet>
 #include <cardrenderer.h>
 GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars, int mainIndex, GameClient* client, bool isHost, QWidget *parent)
@@ -22,18 +24,34 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
     , mainPlayerIndex(mainIndex)
 {
     ui->setupUi(this);
+    setWindowTitle("Uno Uma Deluxe");
+
+    m_contentWidget = new QWidget();
+    m_contentWidget->setFixedSize(1400, 800);
+
+    const auto children = ui->centralWidget->children();
+    for (QObject* child : children) {
+        if (QWidget* w = qobject_cast<QWidget*>(child)) {
+            w->setParent(m_contentWidget);
+        }
+    }
+
+    QGridLayout* centerLayout = new QGridLayout(ui->centralWidget);
+    centerLayout->setContentsMargins(0, 0, 0, 0);
+    centerLayout->addWidget(m_contentWidget, 0, 0, Qt::AlignCenter);
+
     setUpUIPointers();
     mapPlayersToUI();
     QPixmap cardBack(Paths::cardBack());
     QIcon deckIcon(cardBack);
     ui->pbDeck->setIcon(deckIcon);
     ui->pbDeck->setIconSize(ui->pbDeck->size());
-    QPixmap bkgnd(Paths::gameBackground());
-    bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
-    QPalette palette;
-    palette.setBrush(QPalette::Window, bkgnd);
-    this->setPalette(palette);
+    updateBackground();
 
+    ui->lbP1Name->setStyleSheet("color:white");
+    ui->lbP2Name->setStyleSheet("color:white");
+    ui->lbP3Name->setStyleSheet("color:white");
+    ui->lbP4Name->setStyleSheet("color:white");
 
     connect(ui->pbChatSend, &QPushButton::clicked, this, &GameWindow::chatSendPressed);
     connect(ui->leChatInput, &ChatInput::enterPressed, this, &GameWindow::chatSendPressed);
@@ -66,6 +84,19 @@ GameWindow::GameWindow(QVector<QString> playerNames, QVector<int> playerAvatars,
         ui->pbDeck->setDisabled(true);
         ui->lbHighlight->hide();
     }
+}
+
+void GameWindow::updateBackground() {
+    QPixmap bkgnd(Paths::gameBackground());
+    bkgnd = bkgnd.scaled(this->size(), Qt::IgnoreAspectRatio);
+    QPalette palette;
+    palette.setBrush(QPalette::Window, bkgnd);
+    this->setPalette(palette);
+}
+
+void GameWindow::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    updateBackground();
 }
 
 GameWindow::~GameWindow()
@@ -123,7 +154,6 @@ void GameWindow::colorSelected(const QString &color){
 
 void GameWindow::pileInitialization(QString color, QString cardType, int value){
     Card* card = nullptr;
-    //TODO: CHECK IF THIS WORKS ^^
     Card* newCard = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType), value);
     CardRenderer* cardRend = new CardRenderer(newCard);
     changePileIcon(cardRend);
@@ -148,7 +178,6 @@ void GameWindow::setMainPlayerIndex(int index){
     mainPlayerIndex = index;
 }
 void GameWindow::mapPlayersToUI(){
-    //TO DO: MAP AVATARS ASWELL
     int n = playerNamesVec.size();
     int k = 0;
     for (int j = 0, i = 0; i < n; i++, j++){
@@ -174,7 +203,6 @@ void GameWindow::mapPlayersToUI(){
 
         connect(this,&GameWindow::addCardSignal,hand,&Hand::addCard);
         connect(this,&GameWindow::removeCardSignal,hand,&Hand::removeCard);
-        // FIXME: connectovati samo za mainPlayera
         connect(hand,&Hand::selectCard,this,&GameWindow::selectedCard);
 
         if(n==2){
@@ -214,7 +242,6 @@ void GameWindow::newTurn(int currIndex){
 void GameWindow::addCard(int playerIndex, QString cardType, QString color, int value){
     Card* card = nullptr;
 
-    //TODO Check if this works
     card = new Card(Card::colorStringToEnum(color),Card::typeStringToEnum(cardType),value);
 
     CardRenderer* cardRend = new CardRenderer(card);
