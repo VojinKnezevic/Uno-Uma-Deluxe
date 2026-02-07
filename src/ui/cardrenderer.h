@@ -3,7 +3,6 @@
 
 #include <card.h>
 #include <QPainter>
-#include <QRect>
 #include <QGraphicsItem>
 #include <QPixmap>
 #include <QGraphicsObject>
@@ -15,19 +14,20 @@ public:
     CardRenderer(Card *card);
     ~CardRenderer();
 
-    QRect getBoundRectangle();
-    void render(QPainter *painter, QRect rectangle);
+    QRectF boundingRect() const override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget = nullptr) override;
 
     void setVisibility(bool visibility);
-    bool getVisibility();
+    bool getVisibility() const;
 
     void setCardHeight(int height);
     void setCardWidth(int width);
-    int getCardHeight();
-    int getCardWidth();
-    Card getCard();
+    int getCardHeight()const;
+    int getCardWidth()const;
+    Card getCard() const;
+    void updateGeometry();
 
-    QString getImage(Card* card);
+    static QString getImage(Card* card);
 
 signals:
     void selectCard(CardRenderer *card);

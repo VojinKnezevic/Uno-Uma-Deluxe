@@ -4,10 +4,11 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QHostAddress>
-#include "../common/chatmessage.h"
-#include "../common/message.h"
-#include "../common/lobbystate.h"
-#include "../common/messagetype.h"
+#include <chatmessage.h>
+#include <message.h>
+#include <lobbystate.h>
+#include <messagetype.h>
+#include <gamestate.h>
 
 class GameClient : public QObject {
     Q_OBJECT
@@ -30,6 +31,12 @@ public:
     void setReady(bool ready);
     void sendChatMessage(const QString& text);
 
+    void playCard(unsigned cardIndex);
+    void selectColor(const QString& color);
+    void drawCard();
+    void callUno();
+    void leaveGame();
+
     const LobbyState& lobbyState() const;
 
 signals:
@@ -40,6 +47,9 @@ signals:
     void lobbyStateChanged(const LobbyState& state);
     void chatMessageReceived(const QString& sender, const QString& text);
     void joinResult(JoinResult result);
+    void gameStateChanged(const GameState& state);
+    void gameStarted();
+    void gameEnded(quint8 winnerId);
 
 private slots:
     void onConnected();

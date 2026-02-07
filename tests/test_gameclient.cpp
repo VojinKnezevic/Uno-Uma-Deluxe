@@ -1,13 +1,13 @@
 #define CATCH_CONFIG_MAIN
-#include "catch.hpp"
+#include <catch2/catch_all.hpp>
 
 #include <QCoreApplication>
 #include <QTcpServer>
 #include <QSignalSpy>
 #include <QTest>
-#include "../src/client/gameclient.h"
-#include "../src/common/chatmessage.h"
-#include "../src/common/message.h"
+#include <gameclient.h>
+#include <chatmessage.h>
+#include <message.h>
 
 TEST_CASE("GameClient connection to server", "[gameclient][connection]") {
     // Arrange

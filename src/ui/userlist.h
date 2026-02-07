@@ -3,19 +3,20 @@
 
 #include <QObject>
 #include <QVBoxLayout>
+#include <lobbystate.h>
 
 class Userlist : public QObject
 {
     Q_OBJECT
 public:
     explicit Userlist(QVBoxLayout* ulayout, QObject *parent = nullptr);
+    void updateFromLobbyState(const LobbyState& state);
 
 private:
-    // qvector of playerinfo or pointer to lobbystate or smth like that
     QVBoxLayout* ulayout;
 
     void clearUsers();
-    void addUser(int avatar, QString username, bool host);
+    void addUser(int avatar, QString username, bool host, bool ready);
 signals:
 };
 

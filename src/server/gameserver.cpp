@@ -1,11 +1,14 @@
-#include "gameserver.h"
-#include "../common/message.h"
-#include "../common/messagetype.h"
+#include <gameserver.h>
+#include <message.h>
+#include <messagetype.h>
+#include <game.h>
 
 GameServer::GameServer(QObject* parent)
     : QObject(parent)
     , m_server(new QTcpServer(this))
     , m_nextPlayerId(1)
+    , m_game(nullptr)
+    , m_hostSocket(nullptr)
 {
     connect(m_server, &QTcpServer::newConnection, this, &GameServer::onNewConnection);
 }
@@ -45,6 +48,7 @@ void GameServer::stop()
     m_clients.clear();
     m_buffers.clear();
     m_nextPlayerId = 1;
+    m_hostSocket = nullptr;
 
     m_server->close();
     emit serverStopped();
@@ -65,7 +69,7 @@ void GameServer::onNewConnection()
     while (m_server->hasPendingConnections()) {
         QTcpSocket* socket = m_server->nextPendingConnection();
 
-        PlayerInfo playerInfo(m_nextPlayerId++, QString("Player%1").arg(m_nextPlayerId - 1));
+        PlayerInfo playerInfo(m_nextPlayerId++, QString("Player%1").arg(m_nextPlayerId - 1), false, 0);
         m_clients.insert(socket, playerInfo);
         m_buffers.insert(socket, QByteArray());
 
@@ -80,19 +84,40 @@ void GameServer::onNewConnection()
 void GameServer::onClientDisconnected()
 {
     QTcpSocket* socket = qobject_cast<QTcpSocket*>(sender());
-    if (!socket || !m_clients.contains(socket)) {
-        return;
-    }
+    if (!socket || !m_clients.contains(socket)) return;
 
     PlayerInfo playerInfo = m_clients.value(socket);
-    emit playerLeft(playerInfo.username);
+    bool isHost = (socket == m_hostSocket);
 
+    emit playerLeft(playerInfo.username);
     m_clients.remove(socket);
     m_buffers.remove(socket);
-
     socket->deleteLater();
 
-    broadcastLobbyState();
+    if (m_game) {
+        if (isHost) {
+            broadcastGameEnded(0);
+            delete m_game;
+            m_game = nullptr;
+        } else {
+            ChatMessage sysMsg("", playerInfo.username + " je napustio/napustila igru");
+            Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+            broadcast(sysMsgMessage);
+
+            bool gameEnded = m_game->removePlayer(playerInfo.id);
+            if (gameEnded) {
+                delete m_game;
+                m_game = nullptr;
+            }
+        }
+    } else {
+        broadcastLobbyState();
+        ChatMessage sysMsg("", playerInfo.username + " je napustio/napustila igru");
+        Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+        broadcast(sysMsgMessage);
+    }
+
+    if (isHost) m_hostSocket = nullptr;
 }
 
 void GameServer::onDataReceived()
@@ -116,7 +141,8 @@ void GameServer::onDataReceived()
             QDataStream stream(message.payload());
             stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
             QString username, password;
-            stream >> username >> password;
+            int avatar = 0;
+            stream >> username >> password >> avatar;
 
             JoinResult result = JoinResult::Success;
             if(!m_password.isEmpty() && password != m_password){
@@ -132,8 +158,15 @@ void GameServer::onDataReceived()
             sendTo(socket, response);
 
             if(result == JoinResult::Success){
+                if (!m_hostSocket)
+                    m_hostSocket = socket;
                 m_clients[socket].username = username;
+                m_clients[socket].avatar = avatar;
                 broadcastLobbyState();
+
+                ChatMessage sysMsg("", username + " je u lobiju sada");
+                Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+                broadcast(sysMsgMessage);
             }
         }
         else if (message.type() == MessageType::ChatMessage) {
@@ -147,6 +180,76 @@ void GameServer::onDataReceived()
             broadcast(newMessage);
 
             emit chatMessageReceived(sender, chatMsg.text);
+        }
+        else if (message.type() == MessageType::ReadyToggle) {
+            QDataStream stream(message.payload());
+            stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+            bool ready;
+            stream >> ready;
+
+            m_clients[socket].ready = ready;
+            broadcastLobbyState();
+
+            QString username = m_clients[socket].username;
+            if (ready) {
+                broadcastSystemChat(username + " je spreman");
+            } else {
+                broadcastSystemChat(username + " nije spreman");
+            }
+        }
+        else if (message.type() == MessageType::StartGame) {
+            if (!m_game) {
+                m_game = new Game(this, this);
+                m_game->addPlayer(m_lobbyState);
+                m_game->start();
+            }
+        }
+        else if (message.type() == MessageType::PlayCard) {
+            if (m_game) {
+                QDataStream stream(message.payload());
+                stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+                quint32 cardIndex;
+                stream >> cardIndex;
+
+                quint8 playerId = m_clients[socket].id;
+                m_game->playCard(playerId, cardIndex);
+            }
+        }
+        else if (message.type() == MessageType::SelectColor) {
+            if (m_game) {
+                QDataStream stream(message.payload());
+                stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+                QString color;
+                stream >> color;
+
+                quint8 playerId = m_clients[socket].id;
+                m_game->selectColor(playerId, color);
+
+                const Player& p = m_game->getPlayer(playerId);
+
+                Card::COLOR colorEnum = Card::colorStringToEnum(color);
+                QString colorTranslated = Card::colorEnumToStringTranslated(colorEnum);
+
+                ChatMessage sysMsg("", p.getUsername() + " je promenio/promenila boju u " + colorTranslated);
+                Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+                broadcast(sysMsgMessage);
+            }
+        }
+        else if (message.type() == MessageType::DrawCard) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->drawCard(playerId, 1);
+                m_game->endTurn();
+            }
+        }
+        else if (message.type() == MessageType::CallUno) {
+            if (m_game) {
+                quint8 playerId = m_clients[socket].id;
+                m_game->callUno(playerId);
+            }
+        }
+        else if (message.type() == MessageType::LeaveGame) {
+            socket->disconnectFromHost();
         }
     }
 }
@@ -190,5 +293,84 @@ void GameServer::broadcastLobbyState()
 
     QByteArray payload = m_lobbyState.serialize();
     Message message(MessageType::LobbyStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::setGame(Game* game)
+{
+    m_game = game;
+}
+
+void GameServer::broadcastGameState(const GameState& state)
+{
+    QByteArray payload = state.serialize();
+    Message message(MessageType::GameStateUpdate, payload);
+    broadcast(message);
+}
+
+void GameServer::broadcastPersonalizedGameState(const GameState& fullState)
+{
+    for (QTcpSocket* socket : m_clients.keys()) {
+        quint8 recipientId = m_clients[socket].id;
+
+        GameState personalState;
+        personalState.topCard = fullState.topCard;
+        personalState.topColor = fullState.topColor;
+        personalState.currentPlayerId = fullState.currentPlayerId;
+        personalState.gameOver = fullState.gameOver;
+        personalState.winnerId = fullState.winnerId;
+
+        for (const PlayerGameInfo& player : fullState.players) {
+            PlayerGameInfo personalPlayer;
+            personalPlayer.id = player.id;
+            personalPlayer.username = player.username;
+            personalPlayer.numCards = player.numCards;
+
+            if (player.id == recipientId) {
+                personalPlayer.hand = player.hand;
+            }
+
+            personalState.players.append(personalPlayer);
+        }
+
+        QByteArray payload = personalState.serialize();
+        Message message(MessageType::GameStateUpdate, payload);
+        sendTo(socket, message);
+    }
+}
+
+void GameServer::broadcastGameStarted()
+{
+    Message message(MessageType::GameStarted);
+    broadcast(message);
+}
+
+void GameServer::broadcastSystemChat(const QString& text)
+{
+    ChatMessage sysMsg("", text);
+    Message sysMsgMessage(MessageType::ChatMessage, sysMsg.serialize());
+    broadcast(sysMsgMessage);
+}
+
+void GameServer::sendSystemChatTo(quint8 playerId, const QString& text)
+{
+    ChatMessage sysMsg("", text);
+    Message msg(MessageType::ChatMessage, sysMsg.serialize());
+    for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
+        if (it.value().id == playerId) {
+            sendTo(it.key(), msg);
+            return;
+        }
+    }
+}
+
+void GameServer::broadcastGameEnded(quint8 winnerId)
+{
+    QByteArray payload;
+    QDataStream stream(&payload, QIODevice::WriteOnly);
+    stream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    stream << winnerId;
+
+    Message message(MessageType::GameEnded, payload);
     broadcast(message);
 }

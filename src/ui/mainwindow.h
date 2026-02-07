@@ -1,10 +1,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "joinlobbywindow.h"
-#include "settingswindow.h"
-#include "userlist.h"
-#include "chatbox.h"
+#include <joinlobbywindow.h>
+#include <settingswindow.h>
+#include <userlist.h>
+#include <chatbox.h>
 #include <gamewindow.h>
 #include <gameclient.h>
 #include <gameserver.h>
@@ -30,7 +30,6 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    JoinLobbyWindow *jlw = nullptr;
     SettingsWindow *sw = nullptr;
     GameWindow *gw = nullptr;
 
@@ -43,6 +42,8 @@ private:
     Chatbox* chatbox = nullptr;
 
     bool host = false;
+    bool m_ready = false;
+    QMetaObject::Connection m_pendingConnectedHandler;
 
     void switchToLobby();
     void switchToMenu();
@@ -51,11 +52,11 @@ private slots:
     // Main Menu
     void createLobbyPressed();
     void joinLobbyPressed();
-    void joinedLobby();
     void settingsPressed();
     // Lobby
     void backFromLobbyPressed();
     void chatSendPressed();
+    void readyTogglePressed();
     void startGamePressed();
     // Game
     void gameWindowClosed();

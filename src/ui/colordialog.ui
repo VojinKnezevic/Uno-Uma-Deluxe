@@ -2,89 +2,164 @@
 <ui version="4.0">
  <class>ColorDialog</class>
  <widget class="QDialog" name="ColorDialog">
+  <property name="windowModality">
+   <enum>Qt::WindowModality::ApplicationModal</enum>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>287</width>
+    <height>287</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>ColorDialog</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">#pbRed {
+    background-color: rgb(226, 24, 24);
+}
+#pbBlue {
+    background-color: rgb(81, 122, 226);
+}
+#pbYellow {
+    background-color: rgb(255, 221, 0);
+}
+#pbGreen {
+    background-color: rgb(46, 183, 22);
+}</string>
+  </property>
   <property name="modal">
    <bool>false</bool>
   </property>
-  <widget class="QComboBox" name="cbColor">
-   <property name="geometry">
-    <rect>
-     <x>170</x>
-     <y>110</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
    <item>
-    <property name="text">
-     <string>Blue</string>
-    </property>
+    <layout class="QGridLayout" name="gridLayout">
+     <item row="0" column="0">
+      <widget class="QPushButton" name="pbRed">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>128</width>
+         <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Crvena</string>
+       </property>
+       <property name="autoFillBackground">
+        <bool>false</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="pbGreen">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>128</width>
+         <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Zelena</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="pbYellow">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>128</width>
+         <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Yellow</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="pbBlue">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>128</width>
+         <height>128</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777214</width>
+         <height>16777214</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Plava</string>
+       </property>
+       <property name="layoutDirection">
+        <enum>Qt::LayoutDirection::LeftToRight</enum>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
-   <item>
-    <property name="text">
-     <string>Green</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>Red</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>Yellow</string>
-    </property>
-   </item>
-  </widget>
-  <widget class="QLabel" name="lb2">
-   <property name="geometry">
-    <rect>
-     <x>50</x>
-     <y>115</y>
-     <width>111</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Pick a color:</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="pbChoose">
-   <property name="geometry">
-    <rect>
-     <x>260</x>
-     <y>230</y>
-     <width>90</width>
-     <height>29</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Choose</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lb">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>50</y>
-     <width>220</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>You have just played a wildcard!</string>
-   </property>
-  </widget>
+  </layout>
  </widget>
  <resources/>
  <connections/>

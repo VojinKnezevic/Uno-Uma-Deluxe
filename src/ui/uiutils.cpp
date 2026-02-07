@@ -1,4 +1,4 @@
-#include "uiutils.h"
+#include <uiutils.h>
 #include <Paths.h>
 
 #include <QWidget>
@@ -17,9 +17,9 @@ void UIUtils::clearLayout(QLayout *layout)
 
 void UIUtils::setAvatar(QLabel *label, int avatar, int width)
 {
-    QPixmap avatarPixmap(Paths::avatars.arg(avatar));
+    QPixmap avatarPixmap(Paths::avatars().arg(avatar));
     if (avatarPixmap.isNull()){
-        avatarPixmap.load(Paths::avatars.arg(0));
+        avatarPixmap.load(Paths::avatars().arg(0));
     }
     label->setPixmap(avatarPixmap.scaledToWidth(width));
 }

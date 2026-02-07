@@ -1,14 +1,14 @@
 #define CATCH_CONFIG_MAIN
-#include "catch.hpp"
+#include <catch2/catch_all.hpp>
 
 #include <QCoreApplication>
 #include <QTcpSocket>
 #include <QSignalSpy>
 #include <QTest>
-#include "../src/server/gameserver.h"
-#include "../src/common/chatmessage.h"
-#include "../src/common/message.h"
-#include "../src/common/lobbystate.h"
+#include <gameserver.h>
+#include <chatmessage.h>
+#include <message.h>
+#include <lobbystate.h>
 
 TEST_CASE("GameServer starts on specified port", "[gameserver][start]") {
     // Arrange

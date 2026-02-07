@@ -1,6 +1,6 @@
-#include "settingswindow.h"
-#include "ui_settingswindow.h"
-#include "../client/config.h"
+#include <settingswindow.h>
+#include <ui_settingswindow.h>
+#include <config.h>
 #include <QComboBox>
 #include <uiutils.h>
 

@@ -8,12 +8,12 @@ class SetOfCards
 {
 public:
     SetOfCards();
-    void addCard(Card &card);
+    void addCard(const Card &card);
     bool isEmpty();
     Card takeTopCard();
 
 protected:
-    QVector<Card*> m_cards;
+    QVector<Card> m_cards;
 };
 
 #endif // SETOFCARDS_H

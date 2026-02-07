@@ -8,7 +8,7 @@ class Pile: public SetOfCards
 public:
     Pile();
     Card topCard();
-    void setTopColor(QString &color);
+    void setTopColor(QString color);
     QString topColor();
 
 private:
